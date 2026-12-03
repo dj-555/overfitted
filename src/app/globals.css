@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --bg-void: #03050a;
+  --bg-void: #04060d;
   --text-primary: #f8fafc;
   --accent-gold: #ffbe76;
+  --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-mono-tech: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 html,
@@ -13,39 +15,36 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-poppins);
 }
 
 .font-display {
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-family: var(--font-poppins);
+  letter-spacing: -0.025em;
 }
 
 .font-mono-tech {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-mono-tech);
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(15, 23, 42, 0.35);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 9999px;
 }
 
-@keyframes glitch-jitter {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-2px, 1px); }
-  40% { transform: translate(2px, -1px); }
-  60% { transform: translate(-1px, -1px); }
-  80% { transform: translate(1px, 2px); }
+@keyframes voice-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
 }
 
-.animate-glitch {
-  animation: glitch-jitter 0.35s infinite;
+.animate-voice-bar {
+  animation: voice-wave 0.75s ease-in-out infinite;
 }

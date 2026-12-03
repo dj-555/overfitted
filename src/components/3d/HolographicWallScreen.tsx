@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import type { EnrichedMedia } from '@/types/knowledge';
+import { useMuseumStore } from '@/store/useMuseumStore';
 
 interface HolographicWallScreenProps {
   media: EnrichedMedia;
@@ -12,10 +13,14 @@ interface HolographicWallScreenProps {
   isGlitched?: boolean;
 }
 
+function toProxyUrl(rawUrl: string): string {
+  if (rawUrl.startsWith('data:') || rawUrl.startsWith('/')) return rawUrl;
+  return `/api/image-proxy?url=${encodeURIComponent(rawUrl)}`;
+}
+
 /**
- * Renders real NASA / Wikipedia photographs onto a 3D museum gallery frame.
- * Draws onto an offscreen HTML5 Canvas so text captions, source badges, and
- * CORS/offline fallbacks always render crisply in WebGL with zero errors.
+ * Renders a bright, Iconic-Mints-style museum gallery frame + wall plaque
+ * directly on the curved gallery wall using our CORS-safe /api/image-proxy.
  */
 export function HolographicWallScreen({
   media,
@@ -24,116 +29,151 @@ export function HolographicWallScreen({
   accentColor,
   isGlitched = false,
 }: HolographicWallScreenProps) {
+  const selectWallMedia = useMuseumStore((s) => s.selectWallMedia);
+  const [hovered, setHovered] = useState(false);
   const [texture, setTexture] = useState<THREE.CanvasTexture | null>(null);
 
-  const baseCanvas = useMemo(() => {
+  const canvas = useMemo(() => {
     if (typeof document === 'undefined') return null;
     const c = document.createElement('canvas');
-    c.width = 768;
-    c.height = 480;
+    c.width = 896;
+    c.height = 600;
     return c;
   }, []);
 
   useEffect(() => {
-    if (!baseCanvas) return;
-    const ctx = baseCanvas.getContext('2d');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const drawFrame = (img: HTMLImageElement | null) => {
-      ctx.fillStyle = '#050914';
-      ctx.fillRect(0, 0, 768, 480);
+    const drawMuseumWallExhibit = (img: HTMLImageElement | null) => {
+      // Warm dark gallery matte background
+      ctx.fillStyle = '#0b101d';
+      ctx.fillRect(0, 0, 896, 600);
 
       if (img) {
-        // Cover-fit image in upper 365px
-        const scale = Math.max(768 / img.width, 365 / img.height);
+        const targetW = 856;
+        const targetH = 420;
+        const scale = Math.max(targetW / img.width, targetH / img.height);
         const w = img.width * scale;
         const h = img.height * scale;
-        const ox = (768 - w) / 2;
-        const oy = (365 - h) / 2;
+        const ox = 20 + (targetW - w) / 2;
+        const oy = 20 + (targetH - h) / 2;
+
         ctx.save();
         ctx.beginPath();
-        ctx.rect(0, 0, 768, 365);
+        ctx.rect(20, 20, targetW, targetH);
         ctx.clip();
         if (isGlitched) {
-          // Upside-down / mirror glitch effect on frame!
-          ctx.translate(768, 365);
+          ctx.translate(896, 460);
           ctx.scale(-1, -1);
         }
         ctx.drawImage(img, ox, oy, w, h);
         ctx.restore();
       } else {
-        // Futuristic procedural schematic fallback
-        const grad = ctx.createRadialGradient(384, 182, 20, 384, 182, 260);
-        grad.addColorStop(0, `${accentColor}55`);
-        grad.addColorStop(1, '#050914');
+        // Luminous architectural loading / fallback artwork
+        const grad = ctx.createLinearGradient(20, 20, 876, 440);
+        grad.addColorStop(0, '#111827');
+        grad.addColorStop(0.5, `${accentColor}33`);
+        grad.addColorStop(1, '#090d16');
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 768, 365);
+        ctx.fillRect(20, 20, 856, 420);
 
         ctx.strokeStyle = accentColor;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(384, 182, 85, 0, Math.PI * 2);
+        ctx.arc(448, 230, 88, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Bottom museum plaque bar
-      ctx.fillStyle = 'rgba(3, 7, 18, 0.94)';
-      ctx.fillRect(0, 365, 768, 115);
+      // Crisp Wall Museum Plaque beneath the artwork
+      ctx.fillStyle = '#070a12';
+      ctx.fillRect(20, 452, 856, 128);
 
-      ctx.fillStyle = accentColor;
-      ctx.fillRect(0, 363, 768, 3);
+      ctx.fillStyle = isGlitched ? '#f43f5e' : accentColor;
+      ctx.fillRect(20, 452, 856, 3);
 
-      // Source badge
-      ctx.font = 'bold 18px monospace';
-      ctx.fillStyle = accentColor;
-      ctx.fillText(`SOURCE LIVE : ${media.sourceName.toUpperCase()} · ${media.year}`, 26, 398);
+      // Source & Year pill
+      ctx.font = '600 17px monospace';
+      ctx.fillStyle = isGlitched ? '#fda4af' : accentColor;
+      ctx.fillText(
+        `${media.sourceName.toUpperCase()}  ·  ARCHIVE ${media.year}${
+          isGlitched ? '  ·  ⚠ ANOMALIE' : ''
+        }`,
+        38,
+        486
+      );
 
-      // Title
-      ctx.font = 'bold 24px sans-serif';
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillText(media.title.slice(0, 48), 26, 432);
+      // Artwork Title
+      ctx.font = '700 26px sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(media.title.slice(0, 52), 38, 522);
 
-      // Description snippet
-      ctx.font = '16px sans-serif';
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText(media.description.slice(0, 74) + '...', 26, 460);
+      // Description line
+      ctx.font = '400 17px sans-serif';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText(media.description.slice(0, 86) + '…', 38, 556);
 
-      const tex = new THREE.CanvasTexture(baseCanvas);
+      const tex = new THREE.CanvasTexture(canvas);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.needsUpdate = true;
       setTexture(tex);
     };
 
-    drawFrame(null);
+    drawMuseumWallExhibit(null);
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.onload = () => drawFrame(img);
-    img.onerror = () => drawFrame(null);
-    img.src = media.imageUrl;
-  }, [baseCanvas, media, accentColor, isGlitched]);
+    img.onload = () => drawMuseumWallExhibit(img);
+    img.onerror = () => drawMuseumWallExhibit(null);
+    img.src = toProxyUrl(media.imageUrl);
+  }, [canvas, media, accentColor, isGlitched]);
 
   return (
-    <group position={position} rotation={rotation}>
-      {/* Sleek Museum Backing Frame */}
-      <mesh position={[0, 0, -0.06]}>
-        <boxGeometry args={[4.3, 2.75, 0.1]} />
-        <meshStandardMaterial color="#0b1120" metalness={0.85} roughness={0.2} />
+    <group
+      position={position}
+      rotation={rotation}
+      onClick={(e) => {
+        e.stopPropagation();
+        selectWallMedia(media);
+      }}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setHovered(true);
+        document.body.style.cursor = 'pointer';
+      }}
+      onPointerOut={() => {
+        setHovered(false);
+        document.body.style.cursor = 'auto';
+      }}
+    >
+      {/* Architectural Brushed-Metal Gallery Frame */}
+      <mesh position={[0, 0, -0.08]}>
+        <boxGeometry args={[4.45, 3.05, 0.14]} />
+        <meshStandardMaterial
+          color={hovered ? '#1e293b' : '#0f172a'}
+          metalness={0.85}
+          roughness={0.22}
+        />
       </mesh>
 
-      {/* Luminous Trim Border */}
-      <mesh position={[0, 0, -0.01]}>
-        <planeGeometry args={[4.18, 2.63]} />
-        <meshBasicMaterial color={isGlitched ? '#f43f5e' : accentColor} transparent opacity={0.45} />
+      {/* Subtle Warm Backlit Halo Rim */}
+      <mesh position={[0, 0, -0.02]}>
+        <planeGeometry args={[4.3, 2.9]} />
+        <meshBasicMaterial
+          color={isGlitched ? '#f43f5e' : accentColor}
+          transparent
+          opacity={hovered ? 0.85 : 0.38}
+        />
       </mesh>
 
-      {/* Live API Image Canvas Screen */}
-      <mesh position={[0, 0, 0.01]}>
-        <planeGeometry args={[4.08, 2.54]} />
+      {/* Bright Illuminated Wall Photograph + Plaque */}
+      <mesh position={[0, 0, 0.01]} scale={hovered ? 1.02 : 1.0}>
+        <planeGeometry args={[4.16, 2.78]} />
         {texture ? (
           <meshBasicMaterial map={texture} toneMapped={false} />
         ) : (
-          <meshBasicMaterial color="#0f172a" />
+          <meshBasicMaterial color="#111827" />
         )}
       </mesh>
     </group>

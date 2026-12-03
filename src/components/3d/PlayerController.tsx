@@ -19,23 +19,26 @@ interface PlayerControllerProps {
 export function PlayerController({ pedestals }: PlayerControllerProps) {
   const { camera, gl } = useThree();
   const activeModal = useMuseumStore((s) => s.activeModal);
+  const selectedWallMedia = useMuseumStore((s) => s.selectedWallMedia);
   const setNearbyExhibitId = useMuseumStore((s) => s.setNearbyExhibitId);
   const selectExhibit = useMuseumStore((s) => s.selectExhibit);
 
   const keys = useRef<Record<string, boolean>>({});
   const yaw = useRef(0);
-  const pitch = useRef(-0.04);
-  const pos = useRef(new THREE.Vector3(0, 1.75, 8.8));
+  const pitch = useRef(-0.02);
+  // Start elevated at [0, 2.8, 11.0] and smoothly glide down to eye-level [0, 1.75, 8.8]
+  const pos = useRef(new THREE.Vector3(0, 2.85, 11.0));
+  const introGlide = useRef(0);
   const velY = useRef(0);
   const dragging = useRef(false);
   const lastMouse = useRef({ x: 0, y: 0 });
   const nearestRef = useRef<string | null>(null);
 
-  // Reset spawn position when entering a gallery
   useEffect(() => {
-    pos.current.set(0, 1.75, 8.8);
+    pos.current.set(0, 2.85, 11.0);
+    introGlide.current = 0;
     yaw.current = 0;
-    pitch.current = -0.04;
+    pitch.current = -0.02;
     velY.current = 0;
     camera.position.copy(pos.current);
   }, [camera]);
@@ -94,10 +97,17 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
   }, [gl, selectExhibit, setNearbyExhibitId]);
 
   useFrame((_, delta) => {
-    if (activeModal) return;
+    if (activeModal || selectedWallMedia) return;
     const dt = Math.min(delta, 0.05);
 
-    // Apply virtual joystick look deltas (mobile)
+    // Smooth gallery glide-in on arrival from Gargantua
+    if (introGlide.current < 1) {
+      introGlide.current = Math.min(1, introGlide.current + dt * 1.5);
+      const ease = 1 - Math.pow(1 - introGlide.current, 3);
+      pos.current.y = THREE.MathUtils.lerp(2.85, 1.75, ease);
+      pos.current.z = THREE.MathUtils.lerp(11.0, 8.8, ease);
+    }
+
     if (playerInput.yawDelta !== 0 || playerInput.pitchDelta !== 0) {
       yaw.current -= playerInput.yawDelta * dt * 2.2;
       pitch.current = THREE.MathUtils.clamp(
@@ -107,7 +117,6 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
       );
     }
 
-    // Supports QWERTY (WASD), French AZERTY (ZQSD), Arrow keys, and Mobile Thumbstick!
     const k = keys.current;
     let moveForward = playerInput.forward;
     let moveStrafe = playerInput.strafe;
@@ -128,11 +137,9 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
       .addScaledVector(rightVec, moveStrafe);
 
     if (moveDir.lengthSq() > 1) moveDir.normalize();
-
     pos.current.addScaledVector(moveDir, speed * dt);
 
-    // Low-gravity hop physics
-    if (pos.current.y > 1.75 || velY.current !== 0) {
+    if (introGlide.current >= 1 && (pos.current.y > 1.75 || velY.current !== 0)) {
       pos.current.y += velY.current * dt;
       velY.current -= 7.5 * dt;
       if (pos.current.y <= 1.75) {
@@ -141,26 +148,23 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
       }
     }
 
-    // Gallery circular wall collision (radius = 13.2m)
     const radialDist = Math.hypot(pos.current.x, pos.current.z);
-    if (radialDist > 13.2) {
-      const scale = 13.2 / radialDist;
+    if (radialDist > 12.6) {
+      const scale = 12.6 / radialDist;
       pos.current.x *= scale;
       pos.current.z *= scale;
     }
 
-    // Central holo-core soft push-out (at [0, 0, -1.0], r = 1.55m)
     const dxCenter = pos.current.x;
     const dzCenter = pos.current.z + 1.0;
     const dCenter = Math.hypot(dxCenter, dzCenter);
-    if (dCenter < 1.6 && dCenter > 0.001) {
-      pos.current.x = (dxCenter / dCenter) * 1.6;
-      pos.current.z = -1.0 + (dzCenter / dCenter) * 1.6;
+    if (dCenter < 1.65 && dCenter > 0.001) {
+      pos.current.x = (dxCenter / dCenter) * 1.65;
+      pos.current.z = -1.0 + (dzCenter / dCenter) * 1.65;
     }
 
-    // Pedestal soft collision + nearest exhibit proximity detection
     let closestId: string | null = null;
-    let closestDist = 3.15;
+    let closestDist = 3.2;
 
     for (const p of pedestals) {
       const dx = pos.current.x - p.position[0];
@@ -183,10 +187,9 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
       setNearbyExhibitId(closestId);
     }
 
-    // Subtle walking head-bob
     const bob =
       moveDir.lengthSq() > 0.05 && pos.current.y <= 1.76
-        ? Math.sin(performance.now() * 0.01) * 0.045
+        ? Math.sin(performance.now() * 0.01) * 0.04
         : 0;
 
     camera.position.set(pos.current.x, pos.current.y + bob, pos.current.z);

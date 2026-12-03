@@ -3,7 +3,8 @@ import { SEED_EXHIBITS, MATRIX_GLITCHES } from '@/lib/catalog';
 import { loadPersistedState, savePersistedKey } from '@/lib/idb';
 import { p2pManager, type BluffChallengePayload } from '@/lib/p2p';
 import { soundEngine } from '@/lib/audio';
-import type { KnowledgePayload } from '@/types/knowledge';
+import { narratorEngine } from '@/lib/narrator';
+import type { EnrichedMedia, KnowledgePayload } from '@/types/knowledge';
 import type {
   AuditDecision,
   ExhibitArtifact,
@@ -21,9 +22,11 @@ interface MuseumState {
   // Navigation & Cosmic Galaxy Focus
   viewMode: ViewMode;
   plungeTarget: 'chamber' | 'wing-explorer' | 'wing-ocean';
+  transitionFlash: boolean;
   focusedPlanet: FocusedPlanet;
   activeYear: number;
   selectedExhibitId: string | null;
+  selectedWallMedia: EnrichedMedia | null;
   nearbyExhibitId: string | null;
   unlocked2046: boolean;
   exhibits: ExhibitArtifact[];
@@ -32,9 +35,10 @@ interface MuseumState {
   visitedYears: number[];
   collectedExhibitIds: string[];
 
-  // Live Multi-API Knowledge (NASA / Wikipedia / Open-Meteo / Groq)
+  // Live Multi-API Knowledge & Audio Guide
   activeKnowledge: KnowledgePayload | null;
   loadingKnowledge: boolean;
+  autoNarrate: boolean;
 
   // Accessibility & Audio
   lowGpuMode: boolean;
@@ -75,9 +79,11 @@ interface MuseumState {
   enterCasino3D: () => void;
   returnToHub: () => void;
   selectExhibit: (id: string | null) => void;
+  selectWallMedia: (media: EnrichedMedia | null) => void;
   setNearbyExhibitId: (id: string | null) => void;
   collectExhibit: (id: string) => boolean;
   fetchKnowledge: (year: number, wing: WingType) => Promise<void>;
+  toggleAutoNarrate: () => void;
   setActiveModal: (modal: MuseumState['activeModal']) => void;
   toggleLowGpu: () => void;
   toggleFallback2D: () => void;
@@ -108,9 +114,11 @@ const COLORS = ['#38BDF8', '#F59E0B', '#A855F7', '#10B981', '#F43F5E'];
 export const useMuseumStore = create<MuseumState>((set, get) => ({
   viewMode: 'hub',
   plungeTarget: 'chamber',
+  transitionFlash: false,
   focusedPlanet: null,
   activeYear: 2026,
   selectedExhibitId: null,
+  selectedWallMedia: null,
   nearbyExhibitId: null,
   unlocked2046: false,
   exhibits: SEED_EXHIBITS,
@@ -120,6 +128,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
 
   activeKnowledge: null,
   loadingKnowledge: false,
+  autoNarrate: false,
 
   lowGpuMode: false,
   fallback2D: false,
@@ -194,6 +203,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
   jumpToYear: (year) => {
     const { fallback2D, visitedYears } = get();
     soundEngine.playWarp();
+    narratorEngine.stop();
 
     const nextVisited = visitedYears.includes(year) ? visitedYears : [...visitedYears, year];
     void savePersistedKey('VISITED_YEARS', nextVisited);
@@ -205,6 +215,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
         activeYear: year,
         focusedPlanet: null,
         selectedExhibitId: null,
+        selectedWallMedia: null,
         nearbyExhibitId: null,
         activeModal: null,
         visitedYears: nextVisited,
@@ -212,32 +223,34 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       return;
     }
 
-    // Stage 1: Plunge into Gargantua's Event Horizon -> Stage 2: Wormhole -> Stage 3: Walkable Earth Museum
+    // Silky-smooth 3-stage transition: Curved pull into Gargantua -> Warm light-bloom swap -> Gallery glide-in
     set({
       viewMode: 'plunging',
       plungeTarget: 'chamber',
+      transitionFlash: false,
       activeYear: year,
       focusedPlanet: null,
       selectedExhibitId: null,
+      selectedWallMedia: null,
       nearbyExhibitId: null,
       activeModal: null,
       visitedYears: nextVisited,
     });
     setTimeout(() => {
-      if (get().viewMode === 'plunging') {
-        set({ viewMode: 'warping' });
-      }
-    }, 950);
+      if (get().viewMode === 'plunging') set({ transitionFlash: true });
+    }, 520);
     setTimeout(() => {
-      if (get().viewMode === 'warping' || get().viewMode === 'plunging') {
-        set({ viewMode: 'chamber' });
-      }
-    }, 1750);
+      if (get().viewMode === 'plunging') set({ viewMode: 'chamber' });
+    }, 820);
+    setTimeout(() => {
+      set({ transitionFlash: false });
+    }, 1180);
   },
 
   enterWing: (wing) => {
     const { fallback2D, visitedYears } = get();
     soundEngine.playWarp();
+    narratorEngine.stop();
     const targetMode = wing === 'explorer' ? 'wing-explorer' : 'wing-ocean';
     const targetYear = wing === 'explorer' ? 2018 : 2020;
     const nextVisited = visitedYears.includes(targetYear)
@@ -252,6 +265,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
         activeYear: targetYear,
         focusedPlanet: null,
         selectedExhibitId: null,
+        selectedWallMedia: null,
         nearbyExhibitId: null,
         activeModal: null,
         visitedYears: nextVisited,
@@ -262,36 +276,40 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
     set({
       viewMode: 'plunging',
       plungeTarget: targetMode,
+      transitionFlash: false,
       activeYear: targetYear,
       focusedPlanet: null,
       selectedExhibitId: null,
+      selectedWallMedia: null,
       nearbyExhibitId: null,
       activeModal: null,
       visitedYears: nextVisited,
     });
     setTimeout(() => {
-      if (get().viewMode === 'plunging') {
-        set({ viewMode: 'warping' });
-      }
-    }, 950);
+      if (get().viewMode === 'plunging') set({ transitionFlash: true });
+    }, 520);
     setTimeout(() => {
-      if (get().viewMode === 'warping' || get().viewMode === 'plunging') {
-        set({ viewMode: targetMode });
-      }
-    }, 1750);
+      if (get().viewMode === 'plunging') set({ viewMode: targetMode });
+    }, 820);
+    setTimeout(() => {
+      set({ transitionFlash: false });
+    }, 1180);
   },
 
   enterCasino3D: () => {
     const { fallback2D } = get();
     soundEngine.playChip();
+    narratorEngine.stop();
     if (fallback2D) {
       set({ activeModal: 'casino' });
       return;
     }
     set({
       viewMode: 'casino-3d',
+      transitionFlash: false,
       focusedPlanet: null,
       selectedExhibitId: null,
+      selectedWallMedia: null,
       nearbyExhibitId: null,
       activeModal: null,
     });
@@ -299,10 +317,13 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
 
   returnToHub: () => {
     soundEngine.playChip();
+    narratorEngine.stop();
     set({
       viewMode: 'hub',
+      transitionFlash: false,
       focusedPlanet: null,
       selectedExhibitId: null,
+      selectedWallMedia: null,
       nearbyExhibitId: null,
       activeModal: null,
     });
@@ -314,7 +335,26 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       if (hasGlitch) soundEngine.playGlitch();
       get().collectExhibit(id);
     }
-    set({ selectedExhibitId: id, activeModal: id ? 'exhibit' : null });
+    set({ selectedExhibitId: id, selectedWallMedia: null, activeModal: id ? 'exhibit' : null });
+  },
+
+  selectWallMedia: (media) => {
+    soundEngine.playChip();
+    set({ selectedWallMedia: media });
+    if (media && get().autoNarrate) {
+      void narratorEngine.narrateYearOrExhibit({
+        year: media.year,
+        title: media.title,
+        summary: media.description,
+      });
+    }
+  },
+
+  toggleAutoNarrate: () => {
+    const next = !get().autoNarrate;
+    narratorEngine.setAutoEnabled(next);
+    if (!next) narratorEngine.stop();
+    set({ autoNarrate: next });
   },
 
   setNearbyExhibitId: (id) => {

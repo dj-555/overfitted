@@ -2,13 +2,19 @@ import { NextResponse } from 'next/server';
 import { CASINO_CARDS, SEED_EXHIBITS } from '@/lib/catalog';
 
 interface CuratorRequest {
-  mode?: 'bluff' | 'tour' | 'qa';
+  mode?: 'bluff' | 'tour' | 'qa' | 'narrate';
   year?: number;
   cardId?: string;
   question?: string;
 }
 
 function buildLocalFallback(body: CuratorRequest): string {
+  if (body.mode === 'narrate') {
+    const yr = body.year ?? 2026;
+    return `Bienvenue dans la galerie temporelle de ${yr}. ${
+      body.question ? body.question.slice(0, 220) : 'Observez les archives authentiques exposées sur ces murs.'
+    }`;
+  }
   if (body.mode === 'bluff') {
     const card = CASINO_CARDS.find((c) => c.id === body.cardId);
     if (card) {
@@ -50,9 +56,13 @@ export async function POST(request: Request) {
       ? `Présente de manière convaincante (sans révéler si c'est vrai ou faux) cette carte mystère : ${
           CASINO_CARDS.find((c) => c.id === body.cardId)?.title ?? 'Invention 2046'
         }`
-      : body.mode === 'tour'
-        ? 'Propose un itinéraire guidé rapide reliant 2010, Aile II Namib 2018, Aile III Surfrider 2020 et 2038.'
-        : `Année active: ${body.year ?? 2026}. Question du visiteur: ${body.question ?? 'Que voir ici ?'}`;
+      : body.mode === 'narrate'
+        ? `Rédige un court script d'audioguide muséal chaleureux (2 phrases max, facile à écouter à voix haute) pour l'année ${
+            body.year ?? 2026
+          } à propos de : ${body.question ?? 'Archive majeure'}.`
+        : body.mode === 'tour'
+          ? 'Propose un itinéraire guidé rapide reliant 2010, Aile II Namib 2018, Aile III Surfrider 2020 et 2038.'
+          : `Année active: ${body.year ?? 2026}. Question du visiteur: ${body.question ?? 'Que voir ici ?'}`;
 
   try {
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {

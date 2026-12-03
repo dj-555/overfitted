@@ -41,18 +41,18 @@ export function WalkableGallery() {
     return getExhibitsForYear(activeYear, exhibits);
   }, [wing, activeYear, exhibits]);
 
-  // Place pedestals in an open walkable arc so the visitor can stroll freely
   const pedestals = useMemo(() => {
     const count = activeExhibits.length;
     return activeExhibits.map((ex, idx) => {
-      const angle =
-        count === 1 ? 0 : ((idx / (count - 1)) - 0.5) * Math.PI * 0.95;
-      const r = 6.8;
-      const x = Math.sin(angle) * r;
-      const z = -Math.cos(angle) * r + 1.5;
+      const angle = count === 1 ? 0 : ((idx / (count - 1)) - 0.5) * Math.PI * 0.85;
+      const r = 6.2;
       return {
         exhibit: ex,
-        position: [x, 0, z] as [number, number, number],
+        position: [Math.sin(angle) * r, 0, -Math.cos(angle) * r + 1.5] as [
+          number,
+          number,
+          number,
+        ],
       };
     });
   }, [activeExhibits]);
@@ -67,33 +67,33 @@ export function WalkableGallery() {
     [wing, era.eraIndex, activeYear]
   );
 
-  // 12 Architectural Museum Columns around radius 13.8m
+  // 10 Architectural Stone & Brushed-Metal Columns
   const columns = useMemo(
     () =>
-      Array.from({ length: 12 }, (_, i) => {
-        const a = (i / 12) * Math.PI * 2;
+      Array.from({ length: 10 }, (_, i) => {
+        const a = (i / 10) * Math.PI * 2;
         return {
-          x: Math.cos(a) * 13.8,
-          z: Math.sin(a) * 13.8,
+          x: Math.cos(a) * 14.1,
+          z: Math.sin(a) * 14.1,
           rotY: -a + Math.PI / 2,
         };
       }),
     []
   );
 
-  // Wall screens mounted around the northern museum perimeter for NASA/Wikipedia images
-  const mediaScreens = useMemo(() => {
+  // Iconic Mints style: Mount up to 5 real-photo exhibits directly on the curved gallery wall!
+  const wallExhibits = useMemo(() => {
     const mediaList = activeKnowledge?.media ?? [];
-    const wallAngles = [-0.72, -0.24, 0.24, 0.72];
-    return mediaList.slice(0, 4).map((m, i) => {
-      const a = wallAngles[i] * Math.PI * 0.68;
-      const r = 12.6;
-      const x = Math.sin(a) * r;
-      const z = -Math.cos(a) * r;
+    const count = Math.min(5, mediaList.length);
+    return mediaList.slice(0, count).map((m, i) => {
+      const span = count === 1 ? 0 : (i / (count - 1) - 0.5) * 1.48; // radians around front/side arc
+      const r = 13.35;
+      const x = Math.sin(span) * r;
+      const z = -Math.cos(span) * r;
       return {
         media: m,
         position: [x, 2.75, z] as [number, number, number],
-        rotation: [0, -a, 0] as [number, number, number],
+        rotation: [0, -span, 0] as [number, number, number],
       };
     });
   }, [activeKnowledge]);
@@ -101,89 +101,104 @@ export function WalkableGallery() {
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
     if (centerGlobeRef.current) {
-      centerGlobeRef.current.rotation.y = t * 0.28;
+      centerGlobeRef.current.rotation.y = t * 0.25;
     }
     if (globeMatRef.current) {
       globeMatRef.current.uniforms.uTime.value = t;
     }
     if (roverRef.current) {
-      roverRef.current.position.x = Math.cos(t * 0.5) * 3.2;
-      roverRef.current.position.z = -1.0 + Math.sin(t * 0.5) * 3.2;
+      roverRef.current.position.x = Math.cos(t * 0.5) * 3.1;
+      roverRef.current.position.z = -1.0 + Math.sin(t * 0.5) * 3.1;
       roverRef.current.rotation.y = -t * 0.5;
     }
   });
 
   return (
     <group>
-      {/* WASD / ZQSD + MouseLook Walkable Game Controller */}
       <PlayerController pedestals={pedestals} />
 
-      {/* Museum Architectural Lighting */}
-      <ambientLight intensity={0.55} />
-      <pointLight position={[0, 8.5, 0]} intensity={3.2} color={accentColor} distance={28} />
-      <pointLight position={[-7, 5, 5]} intensity={1.5} color="#ffffff" distance={22} />
-      <pointLight position={[7, 5, 5]} intensity={1.5} color="#ffffff" distance={22} />
+      {/* Warm Museum Gallery Lighting */}
+      <ambientLight intensity={0.65} />
+      <pointLight position={[0, 7.5, 0]} intensity={2.8} color="#fff7ed" distance={26} />
+      <pointLight position={[0, 5.5, -7]} intensity={2.4} color={accentColor} distance={22} />
+      <pointLight position={[-8, 4.5, 4]} intensity={1.4} color="#e2e8f0" distance={20} />
+      <pointLight position={[8, 4.5, 4]} intensity={1.4} color="#e2e8f0" distance={20} />
 
-      {/* Reflective Obsidian-Marble Museum Floor */}
+      {/* Reflective Dark Obsidian-Marble Floor */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
-        <circleGeometry args={[14.5, 64]} />
+        <circleGeometry args={[14.8, 64]} />
         {lowGpuMode ? (
-          <meshStandardMaterial color="#070b14" roughness={0.35} metalness={0.6} />
+          <meshStandardMaterial color="#090d16" roughness={0.3} metalness={0.65} />
         ) : (
           <MeshReflectorMaterial
-            blur={[260, 80]}
+            blur={[280, 90]}
             resolution={512}
             mixBlur={0.85}
-            mixStrength={18}
-            roughness={0.35}
-            depthScale={0.8}
+            mixStrength={16}
+            roughness={0.3}
+            depthScale={0.7}
             minDepthThreshold={0.4}
             maxDepthThreshold={1.25}
-            color="#070c18"
-            metalness={0.65}
-            mirror={0.45}
+            color="#080c16"
+            metalness={0.68}
+            mirror={0.42}
           />
         )}
       </mesh>
 
-      {/* Luminous Concentric Museum Floor Inlays */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
-        <ringGeometry args={[6.65, 6.75, 64]} />
-        <meshBasicMaterial color={accentColor} transparent opacity={0.45} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
-        <ringGeometry args={[13.3, 13.45, 64]} />
-        <meshBasicMaterial color={accentColor} transparent opacity={0.65} />
-      </mesh>
-
-      {/* Vaulted Geodesic Glass Skylight Dome */}
-      <mesh position={[0, 0, 0]}>
-        <sphereGeometry args={[14.6, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
-        <meshBasicMaterial color={accentColor} wireframe transparent opacity={0.12} />
+      {/* Smooth Curved Matte-Stone Museum Gallery Wall (No Ugly Wireframe Dome!) */}
+      <mesh position={[0, 3.6, 0]}>
+        <cylinderGeometry args={[14.6, 14.6, 7.2, 64, 1, true]} />
+        <meshStandardMaterial
+          color="#0b101c"
+          roughness={0.85}
+          metalness={0.18}
+          side={THREE.BackSide}
+        />
       </mesh>
 
-      {/* 12 Soaring Museum Columns + Vertical Light Strips */}
+      {/* Recessed Architectural Ceiling Halo */}
+      <mesh position={[0, 7.15, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[6.5, 14.6, 64]} />
+        <meshStandardMaterial color="#070a12" roughness={0.8} />
+      </mesh>
+      <mesh position={[0, 7.1, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[6.4, 6.65, 64]} />
+        <meshBasicMaterial color={accentColor} transparent opacity={0.8} side={THREE.DoubleSide} />
+      </mesh>
+
+      {/* Subtle Floor Brass/Accent Trim Rings */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]}>
+        <ringGeometry args={[6.1, 6.18, 64]} />
+        <meshBasicMaterial color={accentColor} transparent opacity={0.38} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]}>
+        <ringGeometry args={[13.7, 13.8, 64]} />
+        <meshBasicMaterial color="#ffffff" transparent opacity={0.14} />
+      </mesh>
+
+      {/* 10 Matte-Titanium Architectural Columns */}
       {columns.map((col, idx) => (
-        <group key={idx} position={[col.x, 3.8, col.z]} rotation={[0, col.rotY, 0]}>
+        <group key={idx} position={[col.x, 3.6, col.z]} rotation={[0, col.rotY, 0]}>
           <mesh>
-            <cylinderGeometry args={[0.28, 0.34, 7.6, 16]} />
-            <meshStandardMaterial color="#0f172a" metalness={0.85} roughness={0.25} />
+            <boxGeometry args={[0.45, 7.2, 0.55]} />
+            <meshStandardMaterial color="#0f172a" metalness={0.7} roughness={0.35} />
           </mesh>
-          <mesh position={[0, 0, 0.3]}>
-            <boxGeometry args={[0.07, 7.2, 0.04]} />
-            <meshBasicMaterial color={accentColor} />
+          <mesh position={[0, 0, 0.29]}>
+            <boxGeometry args={[0.04, 6.8, 0.02]} />
+            <meshBasicMaterial color={accentColor} transparent opacity={0.6} />
           </mesh>
         </group>
       ))}
 
-      {/* Central Planetary Hologram Core */}
+      {/* Central Planetary Sculpture */}
       <group position={[0, 0, -1.0]}>
         <mesh position={[0, 0.25, 0]}>
-          <cylinderGeometry args={[1.35, 1.6, 0.5, 36]} />
-          <meshStandardMaterial color="#0b1120" metalness={0.9} roughness={0.2} />
+          <cylinderGeometry args={[1.3, 1.55, 0.5, 36]} />
+          <meshStandardMaterial color="#0b1120" metalness={0.88} roughness={0.22} />
         </mesh>
-        <mesh ref={centerGlobeRef} position={[0, 2.05, 0]}>
-          <sphereGeometry args={[1.05, 36, 36]} />
+        <mesh ref={centerGlobeRef} position={[0, 2.0, 0]}>
+          <sphereGeometry args={[1.0, 36, 36]} />
           <shaderMaterial
             ref={globeMatRef}
             vertexShader={earthVertexShader}
@@ -191,8 +206,8 @@ export function WalkableGallery() {
             uniforms={globeUniforms}
           />
         </mesh>
-        <Html center position={[0, 3.65, 0]} style={{ pointerEvents: 'none' }}>
-          <div className="whitespace-nowrap rounded-2xl border border-white/15 bg-slate-950/85 px-4 py-1.5 text-center backdrop-blur-md">
+        <Html center position={[0, 3.55, 0]} style={{ pointerEvents: 'none' }}>
+          <div className="whitespace-nowrap rounded-xl border border-white/15 bg-[#060913]/90 px-4 py-1.5 text-center backdrop-blur-xl">
             <div className="font-mono-tech text-[10px] uppercase tracking-widest text-amber-300">
               {wing === 'explorer'
                 ? 'AILE II · SUJET 2018 (NAMIB)'
@@ -200,38 +215,38 @@ export function WalkableGallery() {
                   ? 'AILE III · SUJET 2020 (SURFRIDER)'
                   : `${chamberMeta.planetName} · ${chamberMeta.timeDilation}`}
             </div>
-            <div className="font-display text-sm font-bold text-white">
+            <div className="font-display text-sm font-semibold text-white">
               {wing === 'explorer'
-                ? 'Observatoire Survie Extrême — Stéphane Lévin'
+                ? 'Galerie Explorateurs Extrêmes — Stéphane Lévin'
                 : wing === 'ocean'
-                  ? 'Observatoire Littoral & Surfeurs Citoyens'
+                  ? 'Galerie Océan & Surfeurs Citoyens'
                   : chamberMeta.breakthrough}
             </div>
           </div>
         </Html>
       </group>
 
-      {/* Wing II Autonomous QrX16 Rover Patrol */}
+      {/* Wing II Rover */}
       {wing === 'explorer' && (
-        <mesh ref={roverRef} position={[3.2, 0.28, -1.0]}>
+        <mesh ref={roverRef} position={[3.1, 0.28, -1.0]}>
           <boxGeometry args={[0.85, 0.42, 1.15]} />
           <meshStandardMaterial color="#f59e0b" metalness={0.75} roughness={0.25} />
         </mesh>
       )}
 
-      {/* Live Open-Meteo Telemetry Hologram Board (Wing II Namib & Wing III Ocean) */}
+      {/* Live Open-Meteo Telemetry Wall Plaque (Wings II & III) */}
       {activeKnowledge?.telemetry && (
-        <Html center position={[0, 4.4, -8.5]} style={{ pointerEvents: 'none' }}>
-          <div className="w-[340px] rounded-2xl border border-cyan-400/35 bg-slate-950/90 p-3.5 text-left shadow-2xl backdrop-blur-xl">
+        <Html center position={[0, 4.9, -11.5]} style={{ pointerEvents: 'none' }}>
+          <div className="w-[340px] rounded-xl border border-cyan-400/35 bg-[#060913]/90 p-3.5 text-left shadow-2xl backdrop-blur-xl">
             <div className="flex items-center justify-between">
               <span className="font-mono-tech text-[10px] uppercase tracking-wider text-cyan-300">
-                OPEN-METEO CAPTEURS {activeKnowledge.telemetry.isLive ? '● LIVE' : '● ARCHIVE'}
+                OPEN-METEO {activeKnowledge.telemetry.isLive ? '● LIVE' : '● ARCHIVE'}
               </span>
               <span className="font-mono-tech text-[10px] text-slate-400">
                 {activeKnowledge.telemetry.coordinates}
               </span>
             </div>
-            <div className="mt-0.5 font-display text-xs font-bold text-white">
+            <div className="mt-0.5 font-display text-xs font-semibold text-white">
               {activeKnowledge.telemetry.locationLabel}
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -248,8 +263,8 @@ export function WalkableGallery() {
         </Html>
       )}
 
-      {/* Real NASA & Wikipedia Holographic Wall Screens */}
-      {mediaScreens.map((s, idx) => (
+      {/* Real NASA & Wikipedia Wall-Mounted Museum Exhibits */}
+      {wallExhibits.map((s, idx) => (
         <HolographicWallScreen
           key={s.media.id + idx}
           media={s.media}

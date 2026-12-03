@@ -63,7 +63,11 @@ export function PlanetTelemetryCard() {
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={leadMedia.imageUrl}
+              src={
+                leadMedia.imageUrl.startsWith('data:') || leadMedia.imageUrl.startsWith('/')
+                  ? leadMedia.imageUrl
+                  : `/api/image-proxy?url=${encodeURIComponent(leadMedia.imageUrl)}`
+              }
               alt={leadMedia.title}
               className="h-full w-full object-cover transition duration-500 hover:scale-105"
             />

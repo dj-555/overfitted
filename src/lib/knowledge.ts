@@ -6,30 +6,34 @@ import type { WingType } from '@/types/museum';
 const memoryCache = new Map<string, { expiresAt: number; payload: KnowledgePayload }>();
 const TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 
-function makeFallbackSvgDataUri(title: string, year: number, accent = '#38bdf8'): string {
+function makeFallbackSvgDataUri(title: string, year: number, accent = '#ffbe76'): string {
   const safeTitle = title.replace(/[<>&"']/g, '').slice(0, 42);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
     <defs>
-      <radialGradient id="g" cx="50%" cy="50%" r="65%">
-        <stop offset="0%" stop-color="${accent}" stop-opacity="0.35"/>
-        <stop offset="100%" stop-color="#03050a" stop-opacity="1"/>
+      <radialGradient id="g" cx="50%" cy="45%" r="65%">
+        <stop offset="0%" stop-color="${accent}" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#050814" stop-opacity="1"/>
       </radialGradient>
     </defs>
-    <rect width="800" height="500" fill="#03050a"/>
+    <rect width="800" height="500" fill="#050814"/>
     <rect width="800" height="500" fill="url(#g)"/>
-    <circle cx="400" cy="220" r="95" fill="none" stroke="${accent}" stroke-width="2.5" stroke-dasharray="8 6"/>
-    <circle cx="400" cy="220" r="48" fill="#000000" stroke="#fff3d1" stroke-width="2"/>
-    <text x="400" y="375" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">ARCHIVE ${year}</text>
-    <text x="400" y="415" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="18">${safeTitle}</text>
+    <circle cx="400" cy="215" r="98" fill="none" stroke="${accent}" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <circle cx="400" cy="215" r="52" fill="#02040a" stroke="#fff3d1" stroke-width="2"/>
+    <text x="400" y="372" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">ARCHIVE ${year}</text>
+    <text x="400" y="412" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="18">${safeTitle}</text>
   </svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-async function fetchWikipediaMedia(topic: string, year: number): Promise<EnrichedMedia | null> {
+async function fetchWikipediaSummary(
+  lang: 'fr' | 'en',
+  topic: string,
+  year: number
+): Promise<EnrichedMedia | null> {
   try {
-    const url = `https://fr.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`;
+    const url = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`;
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'ChronoMusee2046/2.0 (Hackathon Nuit de lInfo)' },
+      headers: { 'User-Agent': 'ChronoMusee2046/3.0 (Hackathon Nuit de lInfo)' },
       signal: AbortSignal.timeout(3200),
     });
     if (!res.ok) return null;
@@ -43,9 +47,9 @@ async function fetchWikipediaMedia(topic: string, year: number): Promise<Enriche
     const img = data.thumbnail?.source || data.originalimage?.source;
     if (!img || !data.title) return null;
     return {
-      id: `wiki-${year}-${topic}`,
+      id: `wiki-${lang}-${year}-${topic}`,
       title: data.title,
-      description: (data.extract || '').slice(0, 260),
+      description: (data.extract || '').slice(0, 320),
       imageUrl: img,
       sourceName: 'Wikipedia',
       sourceUrl: data.content_urls?.desktop?.page,
@@ -56,9 +60,55 @@ async function fetchWikipediaMedia(topic: string, year: number): Promise<Enriche
   }
 }
 
+async function fetchWikimediaCommons(query: string, year: number): Promise<EnrichedMedia[]> {
+  try {
+    const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(
+      query
+    )}&gsrlimit=4&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&format=json&origin=*`;
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'ChronoMusee2046/3.0' },
+      signal: AbortSignal.timeout(3200),
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      query?: {
+        pages?: Record<
+          string,
+          {
+            title?: string;
+            imageinfo?: Array<{ thumburl?: string; url?: string; mime?: string }>;
+          }
+        >;
+      };
+    };
+
+    const pages = Object.values(data.query?.pages ?? {});
+    const list: EnrichedMedia[] = [];
+    for (const p of pages) {
+      const info = p.imageinfo?.[0];
+      const img = info?.thumburl || info?.url;
+      if (img && info?.mime?.startsWith('image/') && !img.endsWith('.svg')) {
+        list.push({
+          id: `commons-${year}-${list.length}`,
+          title: (p.title ?? 'Archive Wikimedia').replace(/^File:/i, '').replace(/\.[^.]+$/, '').slice(0, 80),
+          description: `Photographie documentaire issue de Wikimedia Commons pour le secteur ${year}.`,
+          imageUrl: img,
+          sourceName: 'Wikimedia',
+          sourceUrl: 'https://commons.wikimedia.org',
+          year,
+        });
+      }
+      if (list.length >= 2) break;
+    }
+    return list;
+  } catch {
+    return [];
+  }
+}
+
 async function fetchNasaMedia(query: string, year: number): Promise<EnrichedMedia[]> {
   try {
-    const url = `https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&media_type=image&page_size=4`;
+    const url = `https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&media_type=image&page_size=6`;
     const res = await fetch(url, { signal: AbortSignal.timeout(3500) });
     if (!res.ok) return [];
     const json = (await res.json()) as {
@@ -79,14 +129,16 @@ async function fetchNasaMedia(query: string, year: number): Promise<EnrichedMedi
         results.push({
           id: `nasa-${meta.nasa_id || results.length}`,
           title: meta.title.slice(0, 90),
-          description: (meta.description || 'Imagerie spatiale officielle NASA.').replace(/<[^>]*>/g, '').slice(0, 240),
+          description: (meta.description || 'Imagerie spatiale officielle NASA.')
+            .replace(/<[^>]*>/g, '')
+            .slice(0, 280),
           imageUrl: img.replace(/^http:\/\//i, 'https://'),
           sourceName: 'NASA',
           sourceUrl: 'https://images.nasa.gov',
           year,
         });
       }
-      if (results.length >= 3) break;
+      if (results.length >= 4) break;
     }
     return results;
   } catch {
@@ -204,14 +256,14 @@ async function fetchGroqSynthesis(year: number, breakthrough: string): Promise<s
           {
             role: 'system',
             content:
-              'Tu es l’historien astrophysicien du ChronoMusée 2046. Rédige en français exactement 2 phrases percutantes et réalistes pour un cartel de musée sur l’année demandée.',
+              'Tu es le Conservateur Audio du ChronoMusée 2046 (style exposition muséale prestigieuse). Rédige en français exactement 2 phrases captivantes, précises et inspirantes pour un audioguide sur l’année demandée.',
           },
           {
             role: 'user',
             content: `Année ${year} — Percée clé : ${breakthrough}.`,
           },
         ],
-        max_tokens: 130,
+        max_tokens: 150,
         temperature: 0.6,
       }),
       signal: AbortSignal.timeout(3200),
@@ -229,14 +281,13 @@ export async function getEnrichedKnowledge(
   wing: WingType = 'main'
 ): Promise<KnowledgePayload> {
   const safeYear = Math.min(2046, Math.max(2006, Math.round(year)));
-  const cacheKey = `${wing}-${safeYear}`;
+  const cacheKey = `v3-${wing}-${safeYear}`;
 
   const mem = memoryCache.get(cacheKey);
   if (mem && mem.expiresAt > Date.now()) {
     return mem.payload;
   }
 
-  // Check MongoDB Atlas cache if available
   const mongo = await getMongoClient();
   if (mongo) {
     try {
@@ -267,18 +318,27 @@ export async function getEnrichedKnowledge(
         ? 'ocean waves coastal satellite phytoplankton'
         : meta.nasaQuery;
 
-  const [wikiMedia, nasaList, telemetry, aiSynthesis] = await Promise.all([
-    fetchWikipediaMedia(wikiTopic, safeYear),
+  const [wikiFr, wikiEn, commonsList, nasaList, telemetry, aiSynthesis] = await Promise.all([
+    fetchWikipediaSummary('fr', wikiTopic, safeYear),
+    fetchWikipediaSummary('en', nasaQuery.split(' ').slice(0, 2).join('_'), safeYear),
+    fetchWikimediaCommons(nasaQuery, safeYear),
     fetchNasaMedia(nasaQuery, safeYear),
     fetchLiveTelemetry(wing),
     fetchGroqSynthesis(safeYear, meta.breakthrough),
   ]);
 
   const media: EnrichedMedia[] = [];
-  if (wikiMedia) media.push(wikiMedia);
-  for (const n of nasaList) {
-    if (media.length < 4) media.push(n);
-  }
+  const seen = new Set<string>();
+  const pushUnique = (item: EnrichedMedia | null) => {
+    if (!item || seen.has(item.imageUrl)) return;
+    seen.add(item.imageUrl);
+    media.push(item);
+  };
+
+  pushUnique(wikiFr);
+  nasaList.forEach(pushUnique);
+  commonsList.forEach(pushUnique);
+  pushUnique(wikiEn);
 
   if (media.length === 0) {
     media.push({
@@ -295,7 +355,7 @@ export async function getEnrichedKnowledge(
     year: safeYear,
     wing,
     topicTitle: meta.breakthrough,
-    media,
+    media: media.slice(0, 6),
     telemetry,
     aiSynthesis,
     cachedAt: new Date().toISOString(),
@@ -309,7 +369,11 @@ export async function getEnrichedKnowledge(
       await mongo
         .db('chronomusee')
         .collection('knowledge_cache')
-        .updateOne({ key: cacheKey }, { $set: { key: cacheKey, expiresAt, payload } }, { upsert: true });
+        .updateOne(
+          { key: cacheKey },
+          { $set: { key: cacheKey, expiresAt, payload } },
+          { upsert: true }
+        );
     } catch {
       // Ignore cache write error
     }

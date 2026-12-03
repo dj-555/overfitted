@@ -92,7 +92,15 @@ export function Fallback2DView() {
                   className="overflow-hidden rounded-2xl border border-white/15 bg-slate-900/75"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.imageUrl} alt={m.title} className="h-36 w-full object-cover" />
+                  <img
+                    src={
+                      m.imageUrl.startsWith('data:') || m.imageUrl.startsWith('/')
+                        ? m.imageUrl
+                        : `/api/image-proxy?url=${encodeURIComponent(m.imageUrl)}`
+                    }
+                    alt={m.title}
+                    className="h-36 w-full object-cover"
+                  />
                   <div className="p-3">
                     <div className="font-mono-tech text-[10px] text-amber-300">
                       SOURCE : {m.sourceName}
