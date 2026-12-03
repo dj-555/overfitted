@@ -3,9 +3,11 @@ import { SEED_EXHIBITS, MATRIX_GLITCHES } from '@/lib/catalog';
 import { loadPersistedState, savePersistedKey } from '@/lib/idb';
 import { p2pManager } from '@/lib/p2p';
 import { soundEngine } from '@/lib/audio';
+import type { KnowledgePayload } from '@/types/knowledge';
 import type {
   AuditDecision,
   ExhibitArtifact,
+  FocusedPlanet,
   GlitchReport,
   PeerInfo,
   RoomNote,
@@ -13,13 +15,26 @@ import type {
   WingType,
 } from '@/types/museum';
 
+const clientKnowledgeCache = new Map<string, KnowledgePayload>();
+
 interface MuseumState {
-  // Navigation
+  // Navigation & Cosmic Galaxy Focus
   viewMode: ViewMode;
+  plungeTarget: 'chamber' | 'wing-explorer' | 'wing-ocean';
+  focusedPlanet: FocusedPlanet;
   activeYear: number;
   selectedExhibitId: string | null;
+  nearbyExhibitId: string | null;
   unlocked2046: boolean;
   exhibits: ExhibitArtifact[];
+
+  // Passeport Temporel
+  visitedYears: number[];
+  collectedExhibitIds: string[];
+
+  // Live Multi-API Knowledge (NASA / Wikipedia / Open-Meteo / Groq)
+  activeKnowledge: KnowledgePayload | null;
+  loadingKnowledge: boolean;
 
   // Accessibility & Audio
   lowGpuMode: boolean;
@@ -48,14 +63,20 @@ interface MuseumState {
     | 'casino'
     | 'detective'
     | 'glitches'
-    | 'curator';
+    | 'curator'
+    | 'passeport';
 
   // Actions
   hydrate: () => Promise<void>;
+  focusPlanet: (planet: FocusedPlanet) => void;
   jumpToYear: (year: number) => void;
   enterWing: (wing: Exclude<WingType, 'main'>) => void;
+  enterCasino3D: () => void;
   returnToHub: () => void;
   selectExhibit: (id: string | null) => void;
+  setNearbyExhibitId: (id: string | null) => void;
+  collectExhibit: (id: string) => boolean;
+  fetchKnowledge: (year: number, wing: WingType) => Promise<void>;
   setActiveModal: (modal: MuseumState['activeModal']) => void;
   toggleLowGpu: () => void;
   toggleFallback2D: () => void;
@@ -76,10 +97,19 @@ const COLORS = ['#38BDF8', '#F59E0B', '#A855F7', '#10B981', '#F43F5E'];
 
 export const useMuseumStore = create<MuseumState>((set, get) => ({
   viewMode: 'hub',
+  plungeTarget: 'chamber',
+  focusedPlanet: null,
   activeYear: 2026,
   selectedExhibitId: null,
+  nearbyExhibitId: null,
   unlocked2046: false,
   exhibits: SEED_EXHIBITS,
+
+  visitedYears: [2026],
+  collectedExhibitIds: [],
+
+  activeKnowledge: null,
+  loadingKnowledge: false,
 
   lowGpuMode: false,
   fallback2D: false,
@@ -110,47 +140,206 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       sharedNotes: saved.sharedNotes ?? s.sharedNotes,
       lowGpuMode: saved.lowGpuMode ?? s.lowGpuMode,
       fallback2D: saved.fallback2D ?? s.fallback2D,
+      visitedYears: saved.visitedYears ?? s.visitedYears,
+      collectedExhibitIds: saved.collectedExhibitIds ?? s.collectedExhibitIds,
     }));
+
+    // Merge live MongoDB Atlas MCP-proposed exhibits if any exist
+    try {
+      const res = await fetch('/api/exhibits');
+      if (res.ok) {
+        const data = (await res.json()) as { exhibits?: ExhibitArtifact[] };
+        if (data.exhibits && data.exhibits.length > 0) {
+          set((s) => {
+            const existingIds = new Set(s.exhibits.map((e) => e.id));
+            const fresh = data.exhibits!.filter((e) => !existingIds.has(e.id));
+            return { exhibits: [...s.exhibits, ...fresh] };
+          });
+        }
+      }
+    } catch {
+      // Offline / static mode safe
+    }
+
+    void get().fetchKnowledge(get().activeYear, 'main');
+  },
+
+  focusPlanet: (planet) => {
+    soundEngine.playChip();
+    if (!planet) {
+      set({ focusedPlanet: null });
+      return;
+    }
+    if (planet.kind === 'year') {
+      set({ focusedPlanet: planet, activeYear: planet.year });
+      void get().fetchKnowledge(planet.year, 'main');
+    } else {
+      const yr = planet.wing === 'explorer' ? 2018 : 2020;
+      set({ focusedPlanet: planet, activeYear: yr });
+      void get().fetchKnowledge(yr, planet.wing);
+    }
   },
 
   jumpToYear: (year) => {
-    const { fallback2D } = get();
+    const { fallback2D, visitedYears } = get();
     soundEngine.playWarp();
+
+    const nextVisited = visitedYears.includes(year) ? visitedYears : [...visitedYears, year];
+    void savePersistedKey('VISITED_YEARS', nextVisited);
+    void get().fetchKnowledge(year, 'main');
+
     if (fallback2D) {
-      set({ viewMode: 'chamber', activeYear: year, selectedExhibitId: null });
+      set({
+        viewMode: 'chamber',
+        activeYear: year,
+        focusedPlanet: null,
+        selectedExhibitId: null,
+        nearbyExhibitId: null,
+        activeModal: null,
+        visitedYears: nextVisited,
+      });
       return;
     }
-    set({ viewMode: 'warping', activeYear: year, selectedExhibitId: null });
+
+    // Stage 1: Plunge into Gargantua's Event Horizon -> Stage 2: Wormhole -> Stage 3: Walkable Earth Museum
+    set({
+      viewMode: 'plunging',
+      plungeTarget: 'chamber',
+      activeYear: year,
+      focusedPlanet: null,
+      selectedExhibitId: null,
+      nearbyExhibitId: null,
+      activeModal: null,
+      visitedYears: nextVisited,
+    });
     setTimeout(() => {
-      set({ viewMode: 'chamber' });
+      if (get().viewMode === 'plunging') {
+        set({ viewMode: 'warping' });
+      }
     }, 950);
+    setTimeout(() => {
+      if (get().viewMode === 'warping' || get().viewMode === 'plunging') {
+        set({ viewMode: 'chamber' });
+      }
+    }, 1750);
   },
 
   enterWing: (wing) => {
-    const { fallback2D } = get();
+    const { fallback2D, visitedYears } = get();
     soundEngine.playWarp();
-    const targetMode: ViewMode = wing === 'explorer' ? 'wing-explorer' : 'wing-ocean';
+    const targetMode = wing === 'explorer' ? 'wing-explorer' : 'wing-ocean';
     const targetYear = wing === 'explorer' ? 2018 : 2020;
+    const nextVisited = visitedYears.includes(targetYear)
+      ? visitedYears
+      : [...visitedYears, targetYear];
+    void savePersistedKey('VISITED_YEARS', nextVisited);
+    void get().fetchKnowledge(targetYear, wing);
+
     if (fallback2D) {
-      set({ viewMode: targetMode, activeYear: targetYear, selectedExhibitId: null });
+      set({
+        viewMode: targetMode,
+        activeYear: targetYear,
+        focusedPlanet: null,
+        selectedExhibitId: null,
+        nearbyExhibitId: null,
+        activeModal: null,
+        visitedYears: nextVisited,
+      });
       return;
     }
-    set({ viewMode: 'warping', activeYear: targetYear, selectedExhibitId: null });
+
+    set({
+      viewMode: 'plunging',
+      plungeTarget: targetMode,
+      activeYear: targetYear,
+      focusedPlanet: null,
+      selectedExhibitId: null,
+      nearbyExhibitId: null,
+      activeModal: null,
+      visitedYears: nextVisited,
+    });
     setTimeout(() => {
-      set({ viewMode: targetMode });
+      if (get().viewMode === 'plunging') {
+        set({ viewMode: 'warping' });
+      }
     }, 950);
+    setTimeout(() => {
+      if (get().viewMode === 'warping' || get().viewMode === 'plunging') {
+        set({ viewMode: targetMode });
+      }
+    }, 1750);
+  },
+
+  enterCasino3D: () => {
+    const { fallback2D } = get();
+    soundEngine.playChip();
+    if (fallback2D) {
+      set({ activeModal: 'casino' });
+      return;
+    }
+    set({
+      viewMode: 'casino-3d',
+      focusedPlanet: null,
+      selectedExhibitId: null,
+      nearbyExhibitId: null,
+      activeModal: null,
+    });
   },
 
   returnToHub: () => {
-    set({ viewMode: 'hub', selectedExhibitId: null, activeModal: null });
+    soundEngine.playChip();
+    set({
+      viewMode: 'hub',
+      focusedPlanet: null,
+      selectedExhibitId: null,
+      nearbyExhibitId: null,
+      activeModal: null,
+    });
   },
 
   selectExhibit: (id) => {
     if (id) {
       const hasGlitch = MATRIX_GLITCHES.some((g) => g.exhibitId === id);
       if (hasGlitch) soundEngine.playGlitch();
+      get().collectExhibit(id);
     }
     set({ selectedExhibitId: id, activeModal: id ? 'exhibit' : null });
+  },
+
+  setNearbyExhibitId: (id) => {
+    if (get().nearbyExhibitId !== id) {
+      set({ nearbyExhibitId: id });
+    }
+  },
+
+  collectExhibit: (id) => {
+    const { collectedExhibitIds } = get();
+    if (collectedExhibitIds.includes(id)) return false;
+    const next = [...collectedExhibitIds, id];
+    set({ collectedExhibitIds: next });
+    void savePersistedKey('COLLECTED_EXHIBITS', next);
+    get().addTokens(10);
+    soundEngine.playChip();
+    return true;
+  },
+
+  fetchKnowledge: async (year, wing) => {
+    const key = `${wing}-${year}`;
+    const cached = clientKnowledgeCache.get(key);
+    if (cached) {
+      set({ activeKnowledge: cached, loadingKnowledge: false });
+      return;
+    }
+    set({ loadingKnowledge: true });
+    try {
+      const res = await fetch(`/api/knowledge?year=${year}&wing=${wing}`);
+      if (!res.ok) throw new Error('Failed');
+      const payload = (await res.json()) as KnowledgePayload;
+      clientKnowledgeCache.set(key, payload);
+      set({ activeKnowledge: payload, loadingKnowledge: false });
+    } catch {
+      set({ loadingKnowledge: false });
+    }
   },
 
   setActiveModal: (modal) => set({ activeModal: modal }),
@@ -246,7 +435,9 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
 
   reportGlitch: (exhibitId, reason) => {
     const match = MATRIX_GLITCHES.find((g) => g.exhibitId === exhibitId);
-    const alreadyReported = get().glitchReports.some((r) => r.exhibitId === exhibitId && r.isCorrect);
+    const alreadyReported = get().glitchReports.some(
+      (r) => r.exhibitId === exhibitId && r.isCorrect
+    );
     const isCorrect = Boolean(match);
     const reward = isCorrect && !alreadyReported ? match!.rewardTokens : 0;
 

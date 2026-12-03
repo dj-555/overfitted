@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { p2pManager } from '@/lib/p2p';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { TopTelemetryBar } from '@/components/hud/TopTelemetryBar';
+import { PlanetTelemetryCard } from '@/components/hud/PlanetTelemetryCard';
 import { ChronoRingScrubber } from '@/components/hud/ChronoRingScrubber';
 import { ChamberOverlay } from '@/components/hud/ChamberOverlay';
 import { Fallback2DView } from '@/components/hud/Fallback2DView';
@@ -13,6 +14,7 @@ import { CasinoModal } from '@/components/modals/CasinoModal';
 import { DataDetectiveModal } from '@/components/modals/DataDetectiveModal';
 import { GlitchJournalModal } from '@/components/modals/GlitchJournalModal';
 import { CuratorChatDrawer } from '@/components/modals/CuratorChatDrawer';
+import { PasseportModal } from '@/components/modals/PasseportModal';
 
 const MuseumCanvas = dynamic(
   () => import('@/components/3d/MuseumCanvas').then((m) => m.MuseumCanvas),
@@ -30,17 +32,19 @@ export default function HomePage() {
   const setPeers = useMuseumStore((s) => s.setPeers);
   const receiveRemoteNote = useMuseumStore((s) => s.receiveRemoteNote);
 
-  // Hydrate persisted IndexedDB state on mount
+  // Hydrate persisted IndexedDB state + MongoDB MCP exhibits on mount
   useEffect(() => {
     void hydrate();
   }, [hydrate]);
 
-  // Connect Trystero WebRTC P2P room for current chamber/hub
+  // Connect Trystero WebRTC P2P room for current walkable museum or galaxy hub
   useEffect(() => {
     const roomId =
       viewMode === 'chamber'
         ? `cm2046-year-${activeYear}`
-        : `cm2046-${viewMode === 'warping' ? 'hub' : viewMode}`;
+        : `cm2046-${
+            viewMode === 'warping' || viewMode === 'plunging' ? 'hub' : viewMode
+          }`;
 
     p2pManager.connect(
       roomId,
@@ -57,6 +61,7 @@ export default function HomePage() {
       {fallback2D ? <Fallback2DView /> : <MuseumCanvas />}
 
       <TopTelemetryBar />
+      <PlanetTelemetryCard />
       <ChronoRingScrubber />
       <ChamberOverlay />
 
@@ -65,6 +70,7 @@ export default function HomePage() {
       <DataDetectiveModal />
       <GlitchJournalModal />
       <CuratorChatDrawer />
+      <PasseportModal />
     </div>
   );
 }

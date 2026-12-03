@@ -1,26 +1,26 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, Float } from '@react-three/drei';
 import * as THREE from 'three';
-import { ALL_YEAR_CHAMBERS } from '@/lib/catalog';
+import { ALL_YEAR_CHAMBERS, getEraForYear } from '@/lib/catalog';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { gargantuaFragmentShader, gargantuaVertexShader } from '@/shaders/gargantua.glsl';
+import { EarthPlanetNode } from './EarthPlanetNode';
 
 export function GargantuaHub() {
-  const activeYear = useMuseumStore((s) => s.activeYear);
+  const focusedPlanet = useMuseumStore((s) => s.focusedPlanet);
   const unlocked2046 = useMuseumStore((s) => s.unlocked2046);
+  const lowGpuMode = useMuseumStore((s) => s.lowGpuMode);
+  const viewMode = useMuseumStore((s) => s.viewMode);
+
+  const focusPlanet = useMuseumStore((s) => s.focusPlanet);
   const jumpToYear = useMuseumStore((s) => s.jumpToYear);
   const enterWing = useMuseumStore((s) => s.enterWing);
 
-  const [hoveredYear, setHoveredYear] = useState<number | null>(null);
-
   const shaderRef = useRef<THREE.ShaderMaterial>(null);
   const billboardRef = useRef<THREE.Mesh>(null);
-  const ringRef = useRef<THREE.InstancedMesh>(null);
-  const wing2Ref = useRef<THREE.Group>(null);
-  const wing3Ref = useRef<THREE.Group>(null);
+  const galaxyRef = useRef<THREE.Points>(null);
 
   const uniforms = useMemo(
     () => ({
@@ -30,88 +30,105 @@ export function GargantuaHub() {
     []
   );
 
-  // Starfield buffer (3,500 stars, 1 draw call)
-  const starGeo = useMemo(() => {
-    const count = 3500;
+  // Spiral Galaxy Dust + Deep Starfield (MCU / Cosmic Multiverse look)
+  const galaxyGeo = useMemo(() => {
+    const count = lowGpuMode ? 3200 : 8500;
     const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+
+    const coreColor = new THREE.Color('#ffbe76');
+    const midColor = new THREE.Color('#38bdf8');
+    const outerColor = new THREE.Color('#a855f7');
+    const temp = new THREE.Color();
+
     for (let i = 0; i < count; i++) {
-      const r = 35 + Math.random() * 65;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = r * Math.cos(phi);
+      if (i < count * 0.72) {
+        // 4 Spiral Galaxy Arms around Gargantua
+        const radius = 8.5 + Math.pow(Math.random(), 0.85) * 38.0;
+        const armAngle = ((i % 4) / 4) * Math.PI * 2;
+        const spinAngle = radius * 0.24;
+        const spread = (Math.random() - 0.5) * 2.6;
+        const angle = armAngle + spinAngle + (Math.random() - 0.5) * 0.45;
+
+        positions[i * 3] = Math.cos(angle) * radius + spread;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * (1.8 + radius * 0.04);
+        positions[i * 3 + 2] = Math.sin(angle) * radius + spread;
+
+        const t = Math.min(1, (radius - 8.5) / 36.0);
+        temp.copy(coreColor).lerp(t < 0.5 ? midColor : outerColor, t);
+      } else {
+        // Deep spherical star dome
+        const r = 48 + Math.random() * 65;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        positions[i * 3 + 2] = r * Math.cos(phi);
+        temp.set('#e2e8f0');
+      }
+
+      colors[i * 3] = temp.r;
+      colors[i * 3 + 1] = temp.g;
+      colors[i * 3 + 2] = temp.b;
     }
+
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     return geo;
-  }, []);
-
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  const colorHelper = useMemo(() => new THREE.Color(), []);
+  }, [lowGpuMode]);
 
   useFrame(({ clock, camera }) => {
     const t = clock.getElapsedTime();
     if (shaderRef.current) {
       shaderRef.current.uniforms.uTime.value = t;
+      shaderRef.current.uniforms.uWarpIntensity.value = viewMode === 'plunging' ? 1.0 : 0.0;
     }
     if (billboardRef.current) {
       billboardRef.current.quaternion.copy(camera.quaternion);
     }
-
-    // Update 41-year orbital ring instances
-    if (ringRef.current) {
-      const radius = 12.5;
-      ALL_YEAR_CHAMBERS.forEach((meta, idx) => {
-        const angle = (idx / ALL_YEAR_CHAMBERS.length) * Math.PI * 2 + t * 0.04;
-        const x = Math.cos(angle) * radius;
-        const z = Math.sin(angle) * radius;
-        const y = Math.sin(angle * 2 + t * 0.5) * 0.28;
-
-        const isHovered = hoveredYear === meta.year;
-        const isActive = activeYear === meta.year;
-        const baseScale = meta.isMilestone ? 0.36 : 0.2;
-        const scale = baseScale * (isHovered ? 1.55 : isActive ? 1.35 : 1.0);
-
-        dummy.position.set(x, y, z);
-        dummy.rotation.set(t * 0.6 + idx, t * 0.4, 0);
-        dummy.scale.setScalar(scale);
-        dummy.updateMatrix();
-        ringRef.current!.setMatrixAt(idx, dummy.matrix);
-
-        colorHelper.set(isHovered ? '#FFFFFF' : meta.accentColor);
-        ringRef.current!.setColorAt(idx, colorHelper);
-      });
-      ringRef.current.instanceMatrix.needsUpdate = true;
-      if (ringRef.current.instanceColor) ringRef.current.instanceColor.needsUpdate = true;
-    }
-
-    if (wing2Ref.current) {
-      const a = t * 0.08;
-      wing2Ref.current.position.set(Math.cos(a) * 17.5, Math.sin(a) * 4.2, Math.sin(a) * 17.5);
-    }
-    if (wing3Ref.current) {
-      const a = t * 0.08 + Math.PI;
-      wing3Ref.current.position.set(Math.cos(a) * 17.5, -Math.sin(a) * 4.2, Math.sin(a) * 17.5);
+    if (galaxyRef.current) {
+      galaxyRef.current.rotation.y = t * 0.012;
     }
   });
 
   return (
-    <group>
-      {/* Starfield */}
-      <points geometry={starGeo}>
-        <pointsMaterial size={0.18} color="#dbeafe" transparent opacity={0.85} sizeAttenuation />
+    <group
+      onPointerMissed={() => {
+        if (focusedPlanet) focusPlanet(null);
+      }}
+    >
+      {/* Spiral Galaxy & Deep Starfield */}
+      <points ref={galaxyRef} geometry={galaxyGeo}>
+        <pointsMaterial
+          size={0.16}
+          vertexColors
+          transparent
+          opacity={0.85}
+          sizeAttenuation
+          depthWrite={false}
+        />
       </points>
 
-      {/* Black Hole Event Horizon Core */}
-      <mesh>
-        <sphereGeometry args={[2.8, 48, 48]} />
+      {/* Central Gargantua Black Hole Core */}
+      <mesh
+        onClick={(e) => {
+          e.stopPropagation();
+          if (focusedPlanet) {
+            if (focusedPlanet.kind === 'year') jumpToYear(focusedPlanet.year);
+            else enterWing(focusedPlanet.wing);
+          } else {
+            jumpToYear(2026);
+          }
+        }}
+      >
+        <sphereGeometry args={[3.1, 48, 48]} />
         <meshBasicMaterial color="#000000" />
       </mesh>
 
       {/* Gravitational Lensing + Photon Ring Billboard */}
       <mesh ref={billboardRef}>
-        <planeGeometry args={[22, 22]} />
+        <planeGeometry args={[25, 25]} />
         <shaderMaterial
           ref={shaderRef}
           vertexShader={gargantuaVertexShader}
@@ -122,112 +139,89 @@ export function GargantuaHub() {
         />
       </mesh>
 
-      {/* Tilted Equatorial Accretion Torus */}
-      <mesh rotation={[Math.PI * 0.44, 0, 0.12]}>
-        <torusGeometry args={[6.2, 0.35, 16, 96]} />
-        <meshBasicMaterial color="#ff9f43" transparent opacity={0.22} />
+      {/* Tilted Relativistic Accretion Plasma Disks */}
+      <mesh rotation={[Math.PI * 0.46, 0, 0.08]}>
+        <torusGeometry args={[6.8, 0.42, 16, 96]} />
+        <meshBasicMaterial color="#ff9f43" transparent opacity={0.28} />
+      </mesh>
+      <mesh rotation={[Math.PI * 0.46, 0, -0.06]}>
+        <torusGeometry args={[8.2, 0.14, 12, 96]} />
+        <meshBasicMaterial color="#fff3d1" transparent opacity={0.18} />
       </mesh>
 
-      {/* 41-Year Orbital Ring (2006 - 2046) */}
-      <instancedMesh
-        ref={ringRef}
-        args={[undefined, undefined, ALL_YEAR_CHAMBERS.length]}
-        onPointerMove={(e) => {
-          e.stopPropagation();
-          if (e.instanceId !== undefined) {
-            setHoveredYear(ALL_YEAR_CHAMBERS[e.instanceId].year);
-            document.body.style.cursor = 'pointer';
-          }
-        }}
-        onPointerOut={() => {
-          setHoveredYear(null);
-          document.body.style.cursor = 'auto';
-        }}
-        onClick={(e) => {
-          e.stopPropagation();
-          if (e.instanceId !== undefined) {
-            const meta = ALL_YEAR_CHAMBERS[e.instanceId];
-            jumpToYear(meta.year);
-          }
-        }}
-      >
-        <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial roughness={0.2} metalness={0.8} toneMapped={false} />
-      </instancedMesh>
+      {/* 41 Realistic Orbiting Earths (2006 - 2046) */}
+      {ALL_YEAR_CHAMBERS.map((meta, idx) => {
+        const era = getEraForYear(meta.year);
+        const isFocused =
+          focusedPlanet?.kind === 'year' && focusedPlanet.year === meta.year;
+        const radius = meta.year === 2046 ? 0.72 : meta.isMilestone ? 0.56 : 0.4;
 
-      {/* Hover Tooltip */}
-      {hoveredYear !== null && (
-        <Html center position={[0, 5.2, 0]} style={{ pointerEvents: 'none' }}>
-          <div className="rounded-xl border border-amber-300/30 bg-slate-950/85 px-3 py-1.5 text-center backdrop-blur-md">
-            <div className="font-mono-tech text-sm font-bold text-amber-300">
-              {hoveredYear} {hoveredYear === 2046 && !unlocked2046 ? '🔒 VIP' : ''}
-            </div>
-            <div className="text-[11px] text-slate-300">Cliquer pour plonger</div>
-          </div>
-        </Html>
-      )}
+        return (
+          <EarthPlanetNode
+            key={meta.year}
+            planetKey={`year-${meta.year}`}
+            label={String(meta.year)}
+            sublabel={meta.breakthrough.slice(0, 28)}
+            orbitRadius={meta.orbitRadius}
+            orbitSpeed={meta.orbitSpeed}
+            initialAngle={meta.initialAngle}
+            inclination={((idx % 5) - 2) * 0.65}
+            radius={radius}
+            eraValue={era.eraIndex}
+            seed={idx * 1.37 + 0.5}
+            accentColor={meta.accentColor}
+            hasRing={meta.year >= 2038 || meta.year === 2026}
+            isMilestone={meta.isMilestone}
+            isLocked={meta.year === 2046 && !unlocked2046}
+            isFocused={isFocused}
+            lowGpuMode={lowGpuMode}
+            onSelect={() => focusPlanet({ kind: 'year', year: meta.year })}
+            onDoubleSelect={() => jumpToYear(meta.year)}
+          />
+        );
+      })}
 
-      {/* Wing II Satellite — 2018 Namib Explorateurs */}
-      <group ref={wing2Ref}>
-        <Float speed={2} rotationIntensity={0.4} floatIntensity={0.6}>
-          <mesh
-            onClick={(e) => {
-              e.stopPropagation();
-              enterWing('explorer');
-            }}
-            onPointerOver={() => {
-              document.body.style.cursor = 'pointer';
-            }}
-            onPointerOut={() => {
-              document.body.style.cursor = 'auto';
-            }}
-          >
-            <icosahedronGeometry args={[0.95, 1]} />
-            <meshStandardMaterial
-              color="#f59e0b"
-              emissive="#f59e0b"
-              emissiveIntensity={1.2}
-              wireframe
-            />
-          </mesh>
-          <Html center position={[0, 1.5, 0]} style={{ pointerEvents: 'none' }}>
-            <div className="whitespace-nowrap rounded-full border border-amber-400/40 bg-slate-950/80 px-2.5 py-0.5 text-[11px] font-medium text-amber-300 backdrop-blur">
-              Aile II · Explorateurs (2018)
-            </div>
-          </Html>
-        </Float>
-      </group>
+      {/* Specialized Planet — Wing II: Namib Extreme Desert World (2018) */}
+      <EarthPlanetNode
+        planetKey="wing-explorer"
+        label="Aile II · Namib (2018)"
+        sublabel="Explorateurs Extrêmes"
+        orbitRadius={22.5}
+        orbitSpeed={0.032}
+        initialAngle={0.95}
+        inclination={3.4}
+        radius={0.82}
+        eraValue={3}
+        seed={77.2}
+        accentColor="#f59e0b"
+        hasRing
+        isMilestone
+        isFocused={focusedPlanet?.kind === 'wing' && focusedPlanet.wing === 'explorer'}
+        lowGpuMode={lowGpuMode}
+        onSelect={() => focusPlanet({ kind: 'wing', wing: 'explorer' })}
+        onDoubleSelect={() => enterWing('explorer')}
+      />
 
-      {/* Wing III Satellite — 2020 Surfrider Océan */}
-      <group ref={wing3Ref}>
-        <Float speed={2} rotationIntensity={0.4} floatIntensity={0.6}>
-          <mesh
-            onClick={(e) => {
-              e.stopPropagation();
-              enterWing('ocean');
-            }}
-            onPointerOver={() => {
-              document.body.style.cursor = 'pointer';
-            }}
-            onPointerOut={() => {
-              document.body.style.cursor = 'auto';
-            }}
-          >
-            <torusGeometry args={[0.85, 0.25, 16, 40]} />
-            <meshStandardMaterial
-              color="#06b6d4"
-              emissive="#06b6d4"
-              emissiveIntensity={1.2}
-              wireframe
-            />
-          </mesh>
-          <Html center position={[0, 1.5, 0]} style={{ pointerEvents: 'none' }}>
-            <div className="whitespace-nowrap rounded-full border border-cyan-400/40 bg-slate-950/80 px-2.5 py-0.5 text-[11px] font-medium text-cyan-300 backdrop-blur">
-              Aile III · Océan Surfrider (2020)
-            </div>
-          </Html>
-        </Float>
-      </group>
+      {/* Specialized Planet — Wing III: Surfrider Ocean World (2020) */}
+      <EarthPlanetNode
+        planetKey="wing-ocean"
+        label="Aile III · Surfrider (2020)"
+        sublabel="Océan & Surfeurs Citoyens"
+        orbitRadius={24.5}
+        orbitSpeed={0.028}
+        initialAngle={4.1}
+        inclination={-3.4}
+        radius={0.84}
+        eraValue={4}
+        seed={91.6}
+        accentColor="#06b6d4"
+        hasRing
+        isMilestone
+        isFocused={focusedPlanet?.kind === 'wing' && focusedPlanet.wing === 'ocean'}
+        lowGpuMode={lowGpuMode}
+        onSelect={() => focusPlanet({ kind: 'wing', wing: 'ocean' })}
+        onDoubleSelect={() => enterWing('ocean')}
+      />
     </group>
   );
 }

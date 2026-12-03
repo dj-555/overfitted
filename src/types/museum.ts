@@ -4,7 +4,19 @@ export type WingType = 'main' | 'explorer' | 'ocean';
 export type EraId = 'digital-dawn' | 'acceleration' | 'speculative-horizon';
 export type ArtifactShape = 'icosahedron' | 'torusKnot' | 'octahedron' | 'helix' | 'prism';
 export type GlitchType = 'anachronism' | 'inverted-blueprint' | 'curator-contradiction';
-export type ViewMode = 'hub' | 'warping' | 'chamber' | 'wing-explorer' | 'wing-ocean';
+export type ViewMode =
+  | 'hub'
+  | 'plunging'
+  | 'warping'
+  | 'chamber'
+  | 'wing-explorer'
+  | 'wing-ocean'
+  | 'casino-3d';
+
+export type FocusedPlanet =
+  | { kind: 'year'; year: number }
+  | { kind: 'wing'; wing: 'explorer' | 'ocean' }
+  | null;
 
 export interface ExhibitArtifact {
   id: string;
@@ -21,14 +33,24 @@ export interface ExhibitArtifact {
   vipLocked?: boolean;
   tags: string[];
   glitchId?: string;
+  imageUrl?: string;
+  sourceName?: string;
 }
 
 export interface YearChamberMeta {
   year: number;
   era: EraId;
   title: string;
+  planetName: string;
+  breakthrough: string;
   tagline: string;
   accentColor: string;
+  orbitRadius: number;
+  orbitSpeed: number;
+  initialAngle: number;
+  timeDilation: string;
+  wikiTopic: string;
+  nasaQuery: string;
   isMilestone: boolean;
   vipLocked: boolean;
 }

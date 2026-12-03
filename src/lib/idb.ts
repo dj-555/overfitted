@@ -10,6 +10,8 @@ const KEYS = {
   ROOM_NOTES: 'cm_room_notes',
   LOW_GPU: 'cm_low_gpu',
   FALLBACK_2D: 'cm_fallback_2d',
+  VISITED_YEARS: 'cm_visited_years',
+  COLLECTED_EXHIBITS: 'cm_collected_exhibits',
 } as const;
 
 export interface PersistedMuseumState {
@@ -21,6 +23,8 @@ export interface PersistedMuseumState {
   sharedNotes: RoomNote[];
   lowGpuMode: boolean;
   fallback2D: boolean;
+  visitedYears: number[];
+  collectedExhibitIds: string[];
 }
 
 export async function loadPersistedState(): Promise<Partial<PersistedMuseumState>> {
@@ -35,6 +39,8 @@ export async function loadPersistedState(): Promise<Partial<PersistedMuseumState
       sharedNotes,
       lowGpuMode,
       fallback2D,
+      visitedYears,
+      collectedExhibitIds,
     ] = await Promise.all([
       get<boolean>(KEYS.UNLOCKED_2046),
       get<number>(KEYS.CHRONO_TOKENS),
@@ -44,6 +50,8 @@ export async function loadPersistedState(): Promise<Partial<PersistedMuseumState
       get<RoomNote[]>(KEYS.ROOM_NOTES),
       get<boolean>(KEYS.LOW_GPU),
       get<boolean>(KEYS.FALLBACK_2D),
+      get<number[]>(KEYS.VISITED_YEARS),
+      get<string[]>(KEYS.COLLECTED_EXHIBITS),
     ]);
 
     return {
@@ -55,6 +63,8 @@ export async function loadPersistedState(): Promise<Partial<PersistedMuseumState
       ...(sharedNotes !== undefined && { sharedNotes }),
       ...(lowGpuMode !== undefined && { lowGpuMode }),
       ...(fallback2D !== undefined && { fallback2D }),
+      ...(visitedYears !== undefined && { visitedYears }),
+      ...(collectedExhibitIds !== undefined && { collectedExhibitIds }),
     };
   } catch {
     return {};
