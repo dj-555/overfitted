@@ -21,7 +21,6 @@ export function ExhibitPedestal({ exhibit, position }: ExhibitPedestalProps) {
 
   const [hovered, setHovered] = useState(false);
   const meshRef = useRef<THREE.Mesh>(null);
-  const ringRef = useRef<THREE.Mesh>(null);
 
   const glitch = MATRIX_GLITCHES.find((g) => g.exhibitId === exhibit.id);
   const isLocked = Boolean(exhibit.vipLocked && !unlocked2046);
@@ -41,54 +40,39 @@ export function ExhibitPedestal({ exhibit, position }: ExhibitPedestalProps) {
         meshRef.current.position.x = 0;
       }
     }
-    if (ringRef.current) {
-      const pulse = isNearby ? 1.12 + Math.sin(t * 5) * 0.06 : 1.0;
-      ringRef.current.scale.setScalar(pulse);
-    }
   });
 
-  const color = isLocked ? '#64748b' : glitch ? '#f43f5e' : exhibit.accentColor;
+  const color = isLocked ? '#64748b' : glitch ? '#e11d48' : exhibit.accentColor;
 
   return (
     <group position={position}>
-      {/* Sleek Obsidian Pedestal Plinth */}
-      <mesh position={[0, 0.48, 0]}>
-        <cylinderGeometry args={[0.68, 0.82, 0.96, 36]} />
-        <meshStandardMaterial color="#0b101b" metalness={0.85} roughness={0.22} />
+      {/* Classical White Museum Marble Plinth */}
+      <mesh position={[0, 0.52, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.92, 1.04, 0.92]} />
+        <meshStandardMaterial color="#f5f2ed" roughness={0.35} metalness={0.05} />
       </mesh>
-      <mesh position={[0, 0.97, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.56, 0.68, 36]} />
-        <meshBasicMaterial color={color} transparent opacity={0.7} />
-      </mesh>
-
-      {/* Subtle Glass Vitrine */}
-      <mesh position={[0, 1.56, 0]}>
-        <cylinderGeometry args={[0.66, 0.66, 1.18, 28]} />
-        <meshStandardMaterial
-          color="#e2e8f0"
-          transparent
-          opacity={0.06}
-          metalness={0.95}
-          roughness={0.08}
-        />
+      <mesh position={[0, 0.06, 0]} receiveShadow>
+        <boxGeometry args={[1.08, 0.12, 1.08]} />
+        <meshStandardMaterial color="#e5e0d8" roughness={0.45} />
       </mesh>
 
       {/* Proximity Floor Ring */}
-      <mesh ref={ringRef} position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.98, isNearby ? 1.24 : 1.06, 48]} />
+      <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.92, isNearby ? 1.15 : 1.0, 48]} />
         <meshBasicMaterial
-          color={isNearby ? '#fbbf24' : color}
+          color={isNearby ? '#d97706' : '#ffffff'}
           transparent
-          opacity={isNearby ? 0.95 : 0.35}
+          opacity={isNearby ? 0.9 : 0.4}
         />
       </mesh>
 
       {/* Floating Artifact Sculpture */}
-      <group position={[0, 1.62, 0]}>
-        <Float speed={2} rotationIntensity={0.18} floatIntensity={0.3}>
+      <group position={[0, 1.65, 0]}>
+        <Float speed={2} rotationIntensity={0.18} floatIntensity={0.28}>
           <mesh
             ref={meshRef}
-            scale={hovered || isNearby ? 1.2 : 1}
+            castShadow
+            scale={hovered || isNearby ? 1.18 : 1}
             onClick={(e) => {
               e.stopPropagation();
               selectExhibit(exhibit.id);
@@ -103,38 +87,40 @@ export function ExhibitPedestal({ exhibit, position }: ExhibitPedestalProps) {
               document.body.style.cursor = 'auto';
             }}
           >
-            {exhibit.shape === 'icosahedron' && <icosahedronGeometry args={[0.52, 0]} />}
-            {exhibit.shape === 'torusKnot' && <torusKnotGeometry args={[0.36, 0.11, 64, 16]} />}
-            {exhibit.shape === 'octahedron' && <octahedronGeometry args={[0.54, 0]} />}
-            {exhibit.shape === 'helix' && <torusGeometry args={[0.42, 0.13, 16, 48]} />}
-            {exhibit.shape === 'prism' && <cylinderGeometry args={[0.42, 0.42, 0.8, 6]} />}
+            {exhibit.shape === 'icosahedron' && <icosahedronGeometry args={[0.48, 0]} />}
+            {exhibit.shape === 'torusKnot' && <torusKnotGeometry args={[0.32, 0.1, 64, 16]} />}
+            {exhibit.shape === 'octahedron' && <octahedronGeometry args={[0.5, 0]} />}
+            {exhibit.shape === 'helix' && <torusGeometry args={[0.38, 0.12, 16, 48]} />}
+            {exhibit.shape === 'prism' && <cylinderGeometry args={[0.38, 0.38, 0.72, 6]} />}
 
             <meshStandardMaterial
               color={color}
-              emissive={color}
-              emissiveIntensity={hovered || isNearby ? 1.3 : 0.65}
+              roughness={0.2}
+              metalness={0.78}
               wireframe={Boolean(glitch || isLocked)}
-              roughness={0.18}
-              metalness={0.82}
             />
           </mesh>
         </Float>
       </group>
 
-      {/* Clean Minimal Plaque */}
-      <Html center position={[0, 2.55, 0]} style={{ pointerEvents: 'none' }}>
+      {/* Clean Gallery Plaque */}
+      <Html center position={[0, 2.48, 0]} style={{ pointerEvents: 'none' }}>
         <div
-          className={`max-w-[205px] rounded-xl border px-3 py-1.5 text-center backdrop-blur-xl transition ${
+          className={`max-w-[195px] rounded-xl border px-3 py-1.5 text-center shadow-lg backdrop-blur-md transition ${
             isNearby
-              ? 'border-amber-300/80 bg-[#070a14]/95 shadow-[0_0_25px_rgba(251,191,36,0.35)]'
-              : 'border-white/12 bg-[#070a14]/80'
+              ? 'border-amber-400 bg-slate-950/95 text-white'
+              : 'border-slate-900/15 bg-white/90 text-slate-900'
           }`}
         >
-          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-slate-400">
+          <div
+            className={`font-mono-tech text-[10px] uppercase tracking-wider ${
+              isNearby ? 'text-amber-300' : 'text-slate-500'
+            }`}
+          >
             {exhibit.year}
             {isLocked ? ' · 🔒 VIP' : glitch ? ' · ⚠ GLITCH' : isCollected ? ' · ✓ CAPTURÉ' : ''}
           </div>
-          <div className="line-clamp-2 text-xs font-semibold text-slate-100">{exhibit.title}</div>
+          <div className="line-clamp-2 text-xs font-semibold">{exhibit.title}</div>
           {isNearby && (
             <div className="mt-1 rounded bg-amber-400 px-2 py-0.5 font-mono-tech text-[10px] font-bold text-slate-950">
               [E] Inspecter {!isCollected ? '(+10 🪙)' : ''}

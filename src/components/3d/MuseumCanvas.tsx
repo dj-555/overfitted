@@ -20,6 +20,7 @@ export function MuseumCanvas() {
   return (
     <div className="fixed inset-0 z-0">
       <Canvas
+        shadows={!lowGpuMode}
         dpr={lowGpuMode ? [1, 1] : [1, 1.75]}
         camera={{
           position: [0, 13, 36],
@@ -37,7 +38,8 @@ export function MuseumCanvas() {
 
         <P2PAvatars />
 
-        {!lowGpuMode && (
+        {/* Bloom only in Cosmic Galaxy & Casino so sunlit white Iconic Mints gallery walls stay crisp */}
+        {!lowGpuMode && !isWalkable && (
           <EffectComposer>
             <Bloom
               luminanceThreshold={0.72}

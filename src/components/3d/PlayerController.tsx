@@ -20,14 +20,16 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
   const { camera, gl } = useThree();
   const activeModal = useMuseumStore((s) => s.activeModal);
   const selectedWallMedia = useMuseumStore((s) => s.selectedWallMedia);
+  const teleportSpot = useMuseumStore((s) => s.teleportSpot);
+  const teleportToSpot = useMuseumStore((s) => s.teleportToSpot);
   const setNearbyExhibitId = useMuseumStore((s) => s.setNearbyExhibitId);
   const selectExhibit = useMuseumStore((s) => s.selectExhibit);
 
   const keys = useRef<Record<string, boolean>>({});
-  const yaw = useRef(0);
-  const pitch = useRef(-0.02);
-  // Start elevated at [0, 2.8, 11.0] and smoothly glide down to eye-level [0, 1.75, 8.8]
-  const pos = useRef(new THREE.Vector3(0, 2.85, 11.0));
+  // Face slightly toward the sunlit left gallery wall + far rotunda on arrival
+  const yaw = useRef(0.35);
+  const pitch = useRef(-0.01);
+  const pos = useRef(new THREE.Vector3(1.5, 2.75, 12.2));
   const introGlide = useRef(0);
   const velY = useRef(0);
   const dragging = useRef(false);
@@ -35,13 +37,23 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
   const nearestRef = useRef<string | null>(null);
 
   useEffect(() => {
-    pos.current.set(0, 2.85, 11.0);
+    pos.current.set(1.5, 2.75, 12.2);
     introGlide.current = 0;
-    yaw.current = 0;
-    pitch.current = -0.02;
+    yaw.current = 0.35;
+    pitch.current = -0.01;
     velY.current = 0;
     camera.position.copy(pos.current);
   }, [camera]);
+
+  // Smooth waypoint glide when user clicks an Iconic-Mints floor light-ring
+  useEffect(() => {
+    if (!teleportSpot) return;
+    pos.current.set(teleportSpot[0], 1.75, teleportSpot[2]);
+    // Orient camera cleanly toward the left gallery wall artwork
+    yaw.current = Math.PI / 2;
+    pitch.current = 0.04;
+    teleportToSpot(null);
+  }, [teleportSpot, teleportToSpot]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -100,12 +112,11 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
     if (activeModal || selectedWallMedia) return;
     const dt = Math.min(delta, 0.05);
 
-    // Smooth gallery glide-in on arrival from Gargantua
     if (introGlide.current < 1) {
-      introGlide.current = Math.min(1, introGlide.current + dt * 1.5);
+      introGlide.current = Math.min(1, introGlide.current + dt * 1.45);
       const ease = 1 - Math.pow(1 - introGlide.current, 3);
-      pos.current.y = THREE.MathUtils.lerp(2.85, 1.75, ease);
-      pos.current.z = THREE.MathUtils.lerp(11.0, 8.8, ease);
+      pos.current.y = THREE.MathUtils.lerp(2.75, 1.75, ease);
+      pos.current.z = THREE.MathUtils.lerp(12.2, 10.2, ease);
     }
 
     if (playerInput.yawDelta !== 0 || playerInput.pitchDelta !== 0) {
@@ -148,20 +159,9 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
       }
     }
 
-    const radialDist = Math.hypot(pos.current.x, pos.current.z);
-    if (radialDist > 12.6) {
-      const scale = 12.6 / radialDist;
-      pos.current.x *= scale;
-      pos.current.z *= scale;
-    }
-
-    const dxCenter = pos.current.x;
-    const dzCenter = pos.current.z + 1.0;
-    const dCenter = Math.hypot(dxCenter, dzCenter);
-    if (dCenter < 1.65 && dCenter > 0.001) {
-      pos.current.x = (dxCenter / dCenter) * 1.65;
-      pos.current.z = -1.0 + (dzCenter / dCenter) * 1.65;
-    }
+    // Rectangular Grand Gallery Hall Bounds (x in [-8.6, 8.6], z in [-13.2, 13.8])
+    pos.current.x = THREE.MathUtils.clamp(pos.current.x, -8.6, 8.6);
+    pos.current.z = THREE.MathUtils.clamp(pos.current.z, -12.6, 13.8);
 
     let closestId: string | null = null;
     let closestDist = 3.2;
@@ -171,9 +171,9 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
       const dz = pos.current.z - p.position[2];
       const dist = Math.hypot(dx, dz);
 
-      if (dist < 1.25 && dist > 0.001) {
-        pos.current.x = p.position[0] + (dx / dist) * 1.25;
-        pos.current.z = p.position[2] + (dz / dist) * 1.25;
+      if (dist < 1.15 && dist > 0.001) {
+        pos.current.x = p.position[0] + (dx / dist) * 1.15;
+        pos.current.z = p.position[2] + (dz / dist) * 1.15;
       }
 
       if (dist < closestDist) {

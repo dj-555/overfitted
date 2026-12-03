@@ -1,48 +1,36 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { Award, Cpu, Eye, Volume2, VolumeX } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ChevronDown, Compass, Cpu, Eye, Map, Volume2, VolumeX, Waves } from 'lucide-react';
 import { DETECTIVE_ANOMALIES, MATRIX_GLITCHES } from '@/lib/catalog';
 import { computeGlobalImpact } from '@/lib/metrics';
-import { narratorEngine } from '@/lib/narrator';
 import { useMuseumStore } from '@/store/useMuseumStore';
-import { Button } from '@/components/ui/button';
 
 export function TopTelemetryBar() {
   const viewMode = useMuseumStore((s) => s.viewMode);
   const activeYear = useMuseumStore((s) => s.activeYear);
   const exhibits = useMuseumStore((s) => s.exhibits);
   const simulatedAnomalyId = useMuseumStore((s) => s.simulatedAnomalyId);
-  const peers = useMuseumStore((s) => s.peers);
   const glitchReports = useMuseumStore((s) => s.glitchReports);
   const visitedYears = useMuseumStore((s) => s.visitedYears);
-  const collectedExhibitIds = useMuseumStore((s) => s.collectedExhibitIds);
   const audioEnabled = useMuseumStore((s) => s.audioEnabled);
-  const autoNarrate = useMuseumStore((s) => s.autoNarrate);
   const lowGpuMode = useMuseumStore((s) => s.lowGpuMode);
   const fallback2D = useMuseumStore((s) => s.fallback2D);
-  const chronoTokens = useMuseumStore((s) => s.chronoTokens);
 
   const setActiveModal = useMuseumStore((s) => s.setActiveModal);
   const returnToHub = useMuseumStore((s) => s.returnToHub);
   const enterWing = useMuseumStore((s) => s.enterWing);
   const enterCasino3D = useMuseumStore((s) => s.enterCasino3D);
   const toggleAudio = useMuseumStore((s) => s.toggleAudio);
-  const toggleAutoNarrate = useMuseumStore((s) => s.toggleAutoNarrate);
   const toggleLowGpu = useMuseumStore((s) => s.toggleLowGpu);
   const toggleFallback2D = useMuseumStore((s) => s.toggleFallback2D);
 
-  const [isSpeaking, setIsSpeaking] = useState(false);
-
-  useEffect(() => {
-    return narratorEngine.subscribe((speaking) => setIsSpeaking(speaking));
-  }, []);
+  const [wingsOpen, setWingsOpen] = useState(false);
 
   const activeAnomaly = useMemo(
     () => DETECTIVE_ANOMALIES.find((a) => a.id === simulatedAnomalyId) ?? null,
     [simulatedAnomalyId]
   );
-
   const impact = useMemo(
     () => computeGlobalImpact(exhibits, activeAnomaly),
     [exhibits, activeAnomaly]
@@ -53,187 +41,213 @@ export function TopTelemetryBar() {
     return unique.size;
   }, [glitchReports]);
 
-  const peerCount = Object.keys(peers).length;
+  const isWalkable =
+    viewMode === 'chamber' || viewMode === 'wing-explorer' || viewMode === 'wing-ocean';
 
-  return (
-    <header className="pointer-events-auto fixed inset-x-0 top-0 z-30 border-b border-white/[0.08] bg-[#04060d]/75 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-8">
-        {/* Left: Minimal Brand Mark */}
+  // Iconic Mints Minimal Gallery Top Bar when inside any sunlit 3D Earth Museum
+  if (isWalkable && !fallback2D) {
+    return (
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between px-6 py-5">
         <button
           type="button"
           onClick={returnToHub}
-          className="flex items-center gap-2.5 text-left transition hover:opacity-85"
+          className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-slate-950/65 px-4 py-2 text-left text-white backdrop-blur-md transition hover:bg-slate-950/85"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-amber-300/60 bg-amber-400/15">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/30 font-display text-sm font-bold">
+            CM
           </span>
-          <span className="font-display text-sm font-semibold tracking-tight text-white">
-            ChronoMusée
-          </span>
-          <span className="hidden rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono-tech text-[10px] text-amber-300 sm:inline">
-            {viewMode === 'hub' ? '2006–2046' : activeYear}
-          </span>
+          <div>
+            <div className="font-mono-tech text-[10px] tracking-[0.2em] text-amber-300">
+              CHRONOMUSÉE
+            </div>
+            <div className="font-display text-xs font-semibold">
+              {viewMode === 'wing-explorer'
+                ? 'AILE II · NAMIB 2018'
+                : viewMode === 'wing-ocean'
+                  ? 'AILE III · OCÉAN 2020'
+                  : `TERRE · ${activeYear}`}
+            </div>
+          </div>
         </button>
 
-        {/* Center: Dot-Prefixed Editorial Navigation (Inspired by Awwwards Reference) */}
-        <nav className="hidden items-center gap-5 text-xs font-normal text-slate-300 lg:flex">
+        {/* Iconic Mints Signature White Floating Pill (Top-Right) */}
+        <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1.5 text-slate-900 shadow-[0_10px_30px_rgba(0,0,0,0.22)] backdrop-blur-md">
           <button
             type="button"
             onClick={returnToHub}
-            className={`flex items-center gap-1.5 transition hover:text-white ${
-              viewMode === 'hub' ? 'font-medium text-white' : ''
-            }`}
+            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition hover:bg-slate-100"
+            title="Retour à la Galaxie Gargantua"
           >
-            <span className="text-[8px] text-amber-300">■</span> Galaxie
-          </button>
-          <button
-            type="button"
-            onClick={() => enterWing('explorer')}
-            className={`flex items-center gap-1.5 transition hover:text-white ${
-              viewMode === 'wing-explorer' ? 'font-medium text-amber-300' : ''
-            }`}
-          >
-            <span className="text-[8px] text-slate-500">■</span> Namib 2018
-          </button>
-          <button
-            type="button"
-            onClick={() => enterWing('ocean')}
-            className={`flex items-center gap-1.5 transition hover:text-white ${
-              viewMode === 'wing-ocean' ? 'font-medium text-cyan-300' : ''
-            }`}
-          >
-            <span className="text-[8px] text-slate-500">■</span> Océan 2020
-          </button>
-          <button
-            type="button"
-            onClick={enterCasino3D}
-            className={`flex items-center gap-1.5 transition hover:text-white ${
-              viewMode === 'casino-3d' ? 'font-medium text-amber-300' : ''
-            }`}
-          >
-            <span className="text-[8px] text-slate-500">■</span> Casino 3D
+            <Map className="h-4 w-4" />
+            <span className="hidden sm:inline">Galaxie</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveModal('detective')}
-            className="flex items-center gap-1.5 transition hover:text-white"
+            className="rounded-full px-2.5 py-1.5 font-mono-tech text-[11px] font-semibold transition hover:bg-slate-100"
+            title="Audit Data Detective"
           >
-            <span
-              className={`text-[8px] ${
-                impact.isCorrupted ? 'text-rose-400' : 'text-emerald-400'
-              }`}
+            {impact.totalImpact.toLocaleString('fr-FR')}
+          </button>
+          <button
+            type="button"
+            onClick={toggleLowGpu}
+            className={`rounded-full p-2 transition ${
+              lowGpuMode ? 'bg-amber-200 text-slate-950' : 'hover:bg-slate-100'
+            }`}
+            title="Mode Éco GPU / Ombres"
+          >
+            <Cpu className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={toggleFallback2D}
+            className="rounded-full p-2 transition hover:bg-slate-100"
+            title="Mode Accessible 2D"
+          >
+            <Eye className="h-4 w-4" />
+          </button>
+        </div>
+      </header>
+    );
+  }
+
+  // Delta Cafés Inspired Centered Floating Pill Navbar (Galaxy Hub & 2D Mode)
+  return (
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-3 px-4 pt-4 sm:px-8">
+      {/* Far-Left Ambient Audio Pill */}
+      <button
+        type="button"
+        onClick={toggleAudio}
+        className="pointer-events-auto hidden h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#120b0a]/85 text-white shadow-xl backdrop-blur-2xl transition hover:border-amber-300/60 md:flex"
+        title={audioEnabled ? 'Couper ambiance spatiale' : 'Activer ambiance spatiale'}
+      >
+        {audioEnabled ? (
+          <Volume2 className="h-4 w-4 text-amber-300" />
+        ) : (
+          <VolumeX className="h-4 w-4 text-slate-300" />
+        )}
+      </button>
+
+      {/* Centered Oversized Floating Pill Navbar with Center Emblem */}
+      <nav className="pointer-events-auto relative mx-auto flex h-16 w-full max-w-5xl items-center justify-between rounded-full border border-white/15 bg-[#120b0a]/85 px-6 shadow-[0_20px_60px_rgba(0,0,0,0.75)] backdrop-blur-2xl sm:px-8">
+        {/* Left Nav Group */}
+        <div className="flex items-center gap-4 text-xs font-semibold tracking-wider text-slate-200 sm:gap-7">
+          <button
+            type="button"
+            onClick={returnToHub}
+            className={`uppercase transition hover:text-amber-300 ${
+              viewMode === 'hub' ? 'text-amber-300' : ''
+            }`}
+          >
+            Galaxie
+          </button>
+
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setWingsOpen((o) => !o)}
+              className="flex items-center gap-1 uppercase transition hover:text-amber-300"
             >
-              ■
-            </span>
-            Audit {impact.totalImpact.toLocaleString('fr-FR')}
+              Ailes <ChevronDown className="h-3.5 w-3.5" />
+            </button>
+            {wingsOpen && (
+              <div className="absolute left-0 top-11 z-50 w-56 rounded-2xl border border-white/15 bg-[#120b0a]/95 p-2 shadow-2xl backdrop-blur-2xl">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWingsOpen(false);
+                    enterWing('explorer');
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-amber-200 hover:bg-white/10"
+                >
+                  <Compass className="h-4 w-4" />
+                  Aile II · Namib (2018)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWingsOpen(false);
+                    enterWing('ocean');
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-cyan-200 hover:bg-white/10"
+                >
+                  <Waves className="h-4 w-4" />
+                  Aile III · Surfrider (2020)
+                </button>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={enterCasino3D}
+            className="hidden uppercase transition hover:text-amber-300 sm:inline"
+          >
+            Casino 3D
+          </button>
+        </div>
+
+        {/* Center Delta-Style Geometric Crest Emblem */}
+        <button
+          type="button"
+          onClick={returnToHub}
+          className="flex h-12 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-b from-rose-600 to-amber-500 text-white shadow-[0_0_24px_rgba(225,29,72,0.5)] transition hover:scale-105"
+          title="ChronoMusée 2046"
+        >
+          <span className="font-display text-xs font-bold tracking-wider">CM46</span>
+          <span className="font-mono-tech text-[8px] opacity-90">GARGANTUA</span>
+        </button>
+
+        {/* Right Nav Group */}
+        <div className="flex items-center gap-4 text-xs font-semibold tracking-wider text-slate-200 sm:gap-7">
+          <button
+            type="button"
+            onClick={() => setActiveModal('detective')}
+            className="uppercase transition hover:text-emerald-300"
+          >
+            Audit{' '}
+            <span className={impact.isCorrupted ? 'text-rose-400' : 'text-emerald-300'}>●</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveModal('glitches')}
-            className="flex items-center gap-1.5 transition hover:text-white"
+            className="hidden uppercase transition hover:text-rose-300 md:inline"
           >
-            <span className="text-[8px] text-rose-400">■</span> Anomalies {solvedGlitches}/
-            {MATRIX_GLITCHES.length}
+            Anomalies {solvedGlitches}/{MATRIX_GLITCHES.length}
           </button>
-        </nav>
-
-        {/* Right: Voice Guide, Passeport, P2P, Utility Toggles & Rectangular CTA */}
-        <div className="flex items-center gap-2">
-          {/* Voice Narrator Indicator / Toggle */}
-          <button
-            type="button"
-            onClick={() => {
-              if (isSpeaking) narratorEngine.stop();
-              else toggleAutoNarrate();
-            }}
-            className={`hidden items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] transition sm:flex ${
-              isSpeaking || autoNarrate
-                ? 'border-amber-300/45 bg-amber-400/15 text-amber-200'
-                : 'border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/10'
-            }`}
-            title="Activer/Couper l'audioguide vocal automatique"
-          >
-            {isSpeaking ? (
-              <span className="flex h-3 items-end gap-0.5">
-                <span className="h-3 w-0.5 bg-amber-300 animate-voice-bar" />
-                <span className="h-2 w-0.5 bg-amber-300 animate-voice-bar" />
-                <span className="h-3 w-0.5 bg-amber-300 animate-voice-bar" />
-              </span>
-            ) : (
-              <Volume2 className="h-3.5 w-3.5" />
-            )}
-            <span>{isSpeaking ? 'Stop Voix' : autoNarrate ? 'Voix Auto' : 'Voix'}</span>
-          </button>
-
           <button
             type="button"
             onClick={() => setActiveModal('passeport')}
-            className="flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono-tech text-[11px] text-slate-200 transition hover:bg-white/10"
-            title="Passeport Temporel & Jetons"
+            className="uppercase transition hover:text-cyan-300"
           >
-            <Award className="h-3.5 w-3.5 text-amber-300" />
-            <span>
-              {visitedYears.length}/41 · {collectedExhibitIds.length}★ · {chronoTokens}🪙
-            </span>
+            {visitedYears.length}/41
           </button>
-
-          <span
-            className="hidden items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono-tech text-[11px] text-cyan-300 md:flex"
-            title="Visiteurs WebRTC P2P en direct"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            {peerCount + 1} P2P
-          </span>
-
-          <button
-            type="button"
-            onClick={toggleAudio}
-            className="rounded-md border border-white/10 bg-white/[0.03] p-1.5 text-slate-300 hover:bg-white/10"
-            title={audioEnabled ? 'Couper ambiance' : 'Ambiance spatiale'}
-          >
-            {audioEnabled ? (
-              <Volume2 className="h-3.5 w-3.5 text-amber-300" />
-            ) : (
-              <VolumeX className="h-3.5 w-3.5" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleLowGpu}
-            className={`hidden rounded-md border p-1.5 transition sm:block ${
-              lowGpuMode
-                ? 'border-amber-400/40 bg-amber-400/20 text-amber-200'
-                : 'border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/10'
-            }`}
-            title="Mode Éco GPU"
-          >
-            <Cpu className="h-3.5 w-3.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleFallback2D}
-            className={`rounded-md border px-2 py-1 text-[11px] transition ${
-              fallback2D
-                ? 'border-cyan-400/40 bg-cyan-400/20 text-cyan-200'
-                : 'border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/10'
-            }`}
-            title="Mode Accessible 2D"
-          >
-            <Eye className="inline h-3.5 w-3.5 sm:mr-1" />
-            <span className="hidden sm:inline">{fallback2D ? '3D' : '2D'}</span>
-          </button>
-
-          <Button
-            variant="editorial"
-            size="sm"
-            onClick={() => setActiveModal('curator')}
-            className="h-8"
-          >
-            IA Guide
-          </Button>
         </div>
+      </nav>
+
+      {/* Far-Right Accessibility / GPU Pill */}
+      <div className="pointer-events-auto hidden h-12 items-center gap-1.5 rounded-full border border-white/15 bg-[#120b0a]/85 px-3 shadow-xl backdrop-blur-2xl md:flex">
+        <button
+          type="button"
+          onClick={toggleLowGpu}
+          className={`rounded-full p-1.5 transition ${
+            lowGpuMode ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
+          }`}
+          title="Mode Éco GPU"
+        >
+          <Cpu className="h-3.5 w-3.5" />
+        </button>
+        <button
+          type="button"
+          onClick={toggleFallback2D}
+          className={`rounded-full px-2 py-1 text-[11px] font-semibold transition ${
+            fallback2D ? 'bg-cyan-400 text-slate-950' : 'text-slate-200 hover:text-white'
+          }`}
+          title="Mode Accessible 2D"
+        >
+          {fallback2D ? '3D' : '2D'}
+        </button>
       </div>
     </header>
   );

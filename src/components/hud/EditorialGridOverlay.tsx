@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ArrowRight, ChevronRight, Volume2 } from 'lucide-react';
+import { ArrowRight, Globe2, Volume2 } from 'lucide-react';
 import { getChamberMeta } from '@/lib/catalog';
 import { narratorEngine } from '@/lib/narrator';
 import { useMuseumStore } from '@/store/useMuseumStore';
@@ -12,136 +11,233 @@ function proxyImg(url: string) {
   return `/api/image-proxy?url=${encodeURIComponent(url)}`;
 }
 
+const ERA_SLIDES = [
+  {
+    num: '01',
+    year: 2010,
+    title: 'Aube Numérique & Science Ouverte (2006–2015)',
+    headline: 'Chaque époque révèle une percée humaine.',
+  },
+  {
+    num: '02',
+    year: 2022,
+    title: 'Explorateurs, Océan & Télescope JWST (2016–2026)',
+    headline: 'Des abysses du Namib aux confins de Webb.',
+  },
+  {
+    num: '03',
+    year: 2038,
+    title: 'Horizon Solarpunk & Fusion (2027–2046)',
+    headline: 'Le futur reconstruit depuis Gargantua.',
+  },
+];
+
 export function EditorialGridOverlay() {
   const viewMode = useMuseumStore((s) => s.viewMode);
   const focusedPlanet = useMuseumStore((s) => s.focusedPlanet);
   const activeYear = useMuseumStore((s) => s.activeYear);
   const activeKnowledge = useMuseumStore((s) => s.activeKnowledge);
+
+  const focusPlanet = useMuseumStore((s) => s.focusPlanet);
   const jumpToYear = useMuseumStore((s) => s.jumpToYear);
   const selectWallMedia = useMuseumStore((s) => s.selectWallMedia);
 
-  const [carouselIdx, setCarouselIdx] = useState(0);
-  const headlineRef = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(1);
+  const [isExploring, setIsExploring] = useState(false);
+  const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Auto-hide the first-page editorial text & Bento cards when user zooms/moves mouse in 3D,
+  // and reappear gracefully when idle (1.5s)!
   useEffect(() => {
-    if (headlineRef.current && viewMode === 'hub' && !focusedPlanet) {
-      gsap.fromTo(
-        headlineRef.current.children,
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out' }
-      );
+    if (viewMode !== 'hub' || focusedPlanet) {
+      setIsExploring(false);
+      return;
     }
-  }, [viewMode, focusedPlanet, activeYear]);
 
-  const media = activeKnowledge?.media ?? [];
+    const handleActivity = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      // Only trigger auto-hide when interacting on the 3D canvas (not clicking HUD buttons)
+      if (target && target.tagName !== 'CANVAS') return;
+
+      setIsExploring(true);
+      if (idleTimer.current) clearTimeout(idleTimer.current);
+      idleTimer.current = setTimeout(() => {
+        setIsExploring(false);
+      }, 1500);
+    };
+
+    window.addEventListener('wheel', handleActivity, { passive: true });
+    window.addEventListener('pointerdown', handleActivity);
+    window.addEventListener('pointermove', handleActivity);
+
+    return () => {
+      window.removeEventListener('wheel', handleActivity);
+      window.removeEventListener('pointerdown', handleActivity);
+      window.removeEventListener('pointermove', handleActivity);
+      if (idleTimer.current) clearTimeout(idleTimer.current);
+    };
+  }, [viewMode, focusedPlanet]);
+
+  if (viewMode !== 'hub' || focusedPlanet) return null;
+
+  const slide = ERA_SLIDES[activeSlide];
   const meta = getChamberMeta(activeYear);
+  const media = activeKnowledge?.media ?? [];
+  const leadPhoto = media[0];
+  const secondPhoto = media[1] ?? media[0];
 
   return (
-    <>
-      {/* Subtle 1px Awwwards Architectural Hairline Gridlines */}
-      <div className="pointer-events-none fixed inset-0 z-10 hidden md:block">
-        <div className="absolute inset-y-0 left-[9%] w-px bg-white/[0.05]" />
-        <div className="absolute inset-y-0 left-[74%] w-px bg-white/[0.05]" />
-        <div className="absolute inset-x-0 bottom-[84px] h-px bg-white/[0.05]" />
-      </div>
+    <div
+      className={`pointer-events-none fixed inset-0 z-20 flex flex-col justify-end px-5 pb-24 pt-24 transition-all duration-500 ease-out sm:px-10 ${
+        isExploring ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
+      }`}
+    >
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+        {/* Bottom-Left: Delta Cafés Expressive Headline + 01 / 02 / 03 Story Switcher */}
+        <div className="max-w-xl space-y-5">
+          <h1 className="font-display text-4xl font-medium leading-[1.06] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] sm:text-5xl">
+            {slide.headline}
+          </h1>
 
-      {/* Editorial Hub Overlay (visible in Galaxy overview when no planet card is open) */}
-      {viewMode === 'hub' && !focusedPlanet && (
-        <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between px-6 pb-28 pt-20 sm:px-10">
-          {/* Top Editorial Briefs */}
-          <div className="flex items-start justify-between gap-6">
-            <p className="max-w-xs text-xs font-light leading-relaxed text-slate-300/90">
-              De l&apos;éveil numérique de 2006 aux horizons solarpunk de 2046, explorez{' '}
-              <span className="font-medium text-white">41 Terres-Musées</span> en orbite
-              relativiste autour de Gargantua.
-            </p>
-            <p className="hidden max-w-[230px] text-right text-xs font-light leading-relaxed text-slate-400 lg:block">
-              Cliquez sur n&apos;importe quelle planète pour inspecter ses archives NASA &amp;
-              Wikipédia et plonger dans sa galerie 3D.
-            </p>
-          </div>
-
-          {/* Bottom Asymmetric Display Headline + Real-Photo Carousel */}
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <div ref={headlineRef} className="max-w-lg space-y-1">
-              <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-amber-300/90">
-                Exposition 2006–2046 · {meta.planetName}
-              </div>
-              <h1 className="font-display text-3xl font-light leading-[1.06] text-white/65 sm:text-5xl">
-                L&apos;Archive d&apos;une{' '}
-                <span className="block font-semibold text-white">Humanité Réinventée</span>
-              </h1>
-              <div className="pointer-events-auto flex items-center gap-3 pt-2">
+          {/* 01 · 02 · 03 Horizontal Segmented Progress Bar */}
+          <div className="pointer-events-auto grid grid-cols-3 gap-3 pt-1">
+            {ERA_SLIDES.map((s, idx) => {
+              const active = idx === activeSlide;
+              return (
                 <button
+                  key={s.num}
                   type="button"
-                  onClick={() => jumpToYear(activeYear)}
-                  className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white hover:text-slate-950"
+                  onClick={() => {
+                    setActiveSlide(idx);
+                    focusPlanet({ kind: 'year', year: s.year });
+                  }}
+                  className="group text-left"
                 >
-                  Visiter la Galerie {activeYear}
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <div
+                    className={`mb-2 h-[2px] w-full transition-all ${
+                      active ? 'bg-amber-300' : 'bg-white/20 group-hover:bg-white/45'
+                    }`}
+                  />
+                  <div className="flex items-start gap-2">
+                    <span
+                      className={`font-mono-tech text-[11px] font-bold ${
+                        active ? 'text-amber-300' : 'text-slate-400'
+                      }`}
+                    >
+                      {s.num}
+                    </span>
+                    <span
+                      className={`line-clamp-2 text-[11px] leading-snug ${
+                        active ? 'font-medium text-white' : 'text-slate-400 group-hover:text-slate-200'
+                      }`}
+                    >
+                      {s.title}
+                    </span>
+                  </div>
                 </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    void narratorEngine.narrateYearOrExhibit({
-                      year: activeYear,
-                      title: meta.planetName,
-                      summary: meta.breakthrough,
-                      aiSynthesis: activeKnowledge?.aiSynthesis,
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-slate-200 backdrop-blur-md transition hover:bg-white/15"
-                >
-                  <Volume2 className="h-3.5 w-3.5 text-amber-300" />
-                  Audio-Guide
-                </button>
-              </div>
-            </div>
-
-            {/* Bottom-Right Real-Photo Exhibit Carousel ("Suivant >") */}
-            {media.length > 0 && (
-              <div className="pointer-events-auto hidden flex-col items-end gap-2 sm:flex">
-                <button
-                  type="button"
-                  onClick={() => setCarouselIdx((i) => (i + 1) % media.length)}
-                  className="flex items-center gap-1 font-mono-tech text-[11px] text-slate-300 transition hover:text-amber-300"
-                >
-                  Suivant <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-                <div className="flex gap-2.5">
-                  {[0, 1].map((offset) => {
-                    const item = media[(carouselIdx + offset) % media.length];
-                    if (!item) return null;
-                    return (
-                      <button
-                        key={item.id + offset}
-                        type="button"
-                        onClick={() => selectWallMedia(item)}
-                        className="group relative h-36 w-36 overflow-hidden rounded-xl border border-white/15 bg-slate-950 text-left shadow-2xl transition hover:border-amber-300/60"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={proxyImg(item.imageUrl)}
-                          alt={item.title}
-                          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/65 to-transparent p-2.5">
-                          <div className="font-mono-tech text-[9px] uppercase text-amber-300">
-                            {item.sourceName} · {item.year}
-                          </div>
-                          <div className="line-clamp-1 text-[11px] font-medium text-white">
-                            {item.title}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+              );
+            })}
           </div>
         </div>
-      )}
-    </>
+
+        {/* Bottom-Right: Delta Cafés Asymmetric 2x2 Bento Card Cluster */}
+        <div className="pointer-events-auto hidden w-full max-w-md flex-col gap-2.5 sm:flex lg:mr-14">
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="flex flex-col gap-2.5">
+              {/* Top Pill Link */}
+              <button
+                type="button"
+                onClick={() => jumpToYear(activeYear)}
+                className="flex items-center justify-between rounded-xl border border-white/15 bg-[#120b0a]/85 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-xl transition hover:border-amber-300/60 hover:bg-white hover:text-slate-950"
+              >
+                <span>Musée {activeYear}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+
+              {/* Square Artifact Card */}
+              <button
+                type="button"
+                onClick={() => jumpToYear(activeYear)}
+                className="group relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#120b0a]/85 p-3.5 text-left backdrop-blur-xl transition hover:border-amber-300/60"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-tech text-[10px] text-amber-300">
+                    {meta.planetName}
+                  </span>
+                  <Globe2 className="h-4 w-4 text-cyan-300" />
+                </div>
+                <div>
+                  <div className="line-clamp-2 text-xs font-semibold text-white">
+                    {meta.breakthrough}
+                  </div>
+                  <div className="mt-0.5 font-mono-tech text-[10px] text-slate-400">
+                    {meta.timeDilation}
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            {/* Tall Live NASA / Wikipedia Photo Card */}
+            <button
+              type="button"
+              onClick={() => leadPhoto && selectWallMedia(leadPhoto)}
+              className="group relative h-[180px] overflow-hidden rounded-2xl border border-white/15 bg-slate-950 text-left backdrop-blur-xl transition hover:border-amber-300/60"
+            >
+              {leadPhoto && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={proxyImg(leadPhoto.imageUrl)}
+                  alt={leadPhoto.title}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              )}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-3">
+                <div className="font-mono-tech text-[9px] uppercase text-amber-300">
+                  {leadPhoto?.sourceName ?? 'ARCHIVE'} · {activeYear}
+                </div>
+                <div className="line-clamp-1 text-xs font-semibold text-white">
+                  {leadPhoto?.title ?? meta.breakthrough}
+                </div>
+              </div>
+            </button>
+          </div>
+
+          {/* Bottom Wide History & Voice Card */}
+          <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-[#120b0a]/85 p-3 backdrop-blur-xl">
+            {secondPhoto && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={proxyImg(secondPhoto.imageUrl)}
+                alt={secondPhoto.title}
+                className="h-14 w-16 shrink-0 rounded-xl object-cover"
+              />
+            )}
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-semibold text-white">
+                L&apos;Histoire de {activeYear}
+              </div>
+              <p className="line-clamp-2 text-[11px] text-slate-300">
+                {activeKnowledge?.aiSynthesis || meta.breakthrough}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                void narratorEngine.narrateYearOrExhibit({
+                  year: activeYear,
+                  title: meta.planetName,
+                  summary: meta.breakthrough,
+                  aiSynthesis: activeKnowledge?.aiSynthesis,
+                })
+              }
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-300/40 bg-amber-400/15 text-amber-300 transition hover:bg-amber-400 hover:text-slate-950"
+              title="Écouter l'audioguide"
+            >
+              <Volume2 className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

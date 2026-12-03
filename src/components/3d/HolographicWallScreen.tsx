@@ -19,8 +19,8 @@ function toProxyUrl(rawUrl: string): string {
 }
 
 /**
- * Renders a bright, Iconic-Mints-style museum gallery frame + wall plaque
- * directly on the curved gallery wall using our CORS-safe /api/image-proxy.
+ * Iconic-Mints-inspired museum artwork mounted flush on sunlit limestone walls,
+ * paired with crisp architectural wall-painted caption text directly below/beside it.
  */
 export function HolographicWallScreen({
   media,
@@ -31,103 +31,129 @@ export function HolographicWallScreen({
 }: HolographicWallScreenProps) {
   const selectWallMedia = useMuseumStore((s) => s.selectWallMedia);
   const [hovered, setHovered] = useState(false);
-  const [texture, setTexture] = useState<THREE.CanvasTexture | null>(null);
+  const [photoTex, setPhotoTex] = useState<THREE.CanvasTexture | null>(null);
+  const [wallTextTex, setWallTextTex] = useState<THREE.CanvasTexture | null>(null);
 
-  const canvas = useMemo(() => {
+  const photoCanvas = useMemo(() => {
     if (typeof document === 'undefined') return null;
     const c = document.createElement('canvas');
-    c.width = 896;
-    c.height = 600;
+    c.width = 768;
+    c.height = 576;
     return c;
   }, []);
 
+  const textCanvas = useMemo(() => {
+    if (typeof document === 'undefined') return null;
+    const c = document.createElement('canvas');
+    c.width = 768;
+    c.height = 240;
+    return c;
+  }, []);
+
+  // Draw crisp architectural museum typography directly onto a transparent wall decal canvas
   useEffect(() => {
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    if (!textCanvas) return;
+    const ctx = textCanvas.getContext('2d');
     if (!ctx) return;
 
-    const drawMuseumWallExhibit = (img: HTMLImageElement | null) => {
-      // Warm dark gallery matte background
-      ctx.fillStyle = '#0b101d';
-      ctx.fillRect(0, 0, 896, 600);
+    ctx.clearRect(0, 0, 768, 240);
+
+    // Bold Title (Poppins-style clean sans on sunlit plaster wall)
+    ctx.fillStyle = isGlitched ? '#be123c' : '#18181b';
+    ctx.font = '600 32px Poppins, sans-serif';
+    ctx.fillText(media.title.slice(0, 34), 0, 42);
+
+    ctx.fillStyle = '#52525b';
+    ctx.font = '600 17px monospace';
+    ctx.fillText(
+      `${media.sourceName.toUpperCase()}  ·  ARCHIVE ${media.year}${
+        isGlitched ? '  ·  ⚠ ANOMALIE' : ''
+      }`,
+      0,
+      74
+    );
+
+    // Word-wrapped wall gallery caption
+    ctx.fillStyle = '#27272a';
+    ctx.font = '400 21px Poppins, sans-serif';
+    const words = media.description.split(' ');
+    let line = '';
+    let y = 114;
+    for (const w of words) {
+      const test = line + w + ' ';
+      if (ctx.measureText(test).width > 740 && line) {
+        ctx.fillText(line.trim(), 0, y);
+        line = w + ' ';
+        y += 30;
+        if (y > 220) break;
+      } else {
+        line = test;
+      }
+    }
+    if (line && y <= 225) ctx.fillText(line.trim(), 0, y);
+
+    const tex = new THREE.CanvasTexture(textCanvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    setWallTextTex(tex);
+  }, [textCanvas, media, isGlitched]);
+
+  // Draw bright real photograph inside gallery frame
+  useEffect(() => {
+    if (!photoCanvas) return;
+    const ctx = photoCanvas.getContext('2d');
+    if (!ctx) return;
+
+    const drawPhoto = (img: HTMLImageElement | null) => {
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, 768, 576);
 
       if (img) {
-        const targetW = 856;
-        const targetH = 420;
-        const scale = Math.max(targetW / img.width, targetH / img.height);
+        const scale = Math.max(768 / img.width, 576 / img.height);
         const w = img.width * scale;
         const h = img.height * scale;
-        const ox = 20 + (targetW - w) / 2;
-        const oy = 20 + (targetH - h) / 2;
-
+        const ox = (768 - w) / 2;
+        const oy = (576 - h) / 2;
         ctx.save();
-        ctx.beginPath();
-        ctx.rect(20, 20, targetW, targetH);
-        ctx.clip();
         if (isGlitched) {
-          ctx.translate(896, 460);
+          ctx.translate(768, 576);
           ctx.scale(-1, -1);
         }
         ctx.drawImage(img, ox, oy, w, h);
         ctx.restore();
       } else {
-        // Luminous architectural loading / fallback artwork
-        const grad = ctx.createLinearGradient(20, 20, 876, 440);
-        grad.addColorStop(0, '#111827');
-        grad.addColorStop(0.5, `${accentColor}33`);
-        grad.addColorStop(1, '#090d16');
+        const grad = ctx.createLinearGradient(0, 0, 768, 576);
+        grad.addColorStop(0, '#e2e8f0');
+        grad.addColorStop(1, '#cbd5e1');
         ctx.fillStyle = grad;
-        ctx.fillRect(20, 20, 856, 420);
+        ctx.fillRect(0, 0, 768, 576);
 
         ctx.strokeStyle = accentColor;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.arc(448, 230, 88, 0, Math.PI * 2);
+        ctx.arc(384, 288, 95, 0, Math.PI * 2);
         ctx.stroke();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${media.sourceName} · ${media.year}`, 384, 298);
       }
 
-      // Crisp Wall Museum Plaque beneath the artwork
-      ctx.fillStyle = '#070a12';
-      ctx.fillRect(20, 452, 856, 128);
-
-      ctx.fillStyle = isGlitched ? '#f43f5e' : accentColor;
-      ctx.fillRect(20, 452, 856, 3);
-
-      // Source & Year pill
-      ctx.font = '600 17px monospace';
-      ctx.fillStyle = isGlitched ? '#fda4af' : accentColor;
-      ctx.fillText(
-        `${media.sourceName.toUpperCase()}  ·  ARCHIVE ${media.year}${
-          isGlitched ? '  ·  ⚠ ANOMALIE' : ''
-        }`,
-        38,
-        486
-      );
-
-      // Artwork Title
-      ctx.font = '700 26px sans-serif';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(media.title.slice(0, 52), 38, 522);
-
-      // Description line
-      ctx.font = '400 17px sans-serif';
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillText(media.description.slice(0, 86) + '…', 38, 556);
-
-      const tex = new THREE.CanvasTexture(canvas);
+      const tex = new THREE.CanvasTexture(photoCanvas);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.needsUpdate = true;
-      setTexture(tex);
+      setPhotoTex(tex);
     };
 
-    drawMuseumWallExhibit(null);
+    drawPhoto(null);
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.onload = () => drawMuseumWallExhibit(img);
-    img.onerror = () => drawMuseumWallExhibit(null);
+    img.onload = () => drawPhoto(img);
+    img.onerror = () => drawPhoto(null);
     img.src = toProxyUrl(media.imageUrl);
-  }, [canvas, media, accentColor, isGlitched]);
+  }, [photoCanvas, media, accentColor, isGlitched]);
 
   return (
     <group
@@ -147,35 +173,33 @@ export function HolographicWallScreen({
         document.body.style.cursor = 'auto';
       }}
     >
-      {/* Architectural Brushed-Metal Gallery Frame */}
-      <mesh position={[0, 0, -0.08]}>
-        <boxGeometry args={[4.45, 3.05, 0.14]} />
+      {/* Crisp White / Iridescent Museum Gallery Outer Frame */}
+      <mesh position={[0, 0.35, -0.04]} castShadow receiveShadow>
+        <boxGeometry args={[3.95, 3.0, 0.12]} />
         <meshStandardMaterial
-          color={hovered ? '#1e293b' : '#0f172a'}
-          metalness={0.85}
-          roughness={0.22}
+          color={hovered ? '#ffffff' : '#f1f5f9'}
+          roughness={0.2}
+          metalness={0.15}
         />
       </mesh>
 
-      {/* Subtle Warm Backlit Halo Rim */}
-      <mesh position={[0, 0, -0.02]}>
-        <planeGeometry args={[4.3, 2.9]} />
-        <meshBasicMaterial
-          color={isGlitched ? '#f43f5e' : accentColor}
-          transparent
-          opacity={hovered ? 0.85 : 0.38}
-        />
-      </mesh>
-
-      {/* Bright Illuminated Wall Photograph + Plaque */}
-      <mesh position={[0, 0, 0.01]} scale={hovered ? 1.02 : 1.0}>
-        <planeGeometry args={[4.16, 2.78]} />
-        {texture ? (
-          <meshBasicMaterial map={texture} toneMapped={false} />
+      {/* Luminous Artwork Canvas */}
+      <mesh position={[0, 0.35, 0.03]} scale={hovered ? 1.02 : 1.0}>
+        <planeGeometry args={[3.65, 2.74]} />
+        {photoTex ? (
+          <meshBasicMaterial map={photoTex} toneMapped={false} />
         ) : (
-          <meshBasicMaterial color="#111827" />
+          <meshBasicMaterial color="#e2e8f0" />
         )}
       </mesh>
+
+      {/* Architectural Typography Painted Directly on the Wall Below Frame */}
+      {wallTextTex && (
+        <mesh position={[0, -1.78, 0.01]}>
+          <planeGeometry args={[3.85, 1.2]} />
+          <meshBasicMaterial map={wallTextTex} transparent toneMapped={false} />
+        </mesh>
+      )}
     </group>
   );
 }

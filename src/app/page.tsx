@@ -9,6 +9,7 @@ import { useMuseumStore } from '@/store/useMuseumStore';
 import { TopTelemetryBar } from '@/components/hud/TopTelemetryBar';
 import { EditorialGridOverlay } from '@/components/hud/EditorialGridOverlay';
 import { TransitionOverlay } from '@/components/hud/TransitionOverlay';
+import { BottomRightAssistantWidget } from '@/components/hud/BottomRightAssistantWidget';
 import { PlanetTelemetryCard } from '@/components/hud/PlanetTelemetryCard';
 import { ChronoRingScrubber } from '@/components/hud/ChronoRingScrubber';
 import { ChamberOverlay } from '@/components/hud/ChamberOverlay';
@@ -99,6 +100,7 @@ export default function HomePage() {
       <ChronoRingScrubber />
       <ChamberOverlay />
       <TransitionOverlay />
+      <BottomRightAssistantWidget />
 
       <ExhibitModal />
       <WallMediaModal />

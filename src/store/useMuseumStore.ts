@@ -28,6 +28,7 @@ interface MuseumState {
   selectedExhibitId: string | null;
   selectedWallMedia: EnrichedMedia | null;
   nearbyExhibitId: string | null;
+  teleportSpot: [number, number, number] | null;
   unlocked2046: boolean;
   exhibits: ExhibitArtifact[];
 
@@ -81,6 +82,7 @@ interface MuseumState {
   selectExhibit: (id: string | null) => void;
   selectWallMedia: (media: EnrichedMedia | null) => void;
   setNearbyExhibitId: (id: string | null) => void;
+  teleportToSpot: (spot: [number, number, number] | null) => void;
   collectExhibit: (id: string) => boolean;
   fetchKnowledge: (year: number, wing: WingType) => Promise<void>;
   toggleAutoNarrate: () => void;
@@ -120,6 +122,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
   selectedExhibitId: null,
   selectedWallMedia: null,
   nearbyExhibitId: null,
+  teleportSpot: null,
   unlocked2046: false,
   exhibits: SEED_EXHIBITS,
 
@@ -361,6 +364,11 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
     if (get().nearbyExhibitId !== id) {
       set({ nearbyExhibitId: id });
     }
+  },
+
+  teleportToSpot: (spot) => {
+    if (spot) soundEngine.playChip();
+    set({ teleportSpot: spot });
   },
 
   collectExhibit: (id) => {

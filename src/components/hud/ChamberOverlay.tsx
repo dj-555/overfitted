@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  Activity,
   ArrowDown,
   ArrowLeft,
   ArrowRight,
@@ -10,10 +11,12 @@ import {
   ChevronRight,
   Dices,
   Hand,
+  HelpCircle,
   MessageSquarePlus,
 } from 'lucide-react';
 import { getChamberMeta } from '@/lib/catalog';
 import { playerInput } from '@/lib/controls';
+import { narratorEngine } from '@/lib/narrator';
 import { useMuseumStore } from '@/store/useMuseumStore';
 
 export function ChamberOverlay() {
@@ -21,6 +24,7 @@ export function ChamberOverlay() {
   const activeYear = useMuseumStore((s) => s.activeYear);
   const nearbyExhibitId = useMuseumStore((s) => s.nearbyExhibitId);
   const sharedNotes = useMuseumStore((s) => s.sharedNotes);
+  const activeKnowledge = useMuseumStore((s) => s.activeKnowledge);
 
   const returnToHub = useMuseumStore((s) => s.returnToHub);
   const jumpToYear = useMuseumStore((s) => s.jumpToYear);
@@ -31,6 +35,12 @@ export function ChamberOverlay() {
   const [noteText, setNoteText] = useState('');
   const [namibChecks, setNamibChecks] = useState<Record<string, boolean>>({});
   const [oceanLogged, setOceanLogged] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+
+  useEffect(() => {
+    return narratorEngine.subscribe((s) => setSpeaking(s));
+  }, []);
 
   const isWalkable =
     viewMode === 'chamber' || viewMode === 'wing-explorer' || viewMode === 'wing-ocean';
@@ -38,7 +48,7 @@ export function ChamberOverlay() {
 
   const meta = getChamberMeta(activeYear);
   const currentRoom = viewMode === 'chamber' ? `year-${activeYear}` : viewMode;
-  const roomNotes = sharedNotes.filter((n) => n.room === currentRoom).slice(0, 3);
+  const roomNotes = sharedNotes.filter((n) => n.room === currentRoom).slice(0, 2);
 
   const bindMove = (forward: number, strafe: number) => ({
     onPointerDown: () => {
@@ -57,90 +67,120 @@ export function ChamberOverlay() {
 
   return (
     <>
-      {/* On-Screen Walk D-Pad (Bottom-Left — Touch & Mouse Friendly) */}
-      <div className="pointer-events-auto fixed bottom-24 left-4 z-30 flex flex-col items-center gap-1 rounded-2xl border border-white/12 bg-[#050811]/75 p-2 backdrop-blur-xl sm:bottom-6">
-        <button
-          type="button"
-          aria-label="Avancer"
-          {...bindMove(1, 0)}
-          className="rounded-lg bg-white/10 p-2 text-slate-200 active:bg-amber-400 active:text-slate-950"
-        >
-          <ArrowUp className="h-4 w-4" />
-        </button>
-        <div className="flex gap-1">
+      {/* Iconic Mints Signature Frosted Circular Buttons (Bottom-Left) + Optional D-Pad */}
+      <div className="pointer-events-auto fixed bottom-6 left-6 z-30 flex flex-col items-start gap-2.5">
+        {showHelp && (
+          <div className="w-60 rounded-2xl border border-slate-900/15 bg-white/95 p-3 text-[11px] text-slate-800 shadow-2xl backdrop-blur-md">
+            <div className="font-bold text-slate-950">Contrôles de la Galerie 3D</div>
+            <ul className="mt-1 space-y-0.5 text-slate-600">
+              <li>• <strong>ZQSD / WASD / Flèches</strong> : Marcher</li>
+              <li>• <strong>Glisser Souris</strong> : Regarder autour</li>
+              <li>• <strong>Anneaux blancs au sol</strong> : Téléportation</li>
+              <li>• <strong>[E] ou Clic cadre</strong> : Inspecter</li>
+            </ul>
+            <div className="mt-2 flex flex-col items-center gap-1 pt-1">
+              <button
+                type="button"
+                aria-label="Avancer"
+                {...bindMove(1, 0)}
+                className="rounded-lg bg-slate-200 p-1.5 text-slate-900 active:bg-amber-400"
+              >
+                <ArrowUp className="h-3.5 w-3.5" />
+              </button>
+              <div className="flex gap-1">
+                <button
+                  type="button"
+                  aria-label="Gauche"
+                  {...bindMove(0, -1)}
+                  className="rounded-lg bg-slate-200 p-1.5 text-slate-900 active:bg-amber-400"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Reculer"
+                  {...bindMove(-1, 0)}
+                  className="rounded-lg bg-slate-200 p-1.5 text-slate-900 active:bg-amber-400"
+                >
+                  <ArrowDown className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Droite"
+                  {...bindMove(0, 1)}
+                  className="rounded-lg bg-slate-200 p-1.5 text-slate-900 active:bg-amber-400"
+                >
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            aria-label="Gauche"
-            {...bindMove(0, -1)}
-            className="rounded-lg bg-white/10 p-2 text-slate-200 active:bg-amber-400 active:text-slate-950"
+            onClick={() => {
+              if (speaking) narratorEngine.stop();
+              else {
+                void narratorEngine.narrateYearOrExhibit({
+                  year: activeYear,
+                  title: meta.planetName,
+                  summary: meta.breakthrough,
+                  aiSynthesis: activeKnowledge?.aiSynthesis,
+                });
+              }
+            }}
+            title="Écouter la narration IA de cette galerie"
+            className={`flex h-11 w-11 items-center justify-center rounded-full shadow-lg backdrop-blur-md transition ${
+              speaking
+                ? 'bg-amber-400 text-slate-950'
+                : 'bg-slate-950/55 text-white hover:bg-slate-950/80'
+            }`}
           >
-            <ArrowLeft className="h-4 w-4" />
+            <Activity className={`h-4 w-4 ${speaking ? 'animate-pulse' : ''}`} />
           </button>
+
           <button
             type="button"
-            aria-label="Reculer"
-            {...bindMove(-1, 0)}
-            className="rounded-lg bg-white/10 p-2 text-slate-200 active:bg-amber-400 active:text-slate-950"
+            onClick={() => setShowHelp((s) => !s)}
+            title="Contrôles ZQSD & Aide"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-950/55 text-white shadow-lg backdrop-blur-md transition hover:bg-slate-950/80"
           >
-            <ArrowDown className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="Droite"
-            {...bindMove(0, 1)}
-            className="rounded-lg bg-white/10 p-2 text-slate-200 active:bg-amber-400 active:text-slate-950"
-          >
-            <ArrowRight className="h-4 w-4" />
+            <HelpCircle className="h-4 w-4" />
           </button>
         </div>
-        <span className="font-mono-tech text-[9px] text-slate-400">ZQSD / WASD + Souris</span>
       </div>
 
-      {/* Center Proximity [E] Capture Button */}
+      {/* Center Proximity [E] Capture Prompt */}
       {nearbyExhibitId && (
-        <div className="pointer-events-auto fixed bottom-44 left-1/2 z-30 -translate-x-1/2">
+        <div className="pointer-events-auto fixed bottom-40 left-1/2 z-30 -translate-x-1/2">
           <button
             type="button"
             onClick={() => selectExhibit(nearbyExhibitId)}
-            className="flex animate-bounce items-center gap-2 rounded-2xl border border-amber-300 bg-amber-400 px-5 py-2.5 text-xs font-extrabold text-slate-950 shadow-[0_0_30px_rgba(251,191,36,0.6)]"
+            className="flex animate-bounce items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-xs font-bold text-slate-950 shadow-2xl"
           >
             <Hand className="h-4 w-4" />
-            [E] Capturer &amp; Inspecter l&apos;Archive (+10 🪙)
+            [E] Inspecter l&apos;Œuvre (+10 🪙)
           </button>
         </div>
       )}
 
-      {/* Bottom Dock: P2P Room Notes + Galactic Navigation */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2.5 p-3 sm:p-4">
-        <div className="pointer-events-auto flex w-full max-w-2xl flex-col gap-2 rounded-2xl border border-white/12 bg-[#050811]/85 p-3 shadow-2xl backdrop-blur-xl">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-amber-300">
-              {viewMode === 'chamber'
-                ? `${meta.planetName} — ${meta.breakthrough}`
-                : viewMode === 'wing-explorer'
-                  ? 'Aile II · Salle des Explorateurs Extrêmes (Namib 2018)'
-                  : 'Aile III · Salle Océan & Surfeurs Citoyens (Surfrider 2020)'}
-            </span>
-            <span className="hidden text-[11px] text-slate-400 md:inline">
-              Marchez vers les écrans NASA/Wiki et les piédestaux
-            </span>
-          </div>
-
-          {/* Wing II Interactive Pre-Mission Survival Checklist (Sujet 2018) */}
+      {/* Compact Frosted Bottom-Center Gallery Dock */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex flex-col items-center gap-2 p-3 sm:p-5">
+        <div className="pointer-events-auto flex w-full max-w-xl flex-col gap-1.5 rounded-2xl border border-white/25 bg-slate-950/75 p-2.5 text-white shadow-2xl backdrop-blur-xl">
           {viewMode === 'wing-explorer' && (
-            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-amber-400/25 bg-amber-500/10 px-2.5 py-1.5 text-[11px]">
-              <span className="font-bold text-amber-300">Check-list Survie :</span>
-              {['Eau 4.5L', 'Panneaux Solaires', 'Rover QrX16', 'Capteurs Physio'].map((item) => (
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="font-semibold text-amber-300">Check-list Namib :</span>
+              {['Eau 4.5L', 'Solaire', 'Rover QrX16', 'Physio'].map((item) => (
                 <button
                   key={item}
                   type="button"
-                  onClick={() =>
-                    setNamibChecks((prev) => ({ ...prev, [item]: !prev[item] }))
-                  }
-                  className={`rounded-md px-2 py-0.5 font-mono-tech transition ${
+                  onClick={() => setNamibChecks((prev) => ({ ...prev, [item]: !prev[item] }))}
+                  className={`rounded-md px-2 py-0.5 font-mono-tech ${
                     namibChecks[item]
-                      ? 'bg-emerald-500 text-slate-950 font-bold'
-                      : 'bg-white/10 text-slate-300'
+                      ? 'bg-emerald-400 text-slate-950 font-bold'
+                      : 'bg-white/10 text-slate-200'
                   }`}
                 >
                   {namibChecks[item] ? '✓ ' : '○ '}
@@ -150,16 +190,15 @@ export function ChamberOverlay() {
             </div>
           )}
 
-          {/* Wing III Interactive Post-Session Surfrider Logger (Sujet 2020) */}
           {viewMode === 'wing-ocean' && (
-            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-1.5 text-[11px]">
-              <span className="font-bold text-cyan-300">Bilan Post-Session Surfrider :</span>
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="font-semibold text-cyan-300">Relevé Surfrider :</span>
               {['Eau Saine ✓', 'Mousse suspecte', 'Microplastiques'].map((obs) => (
                 <button
                   key={obs}
                   type="button"
                   onClick={() => {
-                    addRoomNote(`[Relevé Citoyen Surfrider] ${obs}`);
+                    addRoomNote(`[Relevé Surfrider] ${obs}`);
                     setOceanLogged(true);
                   }}
                   className="rounded-md bg-white/10 px-2 py-0.5 text-cyan-100 hover:bg-cyan-500/30"
@@ -167,9 +206,7 @@ export function ChamberOverlay() {
                   {obs}
                 </button>
               ))}
-              {oceanLogged && (
-                <span className="font-mono-tech text-emerald-300">Transmis en P2P !</span>
-              )}
+              {oceanLogged && <span className="text-emerald-300">Envoyé P2P !</span>}
             </div>
           )}
 
@@ -186,12 +223,12 @@ export function ChamberOverlay() {
               type="text"
               value={noteText}
               onChange={(e) => setNoteText(e.target.value)}
-              placeholder="Laisser une note P2P aux explorateurs dans ce musée..."
-              className="flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              placeholder="Note P2P aux visiteurs de cette galerie..."
+              className="flex-1 rounded-xl border border-white/15 bg-white/10 px-3 py-1 text-xs text-white placeholder:text-slate-400 focus:outline-none"
             />
             <button
               type="submit"
-              className="flex items-center gap-1 rounded-xl bg-cyan-500/20 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/35"
+              className="flex items-center gap-1 rounded-xl bg-cyan-400/20 px-3 py-1 text-xs font-semibold text-cyan-200 hover:bg-cyan-400/35"
             >
               <MessageSquarePlus className="h-3.5 w-3.5" />
               P2P
@@ -203,24 +240,23 @@ export function ChamberOverlay() {
               {roomNotes.map((n) => (
                 <div
                   key={n.id}
-                  className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] text-cyan-100"
+                  className="rounded-lg bg-cyan-500/15 px-2 py-0.5 text-[10px] text-cyan-100"
                 >
-                  <span className="font-semibold">{n.author}:</span> {n.text}
+                  <strong>{n.author}:</strong> {n.text}
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        {/* Navigation Strip */}
         <div className="pointer-events-auto flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={returnToHub}
-            className="flex items-center gap-1.5 rounded-xl border border-white/20 bg-[#050811]/90 px-4 py-2 text-xs font-bold text-white backdrop-blur-md transition hover:bg-white/15"
+            className="flex items-center gap-1.5 rounded-full bg-slate-950/80 px-4 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-md transition hover:bg-slate-900"
           >
-            <ArrowLeft className="h-4 w-4" />
-            Retour Galaxie Gargantua
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Galaxie
           </button>
 
           {viewMode === 'chamber' && (
@@ -229,19 +265,19 @@ export function ChamberOverlay() {
                 type="button"
                 disabled={activeYear <= 2006}
                 onClick={() => jumpToYear(Math.max(2006, activeYear - 1))}
-                className="flex items-center gap-1 rounded-xl border border-white/15 bg-[#050811]/90 px-3 py-2 text-xs text-slate-200 disabled:opacity-40"
+                className="flex items-center gap-1 rounded-full bg-slate-950/80 px-3 py-2 text-xs text-white backdrop-blur-md disabled:opacity-40"
               >
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronLeft className="h-3.5 w-3.5" />
                 {activeYear - 1}
               </button>
               <button
                 type="button"
                 disabled={activeYear >= 2046}
                 onClick={() => jumpToYear(Math.min(2046, activeYear + 1))}
-                className="flex items-center gap-1 rounded-xl border border-white/15 bg-[#050811]/90 px-3 py-2 text-xs text-slate-200 disabled:opacity-40"
+                className="flex items-center gap-1 rounded-full bg-slate-950/80 px-3 py-2 text-xs text-white backdrop-blur-md disabled:opacity-40"
               >
                 {activeYear + 1}
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight className="h-3.5 w-3.5" />
               </button>
             </>
           )}
@@ -249,10 +285,10 @@ export function ChamberOverlay() {
           <button
             type="button"
             onClick={enterCasino3D}
-            className="flex items-center gap-1.5 rounded-xl border border-yellow-300/50 bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
+            className="flex items-center gap-1.5 rounded-full bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950 shadow-lg hover:bg-amber-300"
           >
             <Dices className="h-3.5 w-3.5" />
-            Roulette &amp; Cartes 3D
+            Casino 3D
           </button>
         </div>
       </div>
