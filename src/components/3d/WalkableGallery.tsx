@@ -8,9 +8,57 @@ import { getChamberMeta, getEraForYear, getExhibitsForYear } from '@/lib/catalog
 import { earthFragmentShader, earthVertexShader } from '@/shaders/earth.glsl';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { ExhibitPedestal } from './ExhibitPedestal';
+import { HologramProjector3D } from './HologramProjector3D';
 import { HolographicWallScreen } from './HolographicWallScreen';
 import { PlayerController } from './PlayerController';
 import { KineticMuseumSculpture } from './SplineCenterpiece';
+
+/**
+ * Generates a realistic veined Carrara / Travertine marble tile texture in-browser
+ * so the museum floor looks like a real grand architectural museum!
+ */
+function createMarbleFloorTexture(): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.fillStyle = '#ece6de';
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Subtle marble veins
+  for (let i = 0; i < 28; i++) {
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(148, 136, 124, 0.18)' : 'rgba(212, 175, 55, 0.10)';
+    ctx.lineWidth = 1 + (i % 3);
+    ctx.beginPath();
+    let x = (i * 37) % 512;
+    let y = 0;
+    ctx.moveTo(x, y);
+    while (y < 512) {
+      y += 32;
+      x += Math.sin(y * 0.03 + i) * 18;
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  // Subtle stone tile grout seams + brass corner inlay
+  ctx.strokeStyle = 'rgba(120, 110, 98, 0.28)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(2, 2, 252, 252);
+  ctx.strokeRect(258, 2, 252, 252);
+  ctx.strokeRect(2, 258, 252, 252);
+  ctx.strokeRect(258, 258, 252, 252);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(8, 12);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
 
 function FloorWaypoint({
   position,
@@ -37,21 +85,22 @@ function FloorWaypoint({
         document.body.style.cursor = 'auto';
       }}
     >
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
-        <ringGeometry args={[0.68, hovered ? 0.88 : 0.78, 48]} />
-        <meshBasicMaterial color="#ffffff" transparent opacity={hovered ? 0.95 : 0.55} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.016, 0]}>
+        <ringGeometry args={[0.62, hovered ? 0.84 : 0.74, 48]} />
+        <meshBasicMaterial color="#b45309" transparent opacity={hovered ? 0.9 : 0.5} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]}>
-        <circleGeometry args={[0.68, 36]} />
-        <meshBasicMaterial color="#ffffff" transparent opacity={hovered ? 0.25 : 0.1} />
+        <circleGeometry args={[0.62, 36]} />
+        <meshBasicMaterial color="#fef3c7" transparent opacity={hovered ? 0.45 : 0.2} />
       </mesh>
     </group>
   );
 }
 
 /**
- * Iconic-Mints-inspired Bright, Sunlit Classical-Modern 3D Museum Exhibition Hall
- * used consistently across all 41 Earths (2006-2046), Wing II, and Wing III.
+ * Real Grand Architectural Museum Room (Louvre / Iconic Mints / Stark Expo Hybrid):
+ * Sunlit limestone walls, veined Carrara marble floor, fluted columns with gold capitals,
+ * crimson velvet museum stanchion ropes, leather benches, AND MCU/DC 3D Hologram Projector!
  */
 export function WalkableGallery() {
   const viewMode = useMuseumStore((s) => s.viewMode);
@@ -64,6 +113,8 @@ export function WalkableGallery() {
   const centerGlobeRef = useRef<THREE.Mesh>(null);
   const globeMatRef = useRef<THREE.ShaderMaterial>(null);
   const roverRef = useRef<THREE.Mesh>(null);
+
+  const marbleTex = useMemo(() => createMarbleFloorTexture(), []);
 
   const wing =
     viewMode === 'wing-explorer' ? 'explorer' : viewMode === 'wing-ocean' ? 'ocean' : 'main';
@@ -84,11 +135,10 @@ export function WalkableGallery() {
     return getExhibitsForYear(activeYear, exhibits);
   }, [wing, activeYear, exhibits]);
 
-  // Place pedestals cleanly in front of the far sunlit rotunda
   const pedestals = useMemo(() => {
     const count = activeExhibits.length;
     return activeExhibits.map((ex, idx) => {
-      const x = count === 1 ? 0 : (idx - (count - 1) / 2) * 3.8;
+      const x = count === 1 ? 0 : (idx - (count - 1) / 2) * 3.9;
       return {
         exhibit: ex,
         position: [x, 0, -9.2] as [number, number, number],
@@ -106,15 +156,16 @@ export function WalkableGallery() {
     [wing, era.eraIndex, activeYear]
   );
 
-  // Mount up to 4 large bright gallery frames flush along the left limestone wall (Iconic Mints style!)
+  // 4 Grand Framed Artworks along the Left Gallery Wall + 2 along the Right Wall Alcoves
   const wallExhibits = useMemo(() => {
     const mediaList = activeKnowledge?.media ?? [];
-    const zPositions = [7.8, 2.2, -3.4, -8.8];
+    const leftZ = [8.2, 2.6, -3.0, -8.4];
     return mediaList.slice(0, 4).map((m, i) => ({
       media: m,
-      position: [-9.82, 3.1, zPositions[i]] as [number, number, number],
+      position: [-9.78, 3.25, leftZ[i]] as [number, number, number],
       rotation: [0, Math.PI / 2, 0] as [number, number, number],
-      waypoint: [-5.4, 0, zPositions[i]] as [number, number, number],
+      waypoint: [-5.2, 0, leftZ[i]] as [number, number, number],
+      ropeZ: leftZ[i],
     }));
   }, [activeKnowledge]);
 
@@ -133,23 +184,26 @@ export function WalkableGallery() {
     }
   });
 
-  // Sunlight color subtly warms for Namib or turns crisp coastal daylight for Surfrider
   const skyBg =
-    wing === 'explorer' ? '#f5e6d3' : wing === 'ocean' ? '#d4eef7' : '#dce7f3';
+    wing === 'explorer' ? '#f6e7d2' : wing === 'ocean' ? '#d8eff8' : '#e2ebf5';
 
   return (
     <group>
       <color attach="background" args={[skyBg]} />
-      <fog attach="fog" args={[skyBg, 24, 58]} />
+      <fog attach="fog" args={[skyBg, 28, 64]} />
 
       <PlayerController pedestals={pedestals} />
 
-      {/* Bright Natural Skylight + Diagonal Window Sunlight with Real Soft Shadows */}
-      <hemisphereLight args={['#ffffff', '#b89f9b', 0.95]} />
+      {/* MCU / DC Volumetric 3D Hologram Projector + Auto Narrator */}
+      <HologramProjector3D />
+
+      {/* Decay-Free Museum Daylight + Directional Sunbeams (Zero Dark Space!) */}
+      <ambientLight intensity={1.15} color="#fffaf0" />
+      <hemisphereLight args={['#ffffff', '#d6ccc2', 1.1]} />
       <directionalLight
-        position={[15, 16, 4]}
+        position={[15, 17, 5]}
         intensity={2.4}
-        color="#fff6e6"
+        color="#fff6e5"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
@@ -160,144 +214,197 @@ export function WalkableGallery() {
         shadow-camera-top={16}
         shadow-camera-bottom={-16}
       />
+      {/* Warm Gallery Interior Fill Lights (decay=0 so walls & paintings are always bright!) */}
+      <pointLight position={[-5, 6, 3]} intensity={0.75} decay={0} color="#fff7ed" />
+      <pointLight position={[0, 6, -9]} intensity={0.85} decay={0} color="#fffbeb" />
 
-      {/* Polished Warm Mauve-Stone Museum Floor (Iconic Mints Signature Palette) */}
+      {/* Polished Veined Carrara Marble Museum Floor */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <planeGeometry args={[21, 32]} />
         {lowGpuMode ? (
-          <meshStandardMaterial color="#8c7270" roughness={0.32} metalness={0.18} />
+          <meshStandardMaterial
+            map={marbleTex ?? undefined}
+            color="#ece6de"
+            roughness={0.25}
+            metalness={0.08}
+          />
         ) : (
           <MeshReflectorMaterial
-            blur={[260, 80]}
+            map={marbleTex ?? undefined}
+            blur={[220, 60]}
             resolution={512}
-            mixBlur={0.75}
-            mixStrength={12}
-            roughness={0.28}
-            depthScale={0.5}
+            mixBlur={0.65}
+            mixStrength={8}
+            roughness={0.24}
+            depthScale={0.35}
             minDepthThreshold={0.4}
             maxDepthThreshold={1.2}
-            color="#8c7270"
-            metalness={0.22}
-            mirror={0.35}
+            color="#eae3da"
+            metalness={0.12}
+            mirror={0.28}
           />
         )}
       </mesh>
 
-      {/* Left Limestone Gallery Wall (x = -10) */}
-      <mesh position={[-10, 4.2, 0]} rotation={[0, Math.PI / 2, 0]} receiveShadow>
-        <planeGeometry args={[32, 8.4]} />
-        <meshStandardMaterial color="#dfd9d3" roughness={0.85} />
+      {/* Center Red/Burgundy Museum Runner Carpet along the Grand Aisle */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[1.8, 0.008, 2.0]} receiveShadow>
+        <planeGeometry args={[3.2, 22]} />
+        <meshStandardMaterial color="#7f1d1d" roughness={0.88} />
       </mesh>
-      {/* Left Wall Baseboard */}
-      <mesh position={[-9.9, 0.2, 0]} receiveShadow>
-        <boxGeometry args={[0.2, 0.4, 32]} />
-        <meshStandardMaterial color="#f5f2ed" roughness={0.5} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[1.8, 0.006, 2.0]}>
+        <planeGeometry args={[3.42, 22.2]} />
+        <meshStandardMaterial color="#d4af37" metalness={0.8} roughness={0.3} />
       </mesh>
-      {/* Classical Pilaster Columns along Left Wall */}
-      {[-11.5, -6.1, -0.6, 5.0, 10.6].map((zPos, i) => (
-        <mesh key={i} position={[-9.7, 4.2, zPos]} castShadow receiveShadow>
-          <boxGeometry args={[0.55, 8.4, 0.65]} />
-          <meshStandardMaterial color="#ede8e3" roughness={0.65} />
-        </mesh>
-      ))}
 
-      {/* Right Gallery Wall with Tall Sunlit Window Openings (x = +10) */}
-      {[-11.5, -5.5, 0.5, 6.5, 12.5].map((zPos, i) => (
-        <mesh key={i} position={[10, 4.2, zPos]} castShadow receiveShadow>
-          <boxGeometry args={[0.6, 8.4, 2.4]} />
-          <meshStandardMaterial color="#e8e2dc" roughness={0.75} />
-        </mesh>
-      ))}
-      {/* Window Mullion Crossbars casting real shadows across the floor! */}
-      {[-8.5, -2.5, 3.5, 9.5].map((zPos, i) => (
-        <group key={i} position={[10, 3.6, zPos]}>
-          <mesh castShadow>
-            <boxGeometry args={[0.14, 5.8, 0.1]} />
-            <meshStandardMaterial color="#f5f2ed" />
+      {/* Left Grand Gallery Wall + Classical Dado Wainscoting */}
+      <mesh position={[-10, 4.3, 0]} rotation={[0, Math.PI / 2, 0]} receiveShadow>
+        <planeGeometry args={[32, 8.6]} />
+        <meshStandardMaterial color="#efeae2" roughness={0.82} />
+      </mesh>
+      <mesh position={[-9.92, 0.65, 0]} receiveShadow>
+        <boxGeometry args={[0.16, 1.3, 32]} />
+        <meshStandardMaterial color="#e3dcd2" roughness={0.65} />
+      </mesh>
+      {/* Gold Dado Molding Rail */}
+      <mesh position={[-9.88, 1.32, 0]}>
+        <boxGeometry args={[0.2, 0.08, 32]} />
+        <meshStandardMaterial color="#d4af37" metalness={0.8} roughness={0.28} />
+      </mesh>
+
+      {/* Classical Fluted Columns with Brushed-Gold Capitals along Left & Right Walls */}
+      {[-11.2, -5.8, -0.2, 5.4, 11.0].map((zPos, i) => (
+        <group key={i} position={[-9.55, 0, zPos]}>
+          <mesh position={[0, 4.2, 0]} castShadow receiveShadow>
+            <cylinderGeometry args={[0.32, 0.36, 8.0, 24]} />
+            <meshStandardMaterial color="#f7f4ef" roughness={0.5} />
           </mesh>
-          <mesh position={[0, 0.8, 0]} castShadow>
-            <boxGeometry args={[0.14, 0.1, 3.6]} />
-            <meshStandardMaterial color="#f5f2ed" />
+          <mesh position={[0, 8.25, 0]}>
+            <boxGeometry args={[0.85, 0.32, 0.85]} />
+            <meshStandardMaterial color="#d4af37" metalness={0.82} roughness={0.25} />
           </mesh>
-          <mesh position={[0, -0.8, 0]} castShadow>
-            <boxGeometry args={[0.14, 0.1, 3.6]} />
-            <meshStandardMaterial color="#f5f2ed" />
+          <mesh position={[0, 0.22, 0]}>
+            <boxGeometry args={[0.85, 0.44, 0.85]} />
+            <meshStandardMaterial color="#e5dfd5" roughness={0.55} />
           </mesh>
         </group>
       ))}
-      {/* Right Wall Lower Wainscoting & Upper Cornice */}
+
+      {/* Right Sunlit Arched Window Colonnade */}
+      {[-11.5, -5.5, 0.5, 6.5, 12.5].map((zPos, i) => (
+        <mesh key={i} position={[10, 4.3, zPos]} castShadow receiveShadow>
+          <boxGeometry args={[0.65, 8.6, 2.4]} />
+          <meshStandardMaterial color="#eee9e0" roughness={0.72} />
+        </mesh>
+      ))}
+      {[-8.5, -2.5, 3.5, 9.5].map((zPos, i) => (
+        <group key={i} position={[10, 3.8, zPos]}>
+          <mesh castShadow>
+            <boxGeometry args={[0.14, 5.8, 0.1]} />
+            <meshStandardMaterial color="#faf8f5" />
+          </mesh>
+          <mesh position={[0, 0.9, 0]} castShadow>
+            <boxGeometry args={[0.14, 0.1, 3.6]} />
+            <meshStandardMaterial color="#faf8f5" />
+          </mesh>
+          <mesh position={[0, -0.9, 0]} castShadow>
+            <boxGeometry args={[0.14, 0.1, 3.6]} />
+            <meshStandardMaterial color="#faf8f5" />
+          </mesh>
+        </group>
+      ))}
       <mesh position={[10, 0.7, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.5, 1.4, 32]} />
-        <meshStandardMaterial color="#ede8e3" roughness={0.7} />
+        <boxGeometry args={[0.55, 1.4, 32]} />
+        <meshStandardMaterial color="#e5dfd5" roughness={0.65} />
       </mesh>
-      <mesh position={[10, 7.6, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.6, 1.6, 32]} />
-        <meshStandardMaterial color="#ede8e3" roughness={0.7} />
-      </mesh>
-
-      {/* Back Entrance Wall (z = +15.5) */}
-      <mesh position={[0, 4.2, 15.5]} rotation={[0, Math.PI, 0]} receiveShadow>
-        <planeGeometry args={[21, 8.4]} />
-        <meshStandardMaterial color="#e2dcd6" roughness={0.85} />
+      <mesh position={[10, 7.8, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.65, 1.6, 32]} />
+        <meshStandardMaterial color="#eee9e0" roughness={0.65} />
       </mesh>
 
-      {/* Far Grand Rotunda Backdrop Wall (z = -15.5) */}
-      <mesh position={[0, 4.2, -15.5]} receiveShadow>
-        <planeGeometry args={[21, 8.4]} />
-        <meshStandardMaterial color="#ebe5df" roughness={0.85} />
+      {/* Back Entrance & Far Grand Rotunda Walls */}
+      <mesh position={[0, 4.3, 15.5]} rotation={[0, Math.PI, 0]} receiveShadow>
+        <planeGeometry args={[21, 8.6]} />
+        <meshStandardMaterial color="#ece6de" roughness={0.82} />
+      </mesh>
+      <mesh position={[0, 4.3, -15.5]} receiveShadow>
+        <planeGeometry args={[21, 8.6]} />
+        <meshStandardMaterial color="#f2ede6" roughness={0.82} />
       </mesh>
 
-      {/* Overhead Glass Skylight Ceiling with Sunlit Lattice Beams */}
-      <mesh position={[-6.5, 8.4, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
+      {/* Coffered Museum Ceiling + Sunlit Central Glass Skylight Atrium */}
+      <mesh position={[-6.5, 8.5, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[8, 32]} />
-        <meshStandardMaterial color="#f4f0eb" roughness={0.8} />
+        <meshStandardMaterial color="#f8f5f0" roughness={0.75} />
       </mesh>
-      <mesh position={[6.5, 8.4, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
+      <mesh position={[6.5, 8.5, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[8, 32]} />
-        <meshStandardMaterial color="#f4f0eb" roughness={0.8} />
+        <meshStandardMaterial color="#f8f5f0" roughness={0.75} />
       </mesh>
-      {/* Skylight Grid Beams casting dramatic sunlight patterns */}
       {[-12, -8, -4, 0, 4, 8, 12].map((zPos, i) => (
-        <mesh key={i} position={[0, 8.32, zPos]} castShadow>
-          <boxGeometry args={[6.2, 0.22, 0.22]} />
-          <meshStandardMaterial color="#f8fafc" roughness={0.4} />
-        </mesh>
-      ))}
-      {[-1.5, 0, 1.5].map((xPos, i) => (
-        <mesh key={i} position={[xPos, 8.32, 0]} castShadow>
-          <boxGeometry args={[0.18, 0.22, 30]} />
-          <meshStandardMaterial color="#f8fafc" roughness={0.4} />
+        <mesh key={i} position={[0, 8.4, zPos]} castShadow>
+          <boxGeometry args={[6.2, 0.24, 0.24]} />
+          <meshStandardMaterial color="#ffffff" roughness={0.35} />
         </mesh>
       ))}
 
-      {/* Minimal White Museum Benches along the Hallway */}
-      {[-4.5, 2.0, 8.0].map((zPos, i) => (
-        <group key={i} position={[1.4, 0, zPos]}>
-          <mesh position={[0, 0.44, 0]} castShadow receiveShadow>
-            <boxGeometry args={[2.2, 0.1, 0.72]} />
-            <meshStandardMaterial color="#faf8f5" roughness={0.35} />
+      {/* Tufted Cognac-Leather & Walnut Museum Benches */}
+      {[-3.0, 3.5, 9.0].map((zPos, i) => (
+        <group key={i} position={[1.8, 0, zPos]}>
+          <mesh position={[0, 0.48, 0]} castShadow receiveShadow>
+            <boxGeometry args={[2.3, 0.16, 0.82]} />
+            <meshStandardMaterial color="#5c2d16" roughness={0.45} />
           </mesh>
-          <mesh position={[-0.85, 0.2, 0]} castShadow>
-            <boxGeometry args={[0.12, 0.4, 0.6]} />
-            <meshStandardMaterial color="#e7e2dc" />
+          <mesh position={[0, 0.37, 0]} castShadow>
+            <boxGeometry args={[2.36, 0.08, 0.88]} />
+            <meshStandardMaterial color="#3e1f0d" roughness={0.35} />
           </mesh>
-          <mesh position={[0.85, 0.2, 0]} castShadow>
-            <boxGeometry args={[0.12, 0.4, 0.6]} />
-            <meshStandardMaterial color="#e7e2dc" />
+          <mesh position={[-0.9, 0.18, 0]} castShadow>
+            <cylinderGeometry args={[0.07, 0.07, 0.36, 16]} />
+            <meshStandardMaterial color="#d4af37" metalness={0.85} roughness={0.2} />
           </mesh>
+          <mesh position={[0.9, 0.18, 0]} castShadow>
+            <cylinderGeometry args={[0.07, 0.07, 0.36, 16]} />
+            <meshStandardMaterial color="#d4af37" metalness={0.85} roughness={0.2} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Crimson Velvet Museum Stanchion Ropes ("Cordons de Musée") Protecting Left Wall Paintings */}
+      {[-10.2, -5.6, -0.2, 5.4, 10.6].map((zPost, idx) => (
+        <group key={idx} position={[-8.3, 0, zPost]}>
+          {/* Brass Post */}
+          <mesh position={[0, 0.48, 0]} castShadow>
+            <cylinderGeometry args={[0.04, 0.04, 0.96, 16]} />
+            <meshStandardMaterial color="#d4af37" metalness={0.92} roughness={0.18} />
+          </mesh>
+          <mesh position={[0, 0.03, 0]}>
+            <cylinderGeometry args={[0.16, 0.18, 0.06, 20]} />
+            <meshStandardMaterial color="#d4af37" metalness={0.9} roughness={0.2} />
+          </mesh>
+          <mesh position={[0, 0.98, 0]}>
+            <sphereGeometry args={[0.065, 16, 16]} />
+            <meshStandardMaterial color="#fbbf24" metalness={0.95} roughness={0.15} />
+          </mesh>
+          {/* Crimson Velvet Rope segment to next post */}
+          {idx < 4 && (
+            <mesh position={[0, 0.78, 2.55]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.024, 0.024, 5.1, 12]} />
+              <meshStandardMaterial color="#991b1b" roughness={0.75} />
+            </mesh>
+          )}
         </group>
       ))}
 
       {/* Kinetic Spline-Style Centerpiece Sculpture in Far Rotunda */}
       <KineticMuseumSculpture accentColor={accentColor} />
 
-      {/* Floating Earth-Year Hologram & Sector Banner */}
+      {/* Far Rotunda Planetary Pedestal */}
       <group position={[0, 0, -13.2]}>
-        <mesh position={[0, 0.25, 0]} castShadow receiveShadow>
-          <cylinderGeometry args={[1.25, 1.45, 0.5, 36]} />
+        <mesh position={[0, 0.28, 0]} castShadow receiveShadow>
+          <cylinderGeometry args={[1.25, 1.48, 0.56, 36]} />
           <meshStandardMaterial color="#f5f2ed" roughness={0.3} />
         </mesh>
-        <mesh ref={centerGlobeRef} position={[0, 1.45, 0]} castShadow>
+        <mesh ref={centerGlobeRef} position={[0, 1.5, 0]} castShadow>
           <sphereGeometry args={[0.78, 36, 36]} />
           <shaderMaterial
             ref={globeMatRef}
@@ -306,8 +413,8 @@ export function WalkableGallery() {
             uniforms={globeUniforms}
           />
         </mesh>
-        <Html center position={[0, 2.7, 0]} style={{ pointerEvents: 'none' }}>
-          <div className="whitespace-nowrap rounded-xl border border-slate-900/15 bg-white/90 px-4 py-1.5 text-center text-slate-900 shadow-lg backdrop-blur-md">
+        <Html center position={[0, 2.75, 0]} style={{ pointerEvents: 'none' }}>
+          <div className="whitespace-nowrap rounded-xl border border-amber-700/25 bg-white/95 px-4 py-1.5 text-center text-slate-900 shadow-xl backdrop-blur-md">
             <div className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-amber-700">
               {wing === 'explorer'
                 ? 'AILE II · NAMIB 2018'
@@ -334,9 +441,9 @@ export function WalkableGallery() {
         </mesh>
       )}
 
-      {/* Live Open-Meteo Telemetry Plaque (Wings II & III) */}
+      {/* Live Open-Meteo Telemetry Plaque */}
       {activeKnowledge?.telemetry && (
-        <Html center position={[4.5, 3.6, -13.2]} style={{ pointerEvents: 'none' }}>
+        <Html center position={[4.8, 3.6, -13.2]} style={{ pointerEvents: 'none' }}>
           <div className="w-[310px] rounded-2xl border border-slate-900/15 bg-white/95 p-3.5 text-left text-slate-900 shadow-xl backdrop-blur-md">
             <div className="flex items-center justify-between">
               <span className="font-mono-tech text-[10px] font-bold uppercase text-cyan-700">
@@ -363,7 +470,7 @@ export function WalkableGallery() {
         </Html>
       )}
 
-      {/* Wall-Mounted Exhibits + Clickable Floor Waypoints */}
+      {/* Ornate Framed Wall Artworks + Clickable Floor Waypoints */}
       {wallExhibits.map((s, idx) => (
         <group key={s.media.id + idx}>
           <HolographicWallScreen

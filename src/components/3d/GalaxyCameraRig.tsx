@@ -18,10 +18,9 @@ export function GalaxyCameraRig() {
   const desiredCamPos = useRef(new THREE.Vector3(0, 13, 36));
   const wasFocusedKey = useRef<string | null>(null);
 
-  // Smooth plunge curve state
   const plungeStartPos = useRef(new THREE.Vector3());
   const plungeCtrlPos = useRef(new THREE.Vector3());
-  const plungeEndPos = useRef(new THREE.Vector3(0, 0.3, 2.2));
+  const plungeEndPos = useRef(new THREE.Vector3(0, 0.4, 3.8));
   const plungeClock = useRef(0);
   const lookTarget = useRef(new THREE.Vector3(0, 0, 0));
 
@@ -29,13 +28,13 @@ export function GalaxyCameraRig() {
     if (viewMode === 'plunging') {
       plungeClock.current = 0;
       plungeStartPos.current.copy(camera.position);
-      // Curved tangent arc around Gargantua so it sweeps smoothly rather than snapping
+      // Graceful wide sweeping arc so the user clearly sees leaving the Earth and flying into Gargantua!
       plungeCtrlPos.current.set(
-        camera.position.x * 0.45 + 3.5,
-        camera.position.y * 0.35 + 1.8,
-        camera.position.z * 0.45 - 2.0
+        camera.position.x * 0.55 + 6.5,
+        Math.max(4.5, camera.position.y * 0.6 + 3.0),
+        camera.position.z * 0.55 + 6.0
       );
-      plungeEndPos.current.set(0, 0.25, 2.1);
+      plungeEndPos.current.set(0, 0.35, 3.2);
     } else if (viewMode === 'hub') {
       if (camera instanceof THREE.PerspectiveCamera) {
         camera.fov = 45;
@@ -49,11 +48,10 @@ export function GalaxyCameraRig() {
 
     if (viewMode === 'plunging') {
       plungeClock.current += dt;
-      const t = Math.min(1, plungeClock.current / 0.82);
-      // Smooth cubic ease-in-out
-      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const t = Math.min(1, plungeClock.current / 1.45);
+      // Ultra-smooth sine/cubic ease so motion is completely readable & majestic
+      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-      // Quadratic Bezier curve into the photon ring
       const inv = 1 - ease;
       const bx =
         inv * inv * plungeStartPos.current.x +
@@ -69,11 +67,11 @@ export function GalaxyCameraRig() {
         ease * ease * plungeEndPos.current.z;
 
       camera.position.set(bx, by, bz);
-      lookTarget.current.lerp(new THREE.Vector3(0, 0, 0), 0.14);
+      lookTarget.current.lerp(new THREE.Vector3(0, 0, 0), 0.1);
       camera.lookAt(lookTarget.current);
 
       if (camera instanceof THREE.PerspectiveCamera) {
-        camera.fov = THREE.MathUtils.lerp(45, 68, ease);
+        camera.fov = THREE.MathUtils.lerp(45, 58, ease);
         camera.updateProjectionMatrix();
       }
       return;

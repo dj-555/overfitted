@@ -5,6 +5,8 @@ const ALLOWED_HOSTS = new Set([
   'images-assets.nasa.gov',
   'images.nasa.gov',
   'apod.nasa.gov',
+  'image.pollinations.ai',
+  'images.unsplash.com',
 ]);
 
 export async function GET(request: Request) {
@@ -29,9 +31,9 @@ export async function GET(request: Request) {
   try {
     const upstream = await fetch(parsed.toString(), {
       headers: {
-        'User-Agent': 'ChronoMusee2046/3.0 (https://github.com/dj-555/overfitted)',
+        'User-Agent': 'ChronoMusee2046/5.0 (https://github.com/dj-555/overfitted)',
       },
-      signal: AbortSignal.timeout(5500),
+      signal: AbortSignal.timeout(7500),
     });
 
     if (!upstream.ok) {

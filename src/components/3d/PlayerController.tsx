@@ -45,13 +45,16 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
     camera.position.copy(pos.current);
   }, [camera]);
 
-  // Smooth waypoint glide when user clicks an Iconic-Mints floor light-ring
+  const targetGlidePos = useRef<THREE.Vector3 | null>(null);
+  const targetGlideYaw = useRef<number | null>(null);
+
+  // Smooth waypoint glide when user clicks a floor light-ring or activates 3D Hologram Projector
   useEffect(() => {
     if (!teleportSpot) return;
-    pos.current.set(teleportSpot[0], 1.75, teleportSpot[2]);
-    // Orient camera cleanly toward the left gallery wall artwork
-    yaw.current = Math.PI / 2;
-    pitch.current = 0.04;
+    targetGlidePos.current = new THREE.Vector3(teleportSpot[0], 1.75, teleportSpot[2]);
+    // If waypoint is near left wall (x < -2), face left wall (+PI/2); otherwise face straight at Hologram (0)
+    targetGlideYaw.current = teleportSpot[0] < -2 ? Math.PI / 2 : 0;
+    pitch.current = 0.03;
     teleportToSpot(null);
   }, [teleportSpot, teleportToSpot]);
 
@@ -119,6 +122,17 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
       pos.current.z = THREE.MathUtils.lerp(12.2, 10.2, ease);
     }
 
+    if (targetGlidePos.current) {
+      pos.current.lerp(targetGlidePos.current, 0.12);
+      if (targetGlideYaw.current !== null) {
+        yaw.current = THREE.MathUtils.lerp(yaw.current, targetGlideYaw.current, 0.12);
+      }
+      if (pos.current.distanceTo(targetGlidePos.current) < 0.15) {
+        targetGlidePos.current = null;
+        targetGlideYaw.current = null;
+      }
+    }
+
     if (playerInput.yawDelta !== 0 || playerInput.pitchDelta !== 0) {
       yaw.current -= playerInput.yawDelta * dt * 2.2;
       pitch.current = THREE.MathUtils.clamp(
@@ -132,10 +146,22 @@ export function PlayerController({ pedestals }: PlayerControllerProps) {
     let moveForward = playerInput.forward;
     let moveStrafe = playerInput.strafe;
 
-    if (k['KeyW'] || k['KeyZ'] || k['ArrowUp']) moveForward += 1;
-    if (k['KeyS'] || k['ArrowDown']) moveForward -= 1;
-    if (k['KeyD'] || k['ArrowRight']) moveStrafe += 1;
-    if (k['KeyA'] || k['KeyQ'] || k['ArrowLeft']) moveStrafe -= 1;
+    if (k['KeyW'] || k['KeyZ'] || k['ArrowUp']) {
+      moveForward += 1;
+      targetGlidePos.current = null;
+    }
+    if (k['KeyS'] || k['ArrowDown']) {
+      moveForward -= 1;
+      targetGlidePos.current = null;
+    }
+    if (k['KeyD'] || k['ArrowRight']) {
+      moveStrafe += 1;
+      targetGlidePos.current = null;
+    }
+    if (k['KeyA'] || k['KeyQ'] || k['ArrowLeft']) {
+      moveStrafe -= 1;
+      targetGlidePos.current = null;
+    }
 
     const isSprint = Boolean(k['ShiftLeft'] || k['ShiftRight'] || playerInput.sprint);
     const speed = isSprint ? 8.2 : 5.2;

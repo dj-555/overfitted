@@ -12,6 +12,7 @@ import { useMuseumStore } from '@/store/useMuseumStore';
 
 interface PocketSlot {
   index: number;
+  shortNum: string;
   label: string;
   color: string;
   year?: number;
@@ -19,22 +20,168 @@ interface PocketSlot {
   isJackpot?: boolean;
 }
 
+// Slot 0 = Green 2046 VIP (at 12 o'clock just like European '0'!), followed by alternating Red & Black years
 const POCKETS: PocketSlot[] = [
-  ...ALL_YEAR_CHAMBERS.map((c, idx) => ({
-    index: idx,
+  {
+    index: 0,
+    shortNum: '46',
+    label: '2046 VIP',
+    color: '#15803d',
+    year: 2046,
+    isJackpot: true,
+  },
+  ...ALL_YEAR_CHAMBERS.filter((c) => c.year !== 2046).map((c, idx) => ({
+    index: idx + 1,
+    shortNum: String(c.year).slice(2), // '06' .. '45'
     label: String(c.year),
-    color:
-      c.year === 2046
-        ? '#10b981'
-        : idx % 2 === 0
-          ? '#b91c1c'
-          : '#0f172a',
+    color: idx % 2 === 0 ? '#dc2626' : '#111111',
     year: c.year,
-    isJackpot: c.year === 2046,
   })),
-  { index: 41, label: 'NAMIB 18', color: '#d97706', wing: 'explorer' },
-  { index: 42, label: 'OCÉAN 20', color: '#0891b2', wing: 'ocean' },
+  { index: 41, shortNum: 'N18', label: 'NAMIB 2018', color: '#dc2626', wing: 'explorer' },
+  { index: 42, shortNum: 'O20', label: 'OCÉAN 2020', color: '#111111', wing: 'ocean' },
 ];
+
+/**
+ * Generates a high-resolution 2048x2048 photorealistic Monte-Carlo European Roulette dial
+ * matching the reference image: polished mahogany outer border, double gold rings,
+ * crisp white radial numbers on red/black/green wedges, inner pockets, and radial wood cone.
+ */
+function createRouletteDialTexture(): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null;
+  const size = 2048;
+  const cx = size / 2;
+  const cy = size / 2;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  if (!ctx) return null;
+
+  // 1. Base polished mahogany wood grain
+  const woodGrad = ctx.createRadialGradient(cx, cy, 80, cx, cy, 1020);
+  woodGrad.addColorStop(0, '#7c3613');
+  woodGrad.addColorStop(0.45, '#4a1d08');
+  woodGrad.addColorStop(0.85, '#682b0e');
+  woodGrad.addColorStop(1, '#2b0e03');
+  ctx.fillStyle = woodGrad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle radial wood grain lines on outer rim
+  ctx.save();
+  ctx.translate(cx, cy);
+  for (let i = 0; i < 16; i++) {
+    ctx.rotate((Math.PI * 2) / 16);
+    ctx.strokeStyle = 'rgba(20, 6, 0, 0.35)';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(780, 0);
+    ctx.lineTo(1024, 0);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  const count = POCKETS.length;
+  const sliceAngle = (Math.PI * 2) / count;
+
+  // Radii matching classic European Roulette proportions
+  const rOuterGold = 790;
+  const rNumOuter = 774;
+  const rMidGold = 628;
+  const rPocketInner = 492;
+  const rInnerGold = 476;
+
+  // 2. Outer Gold Bezel Ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, rOuterGold, 0, Math.PI * 2);
+  ctx.fillStyle = '#f59e0b';
+  ctx.fill();
+
+  // 3. Draw 43 Radial Wedges (Numbers + Inner Pockets)
+  for (let i = 0; i < count; i++) {
+    const slot = POCKETS[i];
+    // Center slot 0 at top (-Math.PI / 2)
+    const aStart = i * sliceAngle - sliceAngle / 2;
+    const aEnd = aStart + sliceAngle;
+
+    // Number ring + Pocket wedge
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, rNumOuter, aStart, aEnd);
+    ctx.closePath();
+    ctx.fillStyle = slot.color;
+    ctx.fill();
+
+    // Radial Gold Fret Line
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(aStart);
+    ctx.strokeStyle = '#fcd34d';
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(rInnerGold, 0);
+    ctx.lineTo(rNumOuter, 0);
+    ctx.stroke();
+    ctx.restore();
+
+    // Crisp White Radial Number facing inward!
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(i * sliceAngle + Math.PI / 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = slot.shortNum.length > 2 ? '800 32px Poppins, sans-serif' : '800 44px Poppins, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(slot.shortNum, 0, -700);
+    ctx.restore();
+  }
+
+  // 4. Concentric Gold Separator Track between Number Ring & Inner Pockets
+  ctx.beginPath();
+  ctx.arc(cx, cy, rMidGold + 9, 0, Math.PI * 2);
+  ctx.strokeStyle = '#fde68a';
+  ctx.lineWidth = 14;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, rOuterGold - 6, 0, Math.PI * 2);
+  ctx.strokeStyle = '#fef08a';
+  ctx.lineWidth = 10;
+  ctx.stroke();
+
+  // 5. Inner Gold Collar & Domed Mahogany Center Cone
+  ctx.beginPath();
+  ctx.arc(cx, cy, rPocketInner, 0, Math.PI * 2);
+  ctx.fillStyle = '#fbbf24';
+  ctx.fill();
+
+  const coneGrad = ctx.createRadialGradient(cx - 90, cy - 90, 30, cx, cy, rInnerGold);
+  coneGrad.addColorStop(0, '#9a461d');
+  coneGrad.addColorStop(0.45, '#5c2409');
+  coneGrad.addColorStop(1, '#290d02');
+  ctx.beginPath();
+  ctx.arc(cx, cy, rInnerGold, 0, Math.PI * 2);
+  ctx.fillStyle = coneGrad;
+  ctx.fill();
+
+  // Radial wood marquetry lines on center cone
+  ctx.save();
+  ctx.translate(cx, cy);
+  for (let i = 0; i < 12; i++) {
+    ctx.rotate((Math.PI * 2) / 12);
+    ctx.strokeStyle = 'rgba(253, 224, 71, 0.22)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(150, 0);
+    ctx.lineTo(rInnerGold, 0);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
 
 function createCardFaceTexture(
   title: string,
@@ -49,27 +196,23 @@ function createCardFaceTexture(
   const ctx = c.getContext('2d');
   if (!ctx) return null;
 
-  // Ivory & obsidian luxury card stock
   const grad = ctx.createLinearGradient(0, 0, 512, 740);
-  grad.addColorStop(0, '#0f172a');
-  grad.addColorStop(0.5, '#1e1b4b');
-  grad.addColorStop(1, '#090d16');
+  grad.addColorStop(0, '#f8fafc');
+  grad.addColorStop(1, '#e2e8f0');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 740);
 
-  // Double gold foil border
-  ctx.strokeStyle = '#fbbf24';
+  ctx.strokeStyle = '#d97706';
   ctx.lineWidth = 10;
   ctx.strokeRect(18, 18, 476, 704);
-  ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+  ctx.strokeStyle = '#0f172a';
   ctx.lineWidth = 3;
   ctx.strokeRect(32, 32, 448, 676);
 
-  // Corner indices (like a real playing card!)
-  ctx.fillStyle = '#fbbf24';
-  ctx.font = 'bold 34px monospace';
+  ctx.fillStyle = '#b91c1c';
+  ctx.font = 'bold 36px Poppins, sans-serif';
   ctx.fillText(String(year), 48, 78);
-  ctx.fillText('♦', 48, 114);
+  ctx.fillText('♦', 48, 118);
 
   ctx.save();
   ctx.translate(512 - 48, 740 - 48);
@@ -77,52 +220,47 @@ function createCardFaceTexture(
   ctx.fillText(String(year), 0, 30);
   ctx.restore();
 
-  // Center emblem
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 3;
+  ctx.fillStyle = '#0f172a';
   ctx.beginPath();
-  ctx.arc(256, 215, 68, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.fillStyle = '#03050a';
-  ctx.beginPath();
-  ctx.arc(256, 215, 36, 0, Math.PI * 2);
+  ctx.arc(256, 210, 58, 0, Math.PI * 2);
   ctx.fill();
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = 5;
+  ctx.stroke();
 
-  ctx.fillStyle = '#fde68a';
+  ctx.fillStyle = '#b45309';
   ctx.font = 'bold 18px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText(`AILE : ${wing.toUpperCase()}`, 256, 322);
+  ctx.fillText(`SECTEUR : ${wing.toUpperCase()}`, 256, 308);
 
-  // Word-wrapped Title
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 26px sans-serif';
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 25px Poppins, sans-serif';
   const words = title.split(' ');
   let line = '';
-  let y = 372;
+  let y = 358;
   for (const w of words) {
     const test = line + w + ' ';
-    if (ctx.measureText(test).width > 400 && line) {
+    if (ctx.measureText(test).width > 395 && line) {
       ctx.fillText(line.trim(), 256, y);
       line = w + ' ';
-      y += 34;
+      y += 33;
     } else {
       line = test;
     }
   }
   if (line) ctx.fillText(line.trim(), 256, y);
 
-  // Word-wrapped Pitch
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = '19px sans-serif';
+  ctx.fillStyle = '#334155';
+  ctx.font = '18px Poppins, sans-serif';
   const pWords = pitch.split(' ');
   let pLine = '';
-  let py = y + 52;
+  let py = y + 48;
   for (const w of pWords) {
     const test = pLine + w + ' ';
-    if (ctx.measureText(test).width > 410 && pLine) {
+    if (ctx.measureText(test).width > 405 && pLine) {
       ctx.fillText(pLine.trim(), 256, py);
       pLine = w + ' ';
-      py += 27;
+      py += 26;
       if (py > 635) break;
     } else {
       pLine = test;
@@ -143,40 +281,39 @@ function createCardBackTexture(): THREE.CanvasTexture | null {
   const ctx = c.getContext('2d');
   if (!ctx) return null;
 
-  ctx.fillStyle = '#1e1035';
+  ctx.fillStyle = '#7f1d1d';
   ctx.fillRect(0, 0, 512, 740);
 
   ctx.strokeStyle = '#fbbf24';
-  ctx.lineWidth = 12;
-  ctx.strokeRect(20, 20, 472, 700);
+  ctx.lineWidth = 14;
+  ctx.strokeRect(22, 22, 468, 696);
 
-  // Geometric guilloche diamond lattice
-  ctx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
+  ctx.strokeStyle = 'rgba(254, 240, 138, 0.35)';
   ctx.lineWidth = 2;
-  for (let i = -740; i < 740; i += 28) {
+  for (let i = -740; i < 740; i += 26) {
     ctx.beginPath();
-    ctx.moveTo(40, i);
-    ctx.lineTo(472, i + 432);
+    ctx.moveTo(36, i);
+    ctx.lineTo(476, i + 440);
     ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(472, i);
-    ctx.lineTo(40, i + 432);
+    ctx.moveTo(476, i);
+    ctx.lineTo(36, i + 440);
     ctx.stroke();
   }
 
-  ctx.fillStyle = '#090614';
+  ctx.fillStyle = '#450a0a';
   ctx.beginPath();
   ctx.arc(256, 370, 96, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = '#fbbf24';
-  ctx.lineWidth = 5;
+  ctx.lineWidth = 6;
   ctx.stroke();
 
-  ctx.fillStyle = '#fbbf24';
-  ctx.font = 'bold 24px monospace';
+  ctx.fillStyle = '#fef08a';
+  ctx.font = 'bold 26px Poppins, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('CHRONO', 256, 364);
-  ctx.fillText('2046', 256, 396);
+  ctx.fillText('CASINO', 256, 362);
+  ctx.fillText('2046', 256, 398);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -199,7 +336,6 @@ export function CasinoLounge3D() {
 
   const [mode, setMode] = useState<'roulette' | 'cards'>('roulette');
 
-  // Physical 3D Roulette State
   const wheelGroupRef = useRef<THREE.Group>(null);
   const ballRef = useRef<THREE.Mesh>(null);
   const bgShaderRef = useRef<THREE.ShaderMaterial>(null);
@@ -214,7 +350,7 @@ export function CasinoLounge3D() {
   }>({
     active: false,
     elapsed: 0,
-    duration: 4.4,
+    duration: 4.5,
     startWheelAngle: 0,
     targetPocketIdx: 0,
     lastTickPocket: -1,
@@ -223,7 +359,6 @@ export function CasinoLounge3D() {
   const [spinning, setSpinning] = useState(false);
   const [settledSlot, setSettledSlot] = useState<PocketSlot | null>(null);
 
-  // Physical 3D Cards State
   const [deckOffset, setDeckOffset] = useState(0);
   const [selectedSlot, setSelectedSlot] = useState<number | null>(null);
   const [curatorPitch, setCuratorPitch] = useState<string | null>(null);
@@ -239,6 +374,7 @@ export function CasinoLounge3D() {
     []
   );
 
+  const dialTexture = useMemo(() => createRouletteDialTexture(), []);
   const backTex = useMemo(() => createCardBackTexture(), []);
 
   const threeCards = useMemo(() => {
@@ -251,10 +387,15 @@ export function CasinoLounge3D() {
     });
   }, [deckOffset]);
 
-  // Position camera cleanly above the VIP 3D Table
+  // Crisp top-angled Monte-Carlo camera so every pocket number & ball bounce is crystal clear!
   useEffect(() => {
-    camera.position.set(0, 5.2, 5.8);
-    camera.lookAt(0, 0.3, -0.4);
+    if (mode === 'roulette') {
+      camera.position.set(0, 6.2, 3.85);
+      camera.lookAt(0, 0.1, 0.15);
+    } else {
+      camera.position.set(0, 4.8, 5.2);
+      camera.lookAt(0, 0.4, 0.1);
+    }
   }, [camera, mode]);
 
   const triggerSpin = () => {
@@ -267,7 +408,7 @@ export function CasinoLounge3D() {
     spinState.current = {
       active: true,
       elapsed: 0,
-      duration: 4.3,
+      duration: 4.5,
       startWheelAngle: wheelGroupRef.current?.rotation.y ?? 0,
       targetPocketIdx: winnerIdx,
       lastTickPocket: -1,
@@ -282,7 +423,6 @@ export function CasinoLounge3D() {
       bgShaderRef.current.uniforms.uTime.value = t;
     }
 
-    // Roulette Wheel & Ivory Ball Physics
     if (mode === 'roulette' && wheelGroupRef.current && ballRef.current) {
       const st = spinState.current;
       if (st.active) {
@@ -290,33 +430,33 @@ export function CasinoLounge3D() {
         const p = Math.min(1, st.elapsed / st.duration);
         const easeOut = 1 - Math.pow(1 - p, 3);
 
-        // Wheel rotates smoothly clockwise
         const wheelRot = st.startWheelAngle + easeOut * Math.PI * 6;
         wheelGroupRef.current.rotation.y = wheelRot;
 
-        // Ivory ball races counter-clockwise and drops radially into exact target pocket!
-        const pocketAngleLocal = (st.targetPocketIdx / POCKETS.length) * Math.PI * 2;
-        const finalWorldBallAngle = wheelRot + pocketAngleLocal;
+        // Canvas UV maps angle so pocket i sits at -wheelRot + (i / POCKETS.length) * 2PI
+        const pocketAngleLocal = -(st.targetPocketIdx / POCKETS.length) * Math.PI * 2;
+        const finalWorldBallAngle = -wheelRot - pocketAngleLocal;
         const ballAngle = finalWorldBallAngle - Math.pow(1 - p, 2.6) * Math.PI * 14;
 
-        // Tick sound on pocket crossings while spinning fast
-        const approxPocket = Math.floor(((Math.abs(ballAngle) % (Math.PI * 2)) / (Math.PI * 2)) * 22);
-        if (p < 0.85 && approxPocket !== st.lastTickPocket) {
+        const approxPocket = Math.floor(
+          ((Math.abs(ballAngle) % (Math.PI * 2)) / (Math.PI * 2)) * 24
+        );
+        if (p < 0.86 && approxPocket !== st.lastTickPocket) {
           st.lastTickPocket = approxPocket;
           soundEngine.playChip();
         }
 
-        // Radial drop from outer rim (2.35) into pocket ring (1.58) + realistic vertical bounce
-        const dropFactor = smoothstep(0.52, 0.92, p);
-        const radius = THREE.MathUtils.lerp(2.36, 1.58, dropFactor);
+        // Outer mahogany track (2.42) -> inner numbered pocket ring (1.58)
+        const dropFactor = smoothstep(0.5, 0.92, p);
+        const radius = THREE.MathUtils.lerp(2.42, 1.56, dropFactor);
         const bounce =
-          p > 0.55 && p < 0.95
-            ? Math.abs(Math.sin((p - 0.55) * 28.0)) * (1 - p) * 0.42
+          p > 0.52 && p < 0.95
+            ? Math.abs(Math.sin((p - 0.52) * 30.0)) * (1 - p) * 0.38
             : 0;
 
         ballRef.current.position.set(
           Math.cos(ballAngle) * radius,
-          0.36 - dropFactor * 0.14 + bounce,
+          0.32 - dropFactor * 0.08 + bounce,
           Math.sin(ballAngle) * radius
         );
 
@@ -329,41 +469,41 @@ export function CasinoLounge3D() {
           if (winner.isJackpot) unlock2046Vip();
           soundEngine.playWin();
 
-          // Direct Black Hole Launch into that random Earth-year after 1.35s!
+          // Return to Galaxy Hub first for 150ms then launch smooth Black Hole Journey!
           setTimeout(() => {
             if (winner.wing) {
               enterWing(winner.wing);
             } else if (winner.year) {
               jumpToYear(winner.year);
             }
-          }, 1350);
+          }, 1500);
         }
       } else {
-        // Idle majestic wheel rotation
         wheelGroupRef.current.rotation.y += dt * 0.22;
         if (settledSlot) {
-          const a =
-            wheelGroupRef.current.rotation.y +
-            (settledSlot.index / POCKETS.length) * Math.PI * 2;
-          ballRef.current.position.set(Math.cos(a) * 1.58, 0.22, Math.sin(a) * 1.58);
+          const pocketAngleLocal = -(settledSlot.index / POCKETS.length) * Math.PI * 2;
+          const a = -wheelGroupRef.current.rotation.y - pocketAngleLocal;
+          ballRef.current.position.set(Math.cos(a) * 1.56, 0.24, Math.sin(a) * 1.56);
         } else {
-          ballRef.current.position.set(Math.cos(-t * 0.8) * 2.32, 0.36, Math.sin(-t * 0.8) * 2.32);
+          ballRef.current.position.set(
+            Math.cos(-t * 0.85) * 2.4,
+            0.32,
+            Math.sin(-t * 0.85) * 2.4
+          );
         }
       }
     }
 
-    // 3D Mystery Cards Flip & Hover Lift Animation
     if (mode === 'cards') {
       [0, 1, 2].forEach((idx) => {
         const grp = cardRefs.current[idx];
         if (!grp) return;
         const isPicked = selectedSlot === idx;
-        const targetX = isPicked ? 0 : (idx - 1) * 1.85;
-        const targetY = isPicked ? 1.55 : 0.16;
-        const targetZ = isPicked ? 1.65 : 0;
-        // Face-down = Math.PI around Y; Flipped face-up = 0
+        const targetX = isPicked ? 0 : (idx - 1) * 1.75;
+        const targetY = isPicked ? 1.45 : 0.14;
+        const targetZ = isPicked ? 1.5 : 0.2;
         const targetRotY = isPicked ? 0 : Math.PI;
-        const targetRotX = isPicked ? -0.45 : -Math.PI / 2 + 0.08;
+        const targetRotX = isPicked ? -0.55 : -Math.PI / 2 + 0.05;
 
         grp.position.lerp(new THREE.Vector3(targetX, targetY, targetZ), 0.14);
         grp.rotation.x = THREE.MathUtils.lerp(grp.rotation.x, targetRotX, 0.14);
@@ -411,14 +551,14 @@ export function CasinoLounge3D() {
 
   return (
     <group>
-      {/* Warm Casino Spotlights */}
-      <ambientLight intensity={0.55} />
-      <spotLight position={[0, 8, 2]} intensity={4.5} angle={0.65} penumbra={0.5} color="#fde68a" />
-      <pointLight position={[-4, 4, -2]} intensity={1.8} color="#a855f7" />
-      <pointLight position={[4, 4, -2]} intensity={1.8} color="#38bdf8" />
+      {/* Studio-Bright Decay-Free Casino Table Lighting so every number shines! */}
+      <ambientLight intensity={1.55} />
+      <directionalLight position={[3, 10, 5]} intensity={2.6} color="#fffbeb" />
+      <pointLight position={[0, 4.5, 1.5]} intensity={2.2} decay={0} color="#fef3c7" />
+      <pointLight position={[-3.5, 3, -1]} intensity={1.1} decay={0} color="#fbbf24" />
 
-      {/* Background Gargantua Window View */}
-      <mesh position={[0, 2.8, -11]}>
+      {/* Background Coherent Golden Gargantua Window */}
+      <mesh position={[0, 2.2, -10.5]} rotation={[-0.35, 0, 0]}>
         <planeGeometry args={[18, 18]} />
         <shaderMaterial
           ref={bgShaderRef}
@@ -429,90 +569,124 @@ export function CasinoLounge3D() {
           depthWrite={false}
         />
       </mesh>
-      <mesh position={[0, 2.8, -11.1]}>
-        <sphereGeometry args={[2.2, 32, 32]} />
-        <meshBasicMaterial color="#000000" />
-      </mesh>
 
-      {/* Luxury Emerald Felt & Brushed-Gold Casino Table */}
-      <mesh position={[0, -0.35, 0]}>
-        <cylinderGeometry args={[4.2, 3.8, 0.7, 64]} />
-        <meshStandardMaterial color="#064e3b" roughness={0.65} metalness={0.15} />
+      {/* Rich Monte-Carlo Emerald Felt Table */}
+      <mesh position={[0, -0.36, 0]}>
+        <cylinderGeometry args={[4.4, 4.0, 0.7, 64]} />
+        <meshStandardMaterial color="#065f46" roughness={0.7} metalness={0.08} />
       </mesh>
-      <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[3.95, 4.22, 64]} />
-        <meshStandardMaterial color="#d97706" metalness={0.88} roughness={0.22} />
+      <mesh position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[4.1, 4.42, 64]} />
+        <meshStandardMaterial color="#78350f" roughness={0.3} metalness={0.35} />
       </mesh>
 
       {mode === 'roulette' ? (
-        <group position={[0, 0.05, 0]}>
-          {/* Outer Mahogany Roulette Bowl */}
-          <mesh position={[0, 0.16, 0]}>
-            <cylinderGeometry args={[2.75, 2.55, 0.42, 64]} />
-            <meshStandardMaterial color="#451a03" roughness={0.28} metalness={0.45} />
-          </mesh>
-          <mesh position={[0, 0.38, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-            <ringGeometry args={[2.42, 2.75, 64]} />
-            <meshStandardMaterial color="#78350f" roughness={0.25} metalness={0.5} />
+        <group position={[0, 0.02, 0]}>
+          {/* Outer Sculpted Mahogany Bowl Rim */}
+          <mesh position={[0, 0.18, 0]}>
+            <torusGeometry args={[2.76, 0.24, 24, 96]} />
+            <meshStandardMaterial color="#5c2409" roughness={0.22} metalness={0.25} />
           </mesh>
 
-          {/* Spinning Rotor with 43 Year/Wing Pockets */}
+          {/* 8 Chrome/Gold Diamond Ball Deflectors ("Canoes") on Bowl Track */}
+          {Array.from({ length: 8 }, (_, i) => {
+            const a = (i / 8) * Math.PI * 2;
+            return (
+              <mesh
+                key={i}
+                position={[Math.cos(a) * 2.48, 0.26, Math.sin(a) * 2.48]}
+                rotation={[0, -a + Math.PI / 4, 0]}
+              >
+                <boxGeometry args={[0.16, 0.08, 0.08]} />
+                <meshStandardMaterial color="#fde68a" metalness={0.92} roughness={0.14} />
+              </mesh>
+            );
+          })}
+
+          {/* Spinning Photorealistic Numbered Roulette Rotor */}
           <group ref={wheelGroupRef}>
-            <mesh position={[0, 0.14, 0]}>
-              <cylinderGeometry args={[2.15, 2.15, 0.22, 64]} />
-              <meshStandardMaterial color="#0b1120" metalness={0.7} roughness={0.3} />
+            {/* Main High-Res Numbered Dial Surface */}
+            <mesh position={[0, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+              <circleGeometry args={[2.72, 96]} />
+              {dialTexture ? (
+                <meshStandardMaterial
+                  map={dialTexture}
+                  roughness={0.24}
+                  metalness={0.18}
+                />
+              ) : (
+                <meshStandardMaterial color="#78350f" />
+              )}
             </mesh>
 
-            {/* 43 Physical Colored Pockets + Brass Frets */}
+            {/* 43 Raised 3D Golden Pocket Divider Frets */}
             {POCKETS.map((slot, idx) => {
-              const angle = (idx / POCKETS.length) * Math.PI * 2;
-              const r = 1.62;
+              const angle = (idx / POCKETS.length) * Math.PI * 2 + Math.PI / POCKETS.length;
+              const r = 1.56;
               return (
-                <group
+                <mesh
                   key={slot.index}
-                  position={[Math.cos(angle) * r, 0.26, Math.sin(angle) * r]}
+                  position={[Math.cos(angle) * r, 0.2, Math.sin(angle) * r]}
                   rotation={[0, -angle, 0]}
                 >
-                  <mesh>
-                    <boxGeometry args={[0.62, 0.05, 0.21]} />
-                    <meshStandardMaterial
-                      color={slot.color}
-                      roughness={0.35}
-                      metalness={0.4}
-                    />
+                  <boxGeometry args={[0.38, 0.06, 0.018]} />
+                  <meshStandardMaterial color="#fbbf24" metalness={0.92} roughness={0.16} />
+                </mesh>
+              );
+            })}
+
+            {/* Raised Mahogany Center Dome */}
+            <mesh position={[0, 0.28, 0]}>
+              <coneGeometry args={[1.22, 0.26, 64]} />
+              <meshStandardMaterial color="#682b0e" roughness={0.22} metalness={0.25} />
+            </mesh>
+
+            {/* Gleaming 3-Tier Solid Gold Center Turret (Exact match to Screenshot 2!) */}
+            <mesh position={[0, 0.42, 0]}>
+              <cylinderGeometry args={[0.46, 0.54, 0.14, 48]} />
+              <meshStandardMaterial color="#fbbf24" metalness={0.95} roughness={0.12} />
+            </mesh>
+            <mesh position={[0, 0.56, 0]}>
+              <cylinderGeometry args={[0.24, 0.34, 0.22, 48]} />
+              <meshStandardMaterial color="#fde047" metalness={0.96} roughness={0.1} />
+            </mesh>
+            <mesh position={[0, 0.72, 0]}>
+              <sphereGeometry args={[0.18, 32, 32]} />
+              <meshStandardMaterial color="#fef08a" metalness={0.96} roughness={0.08} />
+            </mesh>
+
+            {/* 4 Golden Turret Cross Spokes + Finial Balls */}
+            {[0, 1, 2, 3].map((k) => {
+              const a = (k * Math.PI) / 2;
+              return (
+                <group key={k} rotation={[0, a, 0]} position={[0, 0.58, 0]}>
+                  <mesh position={[0.38, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+                    <cylinderGeometry args={[0.032, 0.032, 0.52, 16]} />
+                    <meshStandardMaterial color="#fde047" metalness={0.95} roughness={0.12} />
                   </mesh>
-                  {/* Brass Pocket Separator Fret */}
-                  <mesh position={[0, 0.03, 0.11]}>
-                    <boxGeometry args={[0.62, 0.06, 0.018]} />
-                    <meshStandardMaterial color="#fbbf24" metalness={0.9} roughness={0.2} />
+                  <mesh position={[0.64, 0, 0]}>
+                    <sphereGeometry args={[0.065, 20, 20]} />
+                    <meshStandardMaterial color="#fef08a" metalness={0.96} roughness={0.1} />
                   </mesh>
                 </group>
               );
             })}
-
-            {/* Center Brushed-Gold Turret Spindle */}
-            <mesh position={[0, 0.42, 0]}>
-              <coneGeometry args={[0.55, 0.65, 32]} />
-              <meshStandardMaterial color="#fbbf24" metalness={0.92} roughness={0.18} />
-            </mesh>
-            <mesh position={[0, 0.68, 0]}>
-              <boxGeometry args={[0.95, 0.07, 0.07]} />
-              <meshStandardMaterial color="#fde68a" metalness={0.95} roughness={0.15} />
-            </mesh>
-            <mesh position={[0, 0.68, 0]} rotation={[0, Math.PI / 2, 0]}>
-              <boxGeometry args={[0.95, 0.07, 0.07]} />
-              <meshStandardMaterial color="#fde68a" metalness={0.95} roughness={0.15} />
-            </mesh>
           </group>
 
-          {/* Physics-Driven Ivory Roulette Ball */}
-          <mesh ref={ballRef} position={[2.32, 0.36, 0]}>
-            <sphereGeometry args={[0.095, 24, 24]} />
-            <meshStandardMaterial color="#fffbeb" roughness={0.12} metalness={0.1} />
+          {/* Gleaming White Ivory Roulette Ball */}
+          <mesh ref={ballRef} position={[2.4, 0.32, 0]}>
+            <sphereGeometry args={[0.105, 28, 28]} />
+            <meshStandardMaterial
+              color="#ffffff"
+              emissive="#ffffff"
+              emissiveIntensity={0.35}
+              roughness={0.08}
+              metalness={0.05}
+            />
           </mesh>
         </group>
       ) : (
-        /* 3 Physical 3D Mystery Cards on Emerald Felt */
+        /* 3 Real Bevelled Playing Cards on Emerald Felt */
         <group position={[0, 0.05, 0.3]}>
           {threeCards.map((item, idx) => (
             <group
@@ -520,8 +694,8 @@ export function CasinoLounge3D() {
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
-              position={[(idx - 1) * 1.85, 0.16, 0]}
-              rotation={[-Math.PI / 2 + 0.08, Math.PI, 0]}
+              position={[(idx - 1) * 1.75, 0.14, 0.2]}
+              rotation={[-Math.PI / 2 + 0.05, Math.PI, 0]}
               onClick={(e) => {
                 e.stopPropagation();
                 soundEngine.playChip();
@@ -536,27 +710,24 @@ export function CasinoLounge3D() {
                 document.body.style.cursor = 'auto';
               }}
             >
-              {/* Gold Edge Card Core */}
               <mesh>
-                <boxGeometry args={[1.38, 2.02, 0.028]} />
-                <meshStandardMaterial color="#fbbf24" metalness={0.85} roughness={0.22} />
+                <boxGeometry args={[1.38, 2.02, 0.03]} />
+                <meshStandardMaterial color="#fbbf24" metalness={0.85} roughness={0.2} />
               </mesh>
-              {/* Card Front Face (+Z) */}
-              <mesh position={[0, 0, 0.016]}>
+              <mesh position={[0, 0, 0.017]}>
                 <planeGeometry args={[1.34, 1.98]} />
                 {item.faceTex ? (
-                  <meshStandardMaterial map={item.faceTex} roughness={0.3} />
+                  <meshStandardMaterial map={item.faceTex} roughness={0.25} />
                 ) : (
-                  <meshStandardMaterial color="#0f172a" />
+                  <meshStandardMaterial color="#ffffff" />
                 )}
               </mesh>
-              {/* Card Ornate Back (-Z) */}
-              <mesh position={[0, 0, -0.016]} rotation={[0, Math.PI, 0]}>
+              <mesh position={[0, 0, -0.017]} rotation={[0, Math.PI, 0]}>
                 <planeGeometry args={[1.34, 1.98]} />
                 {backTex ? (
-                  <meshStandardMaterial map={backTex} roughness={0.3} />
+                  <meshStandardMaterial map={backTex} roughness={0.25} />
                 ) : (
-                  <meshStandardMaterial color="#1e1035" />
+                  <meshStandardMaterial color="#7f1d1d" />
                 )}
               </mesh>
             </group>
@@ -564,15 +735,14 @@ export function CasinoLounge3D() {
         </group>
       )}
 
-      {/* Interactive 3D Casino HUD Overlay */}
+      {/* Casino HUD */}
       <Html fullscreen style={{ pointerEvents: 'none' }}>
-        <div className="flex h-full w-full flex-col justify-between p-4 pt-20 pb-6">
-          {/* Mode Switcher Bar */}
-          <div className="pointer-events-auto mx-auto flex flex-wrap items-center gap-2 rounded-2xl border border-amber-300/35 bg-slate-950/85 px-4 py-2 shadow-2xl backdrop-blur-xl">
+        <div className="flex h-full w-full flex-col justify-between p-4 pb-6 pt-22">
+          <div className="pointer-events-auto mx-auto flex flex-wrap items-center gap-2 rounded-full border border-amber-300/40 bg-[#120b0a]/90 px-4 py-2 shadow-2xl backdrop-blur-xl">
             <button
               type="button"
               onClick={returnToHub}
-              className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/15"
+              className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/15"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Galaxie
@@ -580,128 +750,128 @@ export function CasinoLounge3D() {
             <button
               type="button"
               onClick={() => setMode('roulette')}
-              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
                 mode === 'roulette'
                   ? 'bg-amber-400 text-slate-950'
                   : 'bg-white/5 text-slate-200 hover:bg-white/15'
               }`}
             >
               <Dices className="h-3.5 w-3.5" />
-              Roulette 3D Physique
+              Roulette Européenne 3D
             </button>
             <button
               type="button"
               onClick={() => setMode('cards')}
-              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
                 mode === 'cards'
                   ? 'bg-amber-400 text-slate-950'
                   : 'bg-white/5 text-slate-200 hover:bg-white/15'
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
-              Cartes 3D &amp; Bluff IA
+              Cartes &amp; Bluff IA
             </button>
-            <span className="rounded-lg border border-amber-400/30 bg-amber-500/15 px-2.5 py-1 font-mono-tech text-xs font-bold text-amber-200">
+            <span className="rounded-full border border-amber-400/30 bg-amber-500/15 px-3 py-1 font-mono-tech text-xs font-bold text-amber-200">
               {chronoTokens} 🪙 · {unlocked2046 ? '2046 VIP 🔓' : `Série ${winStreak}/3`}
             </span>
           </div>
 
-          {/* Bottom Action Dock */}
-          <div className="pointer-events-auto mx-auto w-full max-w-xl">
+          <div className="pointer-events-auto mx-auto w-full max-w-lg">
             {mode === 'roulette' ? (
-              <div className="rounded-3xl border border-amber-300/35 bg-slate-950/85 p-5 text-center shadow-2xl backdrop-blur-xl">
+              <div className="rounded-3xl border border-amber-300/35 bg-[#120b0a]/90 p-4 text-center shadow-2xl backdrop-blur-xl">
                 {settledSlot ? (
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     <div className="font-mono-tech text-xs uppercase tracking-widest text-emerald-300">
-                      Bille stabilisée · +{settledSlot.isJackpot ? 75 : 30} 🪙
+                      Numéro gagnant : {settledSlot.shortNum} · +{settledSlot.isJackpot ? 75 : 30} 🪙
                     </div>
-                    <div className="font-display text-2xl font-bold text-amber-300">
-                      Destination : Terre-{settledSlot.label} — Plongée Trou Noir !
+                    <div className="font-display text-xl font-bold text-amber-300">
+                      Terre-{settledSlot.label} — Traversée de Gargantua...
                     </div>
                   </div>
                 ) : (
-                  <>
-                    <div className="font-display text-base font-bold text-white">
-                      Roulette Temporelle 3D (41 Terres + Namib + Océan)
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="text-left">
+                      <div className="font-display text-sm font-bold text-white">
+                        Roulette Temporelle (06–46 + Namib + Océan)
+                      </div>
+                      <div className="text-[11px] text-slate-300">
+                        La case où la bille s&apos;arrête vous propulse dans son Musée !
+                      </div>
                     </div>
-                    <p className="mt-1 text-xs text-slate-300">
-                      Lancez la bille d&apos;ivoire : l&apos;époque où elle s&apos;arrête vous
-                      propulse directement à travers Gargantua !
-                    </p>
                     <button
                       type="button"
                       onClick={triggerSpin}
                       disabled={spinning}
-                      className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-300 px-6 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg transition hover:brightness-110 disabled:opacity-50"
+                      className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 px-5 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg transition hover:brightness-110 disabled:opacity-50"
                     >
                       <Sparkles className="h-4 w-4" />
-                      {spinning
-                        ? 'Bille en rotation orbitale...'
-                        : 'Lancer la Bille & Traverser Gargantua'}
+                      {spinning ? 'Rotation en cours...' : 'Lancer la Bille'}
                     </button>
-                  </>
+                  </div>
                 )}
               </div>
             ) : (
-              <div className="rounded-3xl border border-violet-400/35 bg-slate-950/85 p-5 shadow-2xl backdrop-blur-xl">
+              <div className="rounded-3xl border border-amber-300/35 bg-[#120b0a]/90 p-4 shadow-2xl backdrop-blur-xl">
                 {!activeCard ? (
                   <div className="flex items-center justify-between gap-3">
                     <div className="text-xs text-slate-200">
-                      Cliquez directement sur l&apos;une des <strong>3 vraies cartes 3D</strong> sur
-                      le tapis pour la retourner !
+                      Cliquez sur l&apos;une des <strong>3 cartes sur le tapis</strong> pour la
+                      retourner !
                     </div>
                     <button
                       type="button"
                       onClick={dealNewHand}
-                      className="shrink-0 rounded-xl border border-amber-300/40 bg-amber-500/20 px-3.5 py-2 text-xs font-bold text-amber-200"
+                      className="shrink-0 rounded-full border border-amber-300/40 bg-amber-500/20 px-4 py-1.5 text-xs font-bold text-amber-200"
                     >
                       Nouvelle donne
                     </button>
                   </div>
                 ) : !reveal ? (
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     {curatorPitch && (
                       <div className="rounded-xl border border-violet-400/30 bg-violet-500/15 p-2.5 text-xs text-violet-100">
                         <strong className="text-violet-300">Conservateur IA :</strong> {curatorPitch}
                       </div>
                     )}
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={askCurator}
-                        disabled={loadingPitch}
-                        className="rounded-xl border border-violet-400/40 bg-violet-500/15 px-3 py-2 text-xs font-semibold text-violet-200 hover:bg-violet-500/30"
-                      >
-                        {loadingPitch ? 'Analyse Groq...' : 'Indice IA'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => sendP2PBluffChallenge(activeCard)}
-                        className="rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/30"
-                      >
-                        Défier en P2P
-                      </button>
-                      <div className="flex gap-2">
+                      <div className="flex gap-1.5">
+                        <button
+                          type="button"
+                          onClick={askCurator}
+                          disabled={loadingPitch}
+                          className="rounded-xl border border-violet-400/40 bg-violet-500/15 px-3 py-1.5 text-xs font-semibold text-violet-200 hover:bg-violet-500/30"
+                        >
+                          {loadingPitch ? 'Analyse...' : 'Indice IA'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => sendP2PBluffChallenge(activeCard)}
+                          className="rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/30"
+                        >
+                          Défier P2P
+                        </button>
+                      </div>
+                      <div className="flex gap-1.5">
                         <button
                           type="button"
                           onClick={() => submitCardGuess(true)}
-                          className="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400"
+                          className="rounded-xl bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-slate-950"
                         >
-                          Vraie Archive (+35 🪙)
+                          Vraie Archive
                         </button>
                         <button
                           type="button"
                           onClick={() => submitCardGuess(false)}
-                          className="rounded-xl bg-rose-500 px-4 py-2 text-xs font-bold text-white hover:bg-rose-400"
+                          className="rounded-xl bg-rose-500 px-3.5 py-1.5 text-xs font-bold text-white"
                         >
-                          Hallucination IA (+35 🪙)
+                          Hallucination IA
                         </button>
                       </div>
                     </div>
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="space-y-1">
+                    <div className="space-y-0.5">
                       <div
                         className={`font-display text-sm font-bold ${
                           reveal.won ? 'text-emerald-300' : 'text-rose-300'
@@ -719,7 +889,7 @@ export function CasinoLounge3D() {
                     <button
                       type="button"
                       onClick={dealNewHand}
-                      className="rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950"
+                      className="rounded-xl bg-amber-400 px-4 py-1.5 text-xs font-bold text-slate-950"
                     >
                       Nouvelle donne
                     </button>

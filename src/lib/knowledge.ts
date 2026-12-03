@@ -6,25 +6,6 @@ import type { WingType } from '@/types/museum';
 const memoryCache = new Map<string, { expiresAt: number; payload: KnowledgePayload }>();
 const TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 
-function makeFallbackSvgDataUri(title: string, year: number, accent = '#ffbe76'): string {
-  const safeTitle = title.replace(/[<>&"']/g, '').slice(0, 42);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-    <defs>
-      <radialGradient id="g" cx="50%" cy="45%" r="65%">
-        <stop offset="0%" stop-color="${accent}" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="#050814" stop-opacity="1"/>
-      </radialGradient>
-    </defs>
-    <rect width="800" height="500" fill="#050814"/>
-    <rect width="800" height="500" fill="url(#g)"/>
-    <circle cx="400" cy="215" r="98" fill="none" stroke="${accent}" stroke-width="2.5" stroke-dasharray="6 5"/>
-    <circle cx="400" cy="215" r="52" fill="#02040a" stroke="#fff3d1" stroke-width="2"/>
-    <text x="400" y="372" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">ARCHIVE ${year}</text>
-    <text x="400" y="412" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="18">${safeTitle}</text>
-  </svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
-
 async function fetchWikipediaSummary(
   lang: 'fr' | 'en',
   topic: string,
@@ -340,15 +321,30 @@ export async function getEnrichedKnowledge(
   commonsList.forEach(pushUnique);
   pushUnique(wikiEn);
 
-  if (media.length === 0) {
+  // Ensure every room always has 4 rich visual artworks (generate photorealistic concept art for future/missing slots)
+  const fallbackPrompts = [
+    `${meta.nasaQuery} museum archival photography cinematic ultra detailed`,
+    `futuristic ${meta.breakthrough} year ${safeYear} architectural scientific photography 8k`,
+    `humanity achievement ${meta.wikiTopic.replace(/_/g, ' ')} documentary photo high resolution`,
+    `earth biosphere observatory ${safeYear} ${meta.nasaQuery} realistic`,
+  ];
+
+  let genIdx = 0;
+  while (media.length < 4 && genIdx < fallbackPrompts.length) {
+    const prompt = encodeURIComponent(fallbackPrompts[genIdx]);
+    const seed = safeYear * 10 + genIdx;
     media.push({
-      id: `fallback-${safeYear}`,
-      title: meta.planetName,
-      description: meta.breakthrough,
-      imageUrl: makeFallbackSvgDataUri(meta.breakthrough, safeYear, meta.accentColor),
-      sourceName: 'Archive',
+      id: `gen-${safeYear}-${genIdx}`,
+      title:
+        genIdx === 0
+          ? meta.planetName
+          : `${meta.breakthrough.slice(0, 46)} (${safeYear})`,
+      description: `Reconstitution visuelle haute définition consacrée à la percée de ${safeYear} : ${meta.breakthrough}.`,
+      imageUrl: `https://image.pollinations.ai/prompt/${prompt}?width=960&height=640&nologo=true&seed=${seed}`,
+      sourceName: safeYear >= 2027 ? 'Groq-2046' : 'Archive',
       year: safeYear,
     });
+    genIdx++;
   }
 
   const payload: KnowledgePayload = {

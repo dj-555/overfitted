@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { SEED_EXHIBITS, MATRIX_GLITCHES } from '@/lib/catalog';
+import { SEED_EXHIBITS, MATRIX_GLITCHES, getExhibitsForYear } from '@/lib/catalog';
 import { loadPersistedState, savePersistedKey } from '@/lib/idb';
 import { p2pManager, type BluffChallengePayload } from '@/lib/p2p';
 import { soundEngine } from '@/lib/audio';
@@ -18,6 +18,18 @@ import type {
 
 const clientKnowledgeCache = new Map<string, KnowledgePayload>();
 
+export interface HologramProjectionData {
+  id: string;
+  year: number;
+  title: string;
+  subtitle: string;
+  description: string;
+  imageUrl?: string;
+  sourceName: string;
+  sourceUrl?: string;
+  exhibitId?: string;
+}
+
 interface MuseumState {
   // Navigation & Cosmic Galaxy Focus
   viewMode: ViewMode;
@@ -27,6 +39,7 @@ interface MuseumState {
   activeYear: number;
   selectedExhibitId: string | null;
   selectedWallMedia: EnrichedMedia | null;
+  activeHologram: HologramProjectionData | null;
   nearbyExhibitId: string | null;
   teleportSpot: [number, number, number] | null;
   unlocked2046: boolean;
@@ -80,7 +93,9 @@ interface MuseumState {
   enterCasino3D: () => void;
   returnToHub: () => void;
   selectExhibit: (id: string | null) => void;
+  openExhibitDetailsModal: (id: string) => void;
   selectWallMedia: (media: EnrichedMedia | null) => void;
+  projectHologram: (data: HologramProjectionData | null) => void;
   setNearbyExhibitId: (id: string | null) => void;
   teleportToSpot: (spot: [number, number, number] | null) => void;
   collectExhibit: (id: string) => boolean;
@@ -121,6 +136,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
   activeYear: 2026,
   selectedExhibitId: null,
   selectedWallMedia: null,
+  activeHologram: null,
   nearbyExhibitId: null,
   teleportSpot: null,
   unlocked2046: false,
@@ -226,7 +242,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       return;
     }
 
-    // Silky-smooth 3-stage transition: Curved pull into Gargantua -> Warm light-bloom swap -> Gallery glide-in
+    // Readable, silky-smooth 3-beat journey: Earth -> Gargantua Golden Horizon -> Inside Sunlit Museum
     set({
       viewMode: 'plunging',
       plungeTarget: 'chamber',
@@ -235,19 +251,20 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       focusedPlanet: null,
       selectedExhibitId: null,
       selectedWallMedia: null,
+      activeHologram: null,
       nearbyExhibitId: null,
       activeModal: null,
       visitedYears: nextVisited,
     });
     setTimeout(() => {
       if (get().viewMode === 'plunging') set({ transitionFlash: true });
-    }, 520);
+    }, 1080);
     setTimeout(() => {
       if (get().viewMode === 'plunging') set({ viewMode: 'chamber' });
-    }, 820);
+    }, 1520);
     setTimeout(() => {
       set({ transitionFlash: false });
-    }, 1180);
+    }, 2050);
   },
 
   enterWing: (wing) => {
@@ -269,6 +286,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
         focusedPlanet: null,
         selectedExhibitId: null,
         selectedWallMedia: null,
+        activeHologram: null,
         nearbyExhibitId: null,
         activeModal: null,
         visitedYears: nextVisited,
@@ -284,19 +302,20 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       focusedPlanet: null,
       selectedExhibitId: null,
       selectedWallMedia: null,
+      activeHologram: null,
       nearbyExhibitId: null,
       activeModal: null,
       visitedYears: nextVisited,
     });
     setTimeout(() => {
       if (get().viewMode === 'plunging') set({ transitionFlash: true });
-    }, 520);
+    }, 1080);
     setTimeout(() => {
       if (get().viewMode === 'plunging') set({ viewMode: targetMode });
-    }, 820);
+    }, 1520);
     setTimeout(() => {
       set({ transitionFlash: false });
-    }, 1180);
+    }, 2050);
   },
 
   enterCasino3D: () => {
@@ -313,6 +332,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       focusedPlanet: null,
       selectedExhibitId: null,
       selectedWallMedia: null,
+      activeHologram: null,
       nearbyExhibitId: null,
       activeModal: null,
     });
@@ -327,30 +347,102 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       focusedPlanet: null,
       selectedExhibitId: null,
       selectedWallMedia: null,
+      activeHologram: null,
       nearbyExhibitId: null,
       activeModal: null,
     });
   },
 
   selectExhibit: (id) => {
-    if (id) {
-      const hasGlitch = MATRIX_GLITCHES.some((g) => g.exhibitId === id);
-      if (hasGlitch) soundEngine.playGlitch();
-      get().collectExhibit(id);
+    if (!id) {
+      set({ selectedExhibitId: null, activeModal: null });
+      return;
     }
-    set({ selectedExhibitId: id, selectedWallMedia: null, activeModal: id ? 'exhibit' : null });
+    const hasGlitch = MATRIX_GLITCHES.some((g) => g.exhibitId === id);
+    if (hasGlitch) soundEngine.playGlitch();
+    get().collectExhibit(id);
+
+    const { viewMode, fallback2D, activeYear, exhibits, activeKnowledge, unlocked2046 } = get();
+    const isWalkable3D =
+      !fallback2D &&
+      (viewMode === 'chamber' || viewMode === 'wing-explorer' || viewMode === 'wing-ocean');
+
+    const allPool = [...exhibits, ...getExhibitsForYear(activeYear, exhibits)];
+    const ex = allPool.find((e) => e.id === id);
+
+    // If inside the 3D Museum (and not VIP-locked), project MCU/DC 3D Hologram + auto-speak narrator voice!
+    if (isWalkable3D && ex && !(ex.vipLocked && !unlocked2046)) {
+      const leadImg = activeKnowledge?.media?.[0];
+      const holo: HologramProjectionData = {
+        id: ex.id,
+        year: ex.year,
+        title: ex.title,
+        subtitle: ex.subtitle,
+        description: ex.summary,
+        imageUrl: leadImg?.imageUrl,
+        sourceName: leadImg?.sourceName ?? 'Archive ChronoMusée',
+        sourceUrl: leadImg?.sourceUrl,
+        exhibitId: ex.id,
+      };
+      get().projectHologram(holo);
+      return;
+    }
+
+    set({ selectedExhibitId: id, selectedWallMedia: null, activeModal: 'exhibit' });
+  },
+
+  openExhibitDetailsModal: (id) => {
+    set({ selectedExhibitId: id, activeModal: 'exhibit' });
   },
 
   selectWallMedia: (media) => {
     soundEngine.playChip();
-    set({ selectedWallMedia: media });
-    if (media && get().autoNarrate) {
-      void narratorEngine.narrateYearOrExhibit({
+    if (!media) {
+      set({ selectedWallMedia: null });
+      return;
+    }
+    const { viewMode, fallback2D } = get();
+    const isWalkable3D =
+      !fallback2D &&
+      (viewMode === 'chamber' || viewMode === 'wing-explorer' || viewMode === 'wing-ocean');
+
+    if (isWalkable3D) {
+      get().projectHologram({
+        id: media.id,
         year: media.year,
         title: media.title,
-        summary: media.description,
+        subtitle: `Archive Murale · ${media.sourceName}`,
+        description: media.description,
+        imageUrl: media.imageUrl,
+        sourceName: media.sourceName,
+        sourceUrl: media.sourceUrl,
       });
+      return;
     }
+
+    set({ selectedWallMedia: media });
+    void narratorEngine.narrateYearOrExhibit({
+      year: media.year,
+      title: media.title,
+      summary: media.description,
+    });
+  },
+
+  projectHologram: (data) => {
+    soundEngine.playChip();
+    if (!data) {
+      narratorEngine.stop();
+      set({ activeHologram: null });
+      return;
+    }
+    set({ activeHologram: data, teleportSpot: [0, 0, -0.2] });
+    // Always speak description aloud when projecting an exhibit in the 3D Museum!
+    void narratorEngine.narrateYearOrExhibit({
+      year: data.year,
+      title: data.title,
+      summary: data.description,
+      aiSynthesis: get().activeKnowledge?.aiSynthesis,
+    });
   },
 
   toggleAutoNarrate: () => {
