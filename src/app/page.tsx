@@ -31,6 +31,9 @@ export default function HomePage() {
   const hydrate = useMuseumStore((s) => s.hydrate);
   const setPeers = useMuseumStore((s) => s.setPeers);
   const receiveRemoteNote = useMuseumStore((s) => s.receiveRemoteNote);
+  const receiveP2PBluff = useMuseumStore((s) => s.receiveP2PBluff);
+  const incomingBluff = useMuseumStore((s) => s.incomingBluff);
+  const answerP2PBluff = useMuseumStore((s) => s.answerP2PBluff);
 
   // Hydrate persisted IndexedDB state + MongoDB MCP exhibits on mount
   useEffect(() => {
@@ -52,9 +55,18 @@ export default function HomePage() {
       {
         onPeersChange: setPeers,
         onNoteReceived: receiveRemoteNote,
+        onBluffReceived: receiveP2PBluff,
       }
     );
-  }, [viewMode, activeYear, localPeerName, localPeerColor, setPeers, receiveRemoteNote]);
+  }, [
+    viewMode,
+    activeYear,
+    localPeerName,
+    localPeerColor,
+    setPeers,
+    receiveRemoteNote,
+    receiveP2PBluff,
+  ]);
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#03050a]">
@@ -71,6 +83,34 @@ export default function HomePage() {
       <GlitchJournalModal />
       <CuratorChatDrawer />
       <PasseportModal />
+
+      {incomingBluff && (
+        <div className="fixed left-1/2 top-20 z-50 w-[92vw] max-w-md -translate-x-1/2 rounded-2xl border border-amber-300/50 bg-slate-950/95 p-4 shadow-2xl backdrop-blur-xl">
+          <div className="font-mono-tech text-[10px] uppercase tracking-wider text-amber-300">
+            Défi P2P WebRTC en direct de {incomingBluff.challenger} ({incomingBluff.year})
+          </div>
+          <div className="mt-1 font-display text-sm font-bold text-white">
+            {incomingBluff.cardTitle}
+          </div>
+          <p className="mt-1 text-xs text-slate-300">{incomingBluff.pitch}</p>
+          <div className="mt-3 flex gap-2">
+            <button
+              type="button"
+              onClick={() => answerP2PBluff(true)}
+              className="flex-1 rounded-xl bg-emerald-500 py-1.5 text-xs font-bold text-slate-950"
+            >
+              Vraie Archive (+35 🪙)
+            </button>
+            <button
+              type="button"
+              onClick={() => answerP2PBluff(false)}
+              className="flex-1 rounded-xl bg-rose-500 py-1.5 text-xs font-bold text-white"
+            >
+              Hallucination IA (+35 🪙)
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

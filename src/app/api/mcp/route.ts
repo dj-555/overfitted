@@ -2,47 +2,115 @@ import { NextResponse } from 'next/server';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { z } from 'zod';
-import { SEED_EXHIBITS } from '@/lib/catalog';
+import { ALL_YEAR_CHAMBERS, getEraForYear, SEED_EXHIBITS } from '@/lib/catalog';
 import { getMongoClient } from '@/lib/mongodb';
 import { sanitizeUserText } from '@/lib/sanitize';
-import { ProposeExhibitSchema } from '@/types/museum';
+import { ProposeExhibitSchema, type ExhibitArtifact, type WingType } from '@/types/museum';
+
+async function loadUnifiedCatalog(): Promise<ExhibitArtifact[]> {
+  const combined: ExhibitArtifact[] = [...SEED_EXHIBITS];
+  const coveredYears = new Set(SEED_EXHIBITS.filter((e) => e.wing === 'main').map((e) => e.year));
+
+  for (const meta of ALL_YEAR_CHAMBERS) {
+    if (!coveredYears.has(meta.year)) {
+      const era = getEraForYear(meta.year);
+      combined.push({
+        id: `terra-${meta.year}`,
+        year: meta.year,
+        wing: 'main',
+        era: era.era,
+        title: meta.planetName,
+        subtitle: meta.breakthrough,
+        summary: `Archive planétaire ${meta.year} (${meta.tagline}) : ${meta.breakthrough}.`,
+        impactScore: 3400 + (meta.year - 2006) * 125,
+        eraMultiplier: era.multiplier,
+        shape: 'icosahedron',
+        accentColor: meta.accentColor,
+        tags: [String(meta.year), era.era, 'planète'],
+      });
+    }
+  }
+
+  const client = await getMongoClient();
+  if (client) {
+    try {
+      const docs = await client
+        .db('chronomusee')
+        .collection('proposed_exhibits')
+        .find({})
+        .sort({ createdAt: -1 })
+        .limit(20)
+        .toArray();
+
+      docs.forEach((d, idx) => {
+        const yr = typeof d.year === 'number' ? d.year : 2026;
+        const era = getEraForYear(yr);
+        const wing: WingType =
+          d.wing === 'explorer' || d.wing === 'ocean' ? d.wing : 'main';
+        combined.push({
+          id: `mcp-${String(d._id ?? idx)}`,
+          year: yr,
+          wing,
+          era: era.era,
+          title: String(d.title ?? 'Artefact Proposé'),
+          subtitle: 'Exposition Éphémère (MCP)',
+          summary: String(d.summary ?? ''),
+          impactScore: 5200,
+          eraMultiplier: era.multiplier,
+          shape: 'octahedron',
+          accentColor: era.accentColor,
+          tags: ['mcp', 'éphémère', String(yr)],
+        });
+      });
+    } catch {
+      // Fallback to local catalog cleanly
+    }
+  }
+
+  return combined;
+}
 
 function createMuseumMcpServer() {
   const server = new McpServer({
     name: 'chronomusee-2046-mcp',
-    version: '1.0.0',
+    version: '2.0.0',
   });
 
   server.tool(
     'search_exhibits',
-    'Rechercher des artefacts du ChronoMusée 2046 (2006-2046, Aile Explorateurs, Aile Océan).',
+    'Rechercher des réussites humaines dans le ChronoMusée 2046 (41 Terres 2006-2046, Aile II Explorateurs Namib, Aile III Océan Surfrider et Expositions Éphémères).',
     {
       query: z.string().optional(),
       year: z.number().int().min(2006).max(2046).optional(),
       wing: z.enum(['main', 'explorer', 'ocean']).optional(),
     },
     async ({ query, year, wing }) => {
+      const catalog = await loadUnifiedCatalog();
       const q = query?.toLowerCase().trim();
-      const results = SEED_EXHIBITS.filter((ex) => {
-        if (year !== undefined && ex.year !== year) return false;
-        if (wing !== undefined && ex.wing !== wing) return false;
-        if (
-          q &&
-          !ex.title.toLowerCase().includes(q) &&
-          !ex.summary.toLowerCase().includes(q) &&
-          !ex.tags.some((t) => t.toLowerCase().includes(q))
-        ) {
-          return false;
-        }
-        return true;
-      }).map((ex) => ({
-        id: ex.id,
-        year: ex.year,
-        wing: ex.wing,
-        title: ex.title,
-        subtitle: ex.subtitle,
-        summary: ex.summary,
-      }));
+      const results = catalog
+        .filter((ex) => {
+          if (year !== undefined && ex.year !== year) return false;
+          if (wing !== undefined && ex.wing !== wing) return false;
+          if (
+            q &&
+            !ex.title.toLowerCase().includes(q) &&
+            !ex.subtitle.toLowerCase().includes(q) &&
+            !ex.summary.toLowerCase().includes(q) &&
+            !ex.tags.some((t) => t.toLowerCase().includes(q))
+          ) {
+            return false;
+          }
+          return true;
+        })
+        .slice(0, 15)
+        .map((ex) => ({
+          id: ex.id,
+          year: ex.year,
+          wing: ex.wing,
+          title: ex.title,
+          subtitle: ex.subtitle,
+          summary: ex.summary,
+        }));
 
       return {
         content: [
@@ -57,35 +125,38 @@ function createMuseumMcpServer() {
 
   server.tool(
     'generate_guided_tour',
-    'Générer un parcours de visite personnalisé à travers les époques 2006-2046 et les 3 ailes.',
+    'Construire une visite guidée thématique du Musée des Réussites de l’Humanité (2006-2046) reliant le Sujet Principal et les ailes Explorateurs & Surfrider.',
     {
       theme: z.string().min(2).max(80),
-      maxStops: z.number().int().min(2).max(6).default(4),
+      maxStops: z.number().int().min(2).max(8).default(5),
     },
     async ({ theme, maxStops }) => {
+      const catalog = await loadUnifiedCatalog();
       const t = theme.toLowerCase();
-      const scored = SEED_EXHIBITS.map((ex) => {
-        const match =
-          ex.title.toLowerCase().includes(t) ||
-          ex.summary.toLowerCase().includes(t) ||
-          ex.tags.some((tag) => tag.includes(t));
-        return { ex, score: match ? 2 : 1 };
-      })
-        .sort((a, b) => b.score - a.score)
+      const scored = catalog
+        .map((ex) => {
+          const match =
+            ex.title.toLowerCase().includes(t) ||
+            ex.subtitle.toLowerCase().includes(t) ||
+            ex.summary.toLowerCase().includes(t) ||
+            ex.tags.some((tag) => tag.includes(t));
+          return { ex, score: match ? 3 : ex.wing !== 'main' ? 2 : 1 };
+        })
+        .sort((a, b) => b.score - a.score || a.ex.year - b.ex.year)
         .slice(0, maxStops)
         .map((s, idx) => ({
           step: idx + 1,
           year: s.ex.year,
           wing: s.ex.wing,
           title: s.ex.title,
-          reason: s.ex.subtitle,
+          curatorNote: s.ex.subtitle,
         }));
 
       return {
         content: [
           {
             type: 'text',
-            text: JSON.stringify({ theme, itinerary: scored }, null, 2),
+            text: JSON.stringify({ museum: 'ChronoMusée 2046', theme, itinerary: scored }, null, 2),
           },
         ],
       };
@@ -94,7 +165,7 @@ function createMuseumMcpServer() {
 
   server.tool(
     'propose_exhibit',
-    'Proposer un nouvel artefact (2006-2046) avec validation stricte, protection anti-injection et étape de confirmation.',
+    'Restaurer un souvenir effacé de 2046 en proposant une œuvre pour l’Exposition Éphémère du Musée (validation stricte, anti-injection et confirmation).',
     ProposeExhibitSchema.shape,
     async (input) => {
       const cleanTitle = sanitizeUserText(input.title);
@@ -127,7 +198,7 @@ function createMuseumMcpServer() {
                     summary: cleanSummary.cleaned,
                   },
                   message:
-                    'Relancez propose_exhibit avec confirmSubmission=true pour enregistrer cet artefact.',
+                    'Relancez propose_exhibit avec confirmSubmission=true pour exposer ce souvenir dans le Musée 3D.',
                 },
                 null,
                 2
@@ -197,6 +268,8 @@ export async function POST(req: Request) {
 export async function GET() {
   return NextResponse.json({
     name: 'chronomusee-2046-mcp',
+    version: '2.0.0',
+    sujetPrincipal: "Le Musée des Réussites de l'Humanité (2006-2046)",
     transport: 'streamable-http',
     endpoint: '/api/mcp',
     tools: ['search_exhibits', 'generate_guided_tour', 'propose_exhibit'],

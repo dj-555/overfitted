@@ -29,6 +29,8 @@ export function ChamberOverlay() {
   const enterCasino3D = useMuseumStore((s) => s.enterCasino3D);
 
   const [noteText, setNoteText] = useState('');
+  const [namibChecks, setNamibChecks] = useState<Record<string, boolean>>({});
+  const [oceanLogged, setOceanLogged] = useState(false);
 
   const isWalkable =
     viewMode === 'chamber' || viewMode === 'wing-explorer' || viewMode === 'wing-ocean';
@@ -123,6 +125,53 @@ export function ChamberOverlay() {
               Marchez vers les écrans NASA/Wiki et les piédestaux
             </span>
           </div>
+
+          {/* Wing II Interactive Pre-Mission Survival Checklist (Sujet 2018) */}
+          {viewMode === 'wing-explorer' && (
+            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-amber-400/25 bg-amber-500/10 px-2.5 py-1.5 text-[11px]">
+              <span className="font-bold text-amber-300">Check-list Survie :</span>
+              {['Eau 4.5L', 'Panneaux Solaires', 'Rover QrX16', 'Capteurs Physio'].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() =>
+                    setNamibChecks((prev) => ({ ...prev, [item]: !prev[item] }))
+                  }
+                  className={`rounded-md px-2 py-0.5 font-mono-tech transition ${
+                    namibChecks[item]
+                      ? 'bg-emerald-500 text-slate-950 font-bold'
+                      : 'bg-white/10 text-slate-300'
+                  }`}
+                >
+                  {namibChecks[item] ? '✓ ' : '○ '}
+                  {item}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Wing III Interactive Post-Session Surfrider Logger (Sujet 2020) */}
+          {viewMode === 'wing-ocean' && (
+            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-1.5 text-[11px]">
+              <span className="font-bold text-cyan-300">Bilan Post-Session Surfrider :</span>
+              {['Eau Saine ✓', 'Mousse suspecte', 'Microplastiques'].map((obs) => (
+                <button
+                  key={obs}
+                  type="button"
+                  onClick={() => {
+                    addRoomNote(`[Relevé Citoyen Surfrider] ${obs}`);
+                    setOceanLogged(true);
+                  }}
+                  className="rounded-md bg-white/10 px-2 py-0.5 text-cyan-100 hover:bg-cyan-500/30"
+                >
+                  {obs}
+                </button>
+              ))}
+              {oceanLogged && (
+                <span className="font-mono-tech text-emerald-300">Transmis en P2P !</span>
+              )}
+            </div>
+          )}
 
           <form
             onSubmit={(e) => {

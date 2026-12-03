@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { SEED_EXHIBITS, MATRIX_GLITCHES } from '@/lib/catalog';
 import { loadPersistedState, savePersistedKey } from '@/lib/idb';
-import { p2pManager } from '@/lib/p2p';
+import { p2pManager, type BluffChallengePayload } from '@/lib/p2p';
 import { soundEngine } from '@/lib/audio';
 import type { KnowledgePayload } from '@/types/knowledge';
 import type {
@@ -50,6 +50,7 @@ interface MuseumState {
   localPeerColor: string;
   peers: Record<string, PeerInfo>;
   sharedNotes: RoomNote[];
+  incomingBluff: BluffChallengePayload | null;
 
   // Data Detective & Matrix Glitches
   simulatedAnomalyId: string | null;
@@ -88,6 +89,15 @@ interface MuseumState {
   setPeers: (peers: Record<string, PeerInfo>) => void;
   addRoomNote: (text: string, broadcast?: boolean) => void;
   receiveRemoteNote: (note: RoomNote) => void;
+  sendP2PBluffChallenge: (card: {
+    id: string;
+    title: string;
+    pitch: string;
+    year: number;
+    isRealInvention: boolean;
+  }) => void;
+  receiveP2PBluff: (bluff: BluffChallengePayload) => void;
+  answerP2PBluff: (guessReal: boolean) => boolean;
   setSimulatedAnomaly: (id: string | null) => void;
   submitAuditDecision: (decision: AuditDecision) => void;
   reportGlitch: (exhibitId: string, reason: string) => { isCorrect: boolean; reward: number };
@@ -122,6 +132,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
   localPeerColor: COLORS[Math.floor(Math.random() * COLORS.length)],
   peers: {},
   sharedNotes: [],
+  incomingBluff: null,
 
   simulatedAnomalyId: null,
   auditDecisions: [],
@@ -420,6 +431,34 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
     const nextNotes = [note, ...sharedNotes].slice(0, 30);
     set({ sharedNotes: nextNotes });
     void savePersistedKey('ROOM_NOTES', nextNotes);
+  },
+
+  sendP2PBluffChallenge: (card) => {
+    const payload: BluffChallengePayload = {
+      id: `bluff-${Date.now()}`,
+      challenger: get().localPeerName,
+      cardId: card.id,
+      cardTitle: card.title,
+      pitch: card.pitch,
+      year: card.year,
+      isReal: card.isRealInvention ? 1 : 0,
+    };
+    soundEngine.playChip();
+    p2pManager.broadcastBluff(payload);
+  },
+
+  receiveP2PBluff: (bluff) => {
+    soundEngine.playChip();
+    set({ incomingBluff: bluff });
+  },
+
+  answerP2PBluff: (guessReal) => {
+    const current = get().incomingBluff;
+    if (!current) return false;
+    const won = (current.isReal === 1) === guessReal;
+    get().recordCasinoResult(won);
+    set({ incomingBluff: null });
+    return won;
   },
 
   setSimulatedAnomaly: (id) => set({ simulatedAnomalyId: id }),

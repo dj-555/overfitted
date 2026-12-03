@@ -10,6 +10,16 @@ export type PosePayload = {
   room: string;
 };
 
+export type BluffChallengePayload = {
+  id: string;
+  challenger: string;
+  cardId: string;
+  cardTitle: string;
+  pitch: string;
+  year: number;
+  isReal: number; // 1 = real, 0 = hallucination (number satisfies JsonValue cleanly)
+};
+
 /**
  * High-frequency 3D avatar positions stored outside React state so useFrame()
  * reads them at 60 FPS without causing DOM re-renders.
@@ -18,11 +28,13 @@ export const livePeerPoses = new Map<string, PosePayload>();
 
 type PoseAction = (data: PosePayload, targetPeers?: string[]) => Promise<void[]>;
 type NoteAction = (data: RoomNote, targetPeers?: string[]) => Promise<void[]>;
+type BluffAction = (data: BluffChallengePayload, targetPeers?: string[]) => Promise<void[]>;
 
 class P2PManager {
   private room: Room | null = null;
   private sendPoseAction: PoseAction | null = null;
   private sendNoteAction: NoteAction | null = null;
+  private sendBluffAction: BluffAction | null = null;
   private currentRoomId = '';
   private lastBroadcast = 0;
 
@@ -32,6 +44,7 @@ class P2PManager {
     callbacks: {
       onPeersChange: (peers: Record<string, PeerInfo>) => void;
       onNoteReceived: (note: RoomNote) => void;
+      onBluffReceived?: (bluff: BluffChallengePayload) => void;
     }
   ) {
     if (typeof window === 'undefined') return;
@@ -60,8 +73,10 @@ class P2PManager {
 
         const [sendPose, getPose] = room.makeAction<PosePayload>('pose');
         const [sendNote, getNote] = room.makeAction<RoomNote>('note');
+        const [sendBluff, getBluff] = room.makeAction<BluffChallengePayload>('bluff');
         this.sendPoseAction = sendPose as unknown as PoseAction;
         this.sendNoteAction = sendNote as unknown as NoteAction;
+        this.sendBluffAction = sendBluff as unknown as BluffAction;
 
         room.onPeerJoin((peerId) => {
           peerMap[peerId] = {
@@ -103,6 +118,10 @@ class P2PManager {
         getNote((note) => {
           callbacks.onNoteReceived(note);
         });
+
+        getBluff((bluff) => {
+          callbacks.onBluffReceived?.(bluff);
+        });
       });
     } catch {
       // Fail silently if WebRTC is blocked in restricted environments
@@ -124,6 +143,12 @@ class P2PManager {
     }
   }
 
+  public broadcastBluff(bluff: BluffChallengePayload) {
+    if (this.sendBluffAction) {
+      void this.sendBluffAction(bluff);
+    }
+  }
+
   public disconnect() {
     try {
       this.room?.leave();
@@ -133,6 +158,7 @@ class P2PManager {
     this.room = null;
     this.sendPoseAction = null;
     this.sendNoteAction = null;
+    this.sendBluffAction = null;
     this.currentRoomId = '';
     livePeerPoses.clear();
   }

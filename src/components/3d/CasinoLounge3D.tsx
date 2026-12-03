@@ -193,6 +193,7 @@ export function CasinoLounge3D() {
   const addTokens = useMuseumStore((s) => s.addTokens);
   const unlock2046Vip = useMuseumStore((s) => s.unlock2046Vip);
   const recordCasinoResult = useMuseumStore((s) => s.recordCasinoResult);
+  const sendP2PBluffChallenge = useMuseumStore((s) => s.sendP2PBluffChallenge);
   const jumpToYear = useMuseumStore((s) => s.jumpToYear);
   const enterWing = useMuseumStore((s) => s.enterWing);
 
@@ -671,7 +672,14 @@ export function CasinoLounge3D() {
                         disabled={loadingPitch}
                         className="rounded-xl border border-violet-400/40 bg-violet-500/15 px-3 py-2 text-xs font-semibold text-violet-200 hover:bg-violet-500/30"
                       >
-                        {loadingPitch ? 'Analyse Groq...' : 'Indice du Conservateur IA'}
+                        {loadingPitch ? 'Analyse Groq...' : 'Indice IA'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => sendP2PBluffChallenge(activeCard)}
+                        className="rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/30"
+                      >
+                        Défier en P2P
                       </button>
                       <div className="flex gap-2">
                         <button

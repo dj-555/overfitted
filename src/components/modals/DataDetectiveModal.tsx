@@ -14,6 +14,9 @@ export function DataDetectiveModal() {
   const setActiveModal = useMuseumStore((s) => s.setActiveModal);
   const setSimulatedAnomaly = useMuseumStore((s) => s.setSimulatedAnomaly);
   const submitAuditDecision = useMuseumStore((s) => s.submitAuditDecision);
+  const addTokens = useMuseumStore((s) => s.addTokens);
+  const jumpToYear = useMuseumStore((s) => s.jumpToYear);
+  const enterWing = useMuseumStore((s) => s.enterWing);
 
   const [reason, setReason] = useState('');
 
@@ -114,7 +117,7 @@ export function DataDetectiveModal() {
                 placeholder="Justification d'audit (ex: doublon détecté en 2038)..."
                 className="w-full rounded-lg border border-white/15 bg-slate-950/70 px-3 py-1.5 text-xs text-white"
               />
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -124,12 +127,13 @@ export function DataDetectiveModal() {
                       reason: reason || activeAnomaly.expectedFixLabel,
                       timestamp: Date.now(),
                     });
+                    addTokens(20);
                     setReason('');
                   }}
                   className="flex items-center gap-1 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-slate-950"
                 >
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  Accepter la correction
+                  Accepter la correction (+20 🪙)
                 </button>
                 <button
                   type="button"
@@ -145,6 +149,20 @@ export function DataDetectiveModal() {
                   className="rounded-lg border border-rose-400/40 px-3 py-1.5 text-xs text-rose-200"
                 >
                   Signaler pour revue
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveModal(null);
+                    if (activeAnomaly.affectedExhibitId.includes('2020')) {
+                      enterWing('ocean');
+                    } else {
+                      jumpToYear(2038);
+                    }
+                  }}
+                  className="rounded-lg border border-amber-300/40 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-200"
+                >
+                  Inspecter en Salle 3D →
                 </button>
               </div>
             </div>
