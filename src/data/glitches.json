@@ -1,0 +1,32 @@
+[
+  {
+    "id": "glitch-2035-anachronism",
+    "exhibitId": "ex-2035-desal",
+    "year": 2035,
+    "type": "anachronism",
+    "visualCue": "crimson-flicker",
+    "clueText": "La plaque de 2035 cite des « traités océaniques ratifiés en 2041 » — impossible chronologiquement !",
+    "expectedReason": "Anachronisme temporel : un artefact de 2035 mentionne un événement de 2041.",
+    "rewardTokens": 25
+  },
+  {
+    "id": "glitch-2018-mirror",
+    "exhibitId": "ex-2018-rover",
+    "year": 2018,
+    "type": "inverted-blueprint",
+    "visualCue": "inverted-blueprint",
+    "clueText": "Le plan 3D du rover QrX16 tourne à l'envers et indique des coordonnées inversées (N 23° au lieu de S 23° pour le Namib).",
+    "expectedReason": "Plan 3D inversé et coordonnées géographiques erronées pour le désert du Namib.",
+    "rewardTokens": 25
+  },
+  {
+    "id": "glitch-2026-contradiction",
+    "exhibitId": "ex-2026-prompt",
+    "year": 2026,
+    "type": "curator-contradiction",
+    "visualCue": "phase-shift",
+    "clueText": "La fiche affirme « 0 serveur central utilisé », mais l'indice corrompu prétend qu'il est « hébergé sur un datacenter lunaire en 2026 ».",
+    "expectedReason": "Contradiction entre l'architecture P2P sans serveur et l'indice lunaire halluciné.",
+    "rewardTokens": 25
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "card-2010-foldit",
+    "year": 2010,
+    "wing": "main",
+    "title": "Repliement de Protéines par Joueurs Citoyens (Foldit)",
+    "pitch": "En 2010, des milliers de joueurs ont résolu en 3 semaines la structure d'une enzyme rétrovirale que les supercalculateurs bloquaient depuis 10 ans.",
+    "isRealInvention": true,
+    "revealExplanation": "Vraie percée ! La science participative via Foldit a marqué l'histoire de la bio-informatique."
+  },
+  {
+    "id": "card-2031-brest",
+    "year": 2031,
+    "wing": "main",
+    "title": "Ascenseur Orbital en Graphène de Brest",
+    "pitch": "Inauguré en 2031 depuis la rade de Brest, ce câble de 36 000 km propulse des cargos de crêpes jusqu'en orbite géostationnaire.",
+    "isRealInvention": false,
+    "revealExplanation": "Hallucination IA ! Aucun ascenseur orbital brestois n'existe dans les archives de 2031."
+  },
+  {
+    "id": "card-2018-qrx16",
+    "year": 2018,
+    "wing": "explorer",
+    "title": "Mule Autonome QrX16 en Milieu Désertique",
+    "pitch": "Conçue pour assister les explorateurs extrêmes dans le Namib avec suivi physiologique et capteurs météo embarqués.",
+    "isRealInvention": true,
+    "revealExplanation": "Vraie archive de l'Aile II (Sujet 2018 — Stéphane Lévin / Seul dans le Namib) !"
+  },
+  {
+    "id": "card-2019-ion-surf",
+    "year": 2019,
+    "wing": "ocean",
+    "title": "Planche de Surf à Propulsion Ionique Nucléaire",
+    "pitch": "Développée pour surfer sans vagues à 90 km/h tout en filtrant le sel marin par fusion froide.",
+    "isRealInvention": false,
+    "revealExplanation": "Hallucination IA ! L'Aile III Surfrider repose sur l'observation citoyenne, pas sur des planches nucléaires."
+  },
+  {
+    "id": "card-2020-surfrider",
+    "year": 2020,
+    "wing": "ocean",
+    "title": "Réseau Surfrider de Capteurs Littoraux Citoyens",
+    "pitch": "Agrégation houle/marée/météo avant session et journal d'exposition aux polluants côtiers après session.",
+    "isRealInvention": true,
+    "revealExplanation": "Vraie archive de l'Aile III (Sujet 2020 — Surfrider Foundation) !"
+  },
+  {
+    "id": "card-2038-tokamak",
+    "year": 2038,
+    "wing": "main",
+    "title": "Réacteur à Fusion Compacte Tokamak-IX",
+    "pitch": "Aimants supraconducteurs haute température atteignant un gain énergétique net Q > 15 pour les micro-réseaux urbains.",
+    "isRealInvention": true,
+    "revealExplanation": "Vraie percée majeure de 2038 conservée dans l'aile Horizon."
+  },
+  {
+    "id": "card-2028-telepathy-usb",
+    "year": 2028,
+    "wing": "main",
+    "title": "Port USB-C Cérébral sans Fil pour Rêves Partagés",
+    "pitch": "Permet de sauvegarder ses rêves en MP4 directement sur clé USB pendant le sommeil paradoxal.",
+    "isRealInvention": false,
+    "revealExplanation": "Hallucination IA ! Souvenir corrompu par la dilatation temporelle de Gargantua."
+  },
+  {
+    "id": "card-2042-lunar",
+    "year": 2042,
+    "wing": "main",
+    "title": "Habitats Lunaires Fermés (Héritage Namib)",
+    "pitch": "Serres et recyclage d'eau à 99,4 % dérivés des protocoles de survie extrême testés dès 2018.",
+    "isRealInvention": true,
+    "revealExplanation": "Vraie réussite de 2042 reliant l'Aile II Explorateurs à la conquête spatiale."
+  }
+]

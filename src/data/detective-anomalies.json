@@ -1,0 +1,20 @@
+[
+  {
+    "id": "anom-fusion-2038-dup",
+    "label": "Doublon Fusion 2038",
+    "description": "Un écho mémoriel duplique l'entrée Tokamak-IX (2038), gonflant artificiellement l'Impact Global de +14 550 pts.",
+    "affectedExhibitId": "ex-2038-tokamak",
+    "corruptedImpactScore": 9700,
+    "isDuplicate": true,
+    "expectedFixLabel": "Supprimer l'enregistrement dupliqué (Tokamak-IX)"
+  },
+  {
+    "id": "anom-ocean-2020-null",
+    "label": "Perte Télémétrie Surfrider 2020",
+    "description": "Un paquet corrompu écrase l'impact de la Bouée Surfrider (2020) à 0 pt au lieu de 7 200 pts.",
+    "affectedExhibitId": "ex-2020-surfrider",
+    "corruptedImpactScore": 0,
+    "isDuplicate": false,
+    "expectedFixLabel": "Restaurer la valeur source (7 200 pts × 1.25)"
+  }
+]
