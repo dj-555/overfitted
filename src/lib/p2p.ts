@@ -45,7 +45,17 @@ class P2PManager {
     try {
       void import('trystero/nostr').then(({ joinRoom }) => {
         if (this.currentRoomId !== roomId) return;
-        const room = joinRoom({ appId: 'chronomusee-2046-ndi' }, roomId);
+        const room = joinRoom(
+          {
+            appId: 'chronomusee-2046-ndi',
+            relayUrls: [
+              'wss://relay.damus.io',
+              'wss://nos.lol',
+              'wss://relay.snort.social',
+            ],
+          },
+          roomId
+        );
         this.room = room;
 
         const [sendPose, getPose] = room.makeAction<PosePayload>('pose');
