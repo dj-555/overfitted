@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import type { EnrichedMedia } from '@/types/knowledge';
+import { getDisplayImageUrl, getProxyImageUrl } from '@/lib/media-url';
 import { useMuseumStore } from '@/store/useMuseumStore';
 
 interface HolographicWallScreenProps {
@@ -11,11 +12,6 @@ interface HolographicWallScreenProps {
   rotation: [number, number, number];
   accentColor: string;
   isGlitched?: boolean;
-}
-
-function toProxyUrl(rawUrl: string): string {
-  if (rawUrl.startsWith('data:') || rawUrl.startsWith('/')) return rawUrl;
-  return `/api/image-proxy?url=${encodeURIComponent(rawUrl)}`;
 }
 
 /**
@@ -172,11 +168,37 @@ export function HolographicWallScreen({
 
     drawPhoto(null);
 
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => drawPhoto(img);
-    img.onerror = () => drawPhoto(null);
-    img.src = toProxyUrl(media.imageUrl);
+    let cancelled = false;
+    const directUrl = getDisplayImageUrl(media.imageUrl);
+    const proxyUrl = getProxyImageUrl(media.imageUrl);
+
+    if (directUrl) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        if (!cancelled) drawPhoto(img);
+      };
+      img.onerror = () => {
+        if (cancelled || !proxyUrl || proxyUrl === directUrl) {
+          if (!cancelled) drawPhoto(null);
+          return;
+        }
+        const fallbackImg = new Image();
+        fallbackImg.crossOrigin = 'anonymous';
+        fallbackImg.onload = () => {
+          if (!cancelled) drawPhoto(fallbackImg);
+        };
+        fallbackImg.onerror = () => {
+          if (!cancelled) drawPhoto(null);
+        };
+        fallbackImg.src = proxyUrl;
+      };
+      img.src = directUrl;
+    }
+
+    return () => {
+      cancelled = true;
+    };
   }, [photoCanvas, media, accentColor, isGlitched]);
 
   return (

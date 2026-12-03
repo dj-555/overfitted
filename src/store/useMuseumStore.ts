@@ -94,6 +94,7 @@ interface MuseumState {
   returnToHub: () => void;
   selectExhibit: (id: string | null) => void;
   openExhibitDetailsModal: (id: string) => void;
+  openWallMediaDetailsModal: (media: EnrichedMedia) => void;
   selectWallMedia: (media: EnrichedMedia | null) => void;
   projectHologram: (data: HologramProjectionData | null) => void;
   setNearbyExhibitId: (id: string | null) => void;
@@ -393,6 +394,10 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
 
   openExhibitDetailsModal: (id) => {
     set({ selectedExhibitId: id, activeModal: 'exhibit' });
+  },
+
+  openWallMediaDetailsModal: (media) => {
+    set({ selectedWallMedia: media });
   },
 
   selectWallMedia: (media) => {

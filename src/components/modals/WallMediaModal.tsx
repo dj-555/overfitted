@@ -1,17 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ExternalLink, Square, Volume2 } from 'lucide-react';
+import { ExternalLink, Landmark, Square, Volume2 } from 'lucide-react';
 import { narratorEngine } from '@/lib/narrator';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-
-function proxyImg(url: string) {
-  if (url.startsWith('data:') || url.startsWith('/')) return url;
-  return `/api/image-proxy?url=${encodeURIComponent(url)}`;
-}
+import { MuseumSafeImage } from '@/components/ui/museum-safe-image';
 
 export function WallMediaModal() {
   const selectedWallMedia = useMuseumStore((s) => s.selectedWallMedia);
@@ -27,43 +21,65 @@ export function WallMediaModal() {
   if (!selectedWallMedia) return null;
 
   return (
-    <Dialog open={Boolean(selectedWallMedia)} onOpenChange={(open) => !open && selectWallMedia(null)}>
+    <Dialog
+      open={Boolean(selectedWallMedia)}
+      onOpenChange={(open) => {
+        if (!open) {
+          narratorEngine.stop();
+          selectWallMedia(null);
+        }
+      }}
+    >
       <DialogContent className="max-w-2xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="amber">
-            {selectedWallMedia.sourceName} · {selectedWallMedia.year}
-          </Badge>
-          <Badge variant="cyan">Œuvre Murale du Musée</Badge>
+        {/* Curatorial Museum Crest */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#c59b45]/35 pb-3 pr-10">
+          <div className="flex items-center gap-2 font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#8a621c]">
+            <Landmark className="h-3.5 w-3.5 text-[#b48a3e]" />
+            <span>Galerie Iconographique · ChronoMusée 2046</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="rounded-full border border-[#b48a3e]/60 bg-[#efe6d2] px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-[#6e4b13]">
+              {selectedWallMedia.sourceName} · {selectedWallMedia.year}
+            </span>
+            <span className="rounded-full border border-[#7f1d1d]/35 bg-[#7f1d1d]/10 px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-[#7f1d1d]">
+              Œuvre Murale
+            </span>
+          </div>
         </div>
 
-        <h2 className="mt-2 font-display text-xl font-semibold text-white">
+        <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#1a1512]">
           {selectedWallMedia.title}
         </h2>
 
-        {/* Non-cropped High-Res Museum Lightbox Frame */}
-        <div className="relative mt-4 flex h-72 w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={proxyImg(selectedWallMedia.imageUrl)}
-            alt={selectedWallMedia.title}
-            className="max-h-full max-w-full object-contain"
-          />
+        {/* Ornate Gold Passe-Partout Museum Lightbox */}
+        <div className="mt-4 rounded-2xl border-2 border-[#c59b45]/75 bg-[#e9e0cf] p-2.5 shadow-inner">
+          <div className="relative flex h-64 w-full items-center justify-center overflow-hidden rounded-xl border border-[#b48a3e]/40 bg-[#14110f] sm:h-72">
+            <MuseumSafeImage
+              src={selectedWallMedia.imageUrl}
+              alt={selectedWallMedia.title}
+              year={selectedWallMedia.year}
+              sourceName={selectedWallMedia.sourceName}
+              className="max-h-full max-w-full object-contain"
+            />
+          </div>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-slate-200">
+        <p className="mt-4 text-sm leading-relaxed text-[#29221d]">
           {selectedWallMedia.description}
         </p>
 
         {activeKnowledge?.aiSynthesis && (
-          <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.04] p-3 text-xs leading-relaxed text-slate-300">
-            <span className="font-semibold text-amber-300">Note du Conservateur : </span>
+          <div className="mt-3 rounded-xl border-l-4 border-[#b48a3e] bg-[#ebe2d1]/80 px-4 py-3 text-xs leading-relaxed text-[#3a2e24]">
+            <strong className="font-semibold text-[#6e4b13]">
+              Cartel du Conservateur 2046 :{' '}
+            </strong>
             {activeKnowledge.aiSynthesis}
           </div>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-          <Button
-            variant={isSpeaking ? 'destructive' : 'amber'}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#c59b45]/35 pt-4">
+          <button
+            type="button"
             onClick={() => {
               if (isSpeaking) {
                 narratorEngine.stop();
@@ -76,17 +92,22 @@ export function WallMediaModal() {
                 });
               }
             }}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold shadow-sm transition ${
+              isSpeaking
+                ? 'bg-[#991b1b] text-white hover:bg-[#7f1d1d]'
+                : 'bg-[#1c1613] text-[#fef3c7] hover:bg-[#2c221d]'
+            }`}
           >
             {isSpeaking ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
             {isSpeaking ? 'Arrêter la narration' : 'Écouter la narration IA'}
-          </Button>
+          </button>
 
           {selectedWallMedia.sourceUrl && (
             <a
               href={selectedWallMedia.sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:underline"
+              className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold text-[#7f1d1d] hover:underline"
             >
               Source officielle ({selectedWallMedia.sourceName})
               <ExternalLink className="h-3.5 w-3.5" />

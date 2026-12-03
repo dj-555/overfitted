@@ -18,6 +18,9 @@ export function ExhibitPedestal({ exhibit, position }: ExhibitPedestalProps) {
   const unlocked2046 = useMuseumStore((s) => s.unlocked2046);
   const nearbyExhibitId = useMuseumStore((s) => s.nearbyExhibitId);
   const collectedExhibitIds = useMuseumStore((s) => s.collectedExhibitIds);
+  const hidePlaque = useMuseumStore((s) =>
+    Boolean(s.activeHologram || s.activeModal || s.selectedWallMedia)
+  );
 
   const [hovered, setHovered] = useState(false);
   const meshRef = useRef<THREE.Mesh>(null);
@@ -103,31 +106,33 @@ export function ExhibitPedestal({ exhibit, position }: ExhibitPedestalProps) {
         </Float>
       </group>
 
-      {/* Clean Gallery Plaque */}
-      <Html center position={[0, 2.48, 0]} style={{ pointerEvents: 'none' }}>
-        <div
-          className={`max-w-[195px] rounded-xl border px-3 py-1.5 text-center shadow-lg backdrop-blur-md transition ${
-            isNearby
-              ? 'border-amber-400 bg-slate-950/95 text-white'
-              : 'border-slate-900/15 bg-white/90 text-slate-900'
-          }`}
-        >
+      {/* Clean Gallery Plaque (auto-hidden when 3D Hologram or Modal is open so zero DOM overlap!) */}
+      {!hidePlaque && (
+        <Html center position={[0, 2.48, 0]} style={{ pointerEvents: 'none' }}>
           <div
-            className={`font-mono-tech text-[10px] uppercase tracking-wider ${
-              isNearby ? 'text-amber-300' : 'text-slate-500'
+            className={`max-w-[195px] rounded-xl border px-3 py-1.5 text-center shadow-lg backdrop-blur-md transition ${
+              isNearby
+                ? 'border-amber-400 bg-slate-950/95 text-white'
+                : 'border-amber-900/20 bg-[#fcfaf6]/95 text-stone-900'
             }`}
           >
-            {exhibit.year}
-            {isLocked ? ' · 🔒 VIP' : glitch ? ' · ⚠ GLITCH' : isCollected ? ' · ✓ CAPTURÉ' : ''}
-          </div>
-          <div className="line-clamp-2 text-xs font-semibold">{exhibit.title}</div>
-          {isNearby && (
-            <div className="mt-1 rounded bg-amber-400 px-2 py-0.5 font-mono-tech text-[10px] font-bold text-slate-950">
-              [E] Inspecter {!isCollected ? '(+10 🪙)' : ''}
+            <div
+              className={`font-mono-tech text-[10px] uppercase tracking-wider ${
+                isNearby ? 'text-amber-300' : 'text-amber-800'
+              }`}
+            >
+              {exhibit.year}
+              {isLocked ? ' · 🔒 VIP' : glitch ? ' · ⚠ GLITCH' : isCollected ? ' · ✓ CAPTURÉ' : ''}
             </div>
-          )}
-        </div>
-      </Html>
+            <div className="line-clamp-2 text-xs font-semibold">{exhibit.title}</div>
+            {isNearby && (
+              <div className="mt-1 rounded bg-amber-400 px-2 py-0.5 font-mono-tech text-[10px] font-bold text-slate-950">
+                [E] Inspecter {!isCollected ? '(+10 🪙)' : ''}
+              </div>
+            )}
+          </div>
+        </Html>
+      )}
     </group>
   );
 }

@@ -3,6 +3,7 @@
 import { Compass, ExternalLink, Globe2, Orbit, Sparkles, X } from 'lucide-react';
 import { getChamberMeta } from '@/lib/catalog';
 import { useMuseumStore } from '@/store/useMuseumStore';
+import { MuseumSafeImage } from '@/components/ui/museum-safe-image';
 
 export function PlanetTelemetryCard() {
   const viewMode = useMuseumStore((s) => s.viewMode);
@@ -61,14 +62,11 @@ export function PlanetTelemetryCard() {
       <div className="relative mt-3.5 h-36 w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
         {leadMedia ? (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={
-                leadMedia.imageUrl.startsWith('data:') || leadMedia.imageUrl.startsWith('/')
-                  ? leadMedia.imageUrl
-                  : `/api/image-proxy?url=${encodeURIComponent(leadMedia.imageUrl)}`
-              }
+            <MuseumSafeImage
+              src={leadMedia.imageUrl}
               alt={leadMedia.title}
+              year={year}
+              sourceName={leadMedia.sourceName}
               className="h-full w-full object-cover transition duration-500 hover:scale-105"
             />
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent px-3 py-2">

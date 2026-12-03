@@ -72,7 +72,7 @@ const YEAR_TOPICS: Record<
   2017: { planetName: 'Terra-17 · Kilonova', breakthrough: 'Architecture Transformer & Kilonova GW170817', wiki: 'Transformer_(apprentissage_automatique)', nasa: 'cassini saturn grand finale' },
   2018: { planetName: 'Terra-18 · Namib & Parker', breakthrough: 'Survie extrême Namib & Sonde solaire Parker', wiki: 'Désert_du_Namib', nasa: 'namib desert earth observation' },
   2019: { planetName: 'Terra-19 · M87* Horizon', breakthrough: 'Première photographie d’un Trou Noir (EHT)', wiki: 'Event_Horizon_Telescope', nasa: 'black hole m87 event horizon' },
-  2020: { planetName: 'Terra-20 · Surfrider & ARN', breakthrough: 'Sentinelles océaniques Surfrider & Biotechnologies', wiki: 'Surfrider_Foundation_Europe', nasa: 'ocean phytoplankton earth satellite' },
+  2020: { planetName: 'Terra-20 · Covid-19 & ARN', breakthrough: 'Pandémie Covid-19 : Science ouverte, Vaccins ARN & Sentinelles Océan', wiki: 'Pandémie_de_Covid-19', nasa: 'earth quarantine nitrogen dioxide 2020 satellite' },
   2021: { planetName: 'Terra-21 · Ingenuity', breakthrough: 'Premier vol motorisé sur Mars (Ingenuity)', wiki: 'Ingenuity_(hélicoptère)', nasa: 'ingenuity mars helicopter perseverance' },
   2022: { planetName: 'Terra-22 · James Webb', breakthrough: 'Premières lumières cosmiques du télescope JWST', wiki: 'James-Webb_(télescope_spatial)', nasa: 'james webb space telescope carina nebula' },
   2023: { planetName: 'Terra-23 · Bennu', breakthrough: 'Retour d’échantillons d’astéroïde OSIRIS-REx', wiki: 'OSIRIS-REx', nasa: 'osiris rex bennu sample' },

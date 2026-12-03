@@ -5,11 +5,7 @@ import { ArrowRight, Globe2, Volume2 } from 'lucide-react';
 import { getChamberMeta } from '@/lib/catalog';
 import { narratorEngine } from '@/lib/narrator';
 import { useMuseumStore } from '@/store/useMuseumStore';
-
-function proxyImg(url: string) {
-  if (url.startsWith('data:') || url.startsWith('/')) return url;
-  return `/api/image-proxy?url=${encodeURIComponent(url)}`;
-}
+import { MuseumSafeImage } from '@/components/ui/museum-safe-image';
 
 const ERA_SLIDES = [
   {
@@ -183,12 +179,21 @@ export function EditorialGridOverlay() {
               onClick={() => leadPhoto && selectWallMedia(leadPhoto)}
               className="group relative h-[180px] overflow-hidden rounded-2xl border border-white/15 bg-slate-950 text-left backdrop-blur-xl transition hover:border-amber-300/60"
             >
-              {leadPhoto && (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={proxyImg(leadPhoto.imageUrl)}
+              {leadPhoto ? (
+                <MuseumSafeImage
+                  src={leadPhoto.imageUrl}
                   alt={leadPhoto.title}
+                  year={activeYear}
+                  sourceName={leadPhoto.sourceName}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <MuseumSafeImage
+                  src={null}
+                  alt={meta.breakthrough}
+                  year={activeYear}
+                  sourceName="ARCHIVE"
+                  className="h-full w-full object-cover"
                 />
               )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-3">
@@ -204,14 +209,13 @@ export function EditorialGridOverlay() {
 
           {/* Bottom Wide History & Voice Card */}
           <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-[#120b0a]/85 p-3 backdrop-blur-xl">
-            {secondPhoto && (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={proxyImg(secondPhoto.imageUrl)}
-                alt={secondPhoto.title}
-                className="h-14 w-16 shrink-0 rounded-xl object-cover"
-              />
-            )}
+            <MuseumSafeImage
+              src={secondPhoto?.imageUrl}
+              alt={secondPhoto?.title ?? meta.planetName}
+              year={activeYear}
+              sourceName={secondPhoto?.sourceName}
+              className="h-14 w-16 shrink-0 rounded-xl object-cover"
+            />
             <div className="min-w-0 flex-1">
               <div className="text-xs font-semibold text-white">
                 L&apos;Histoire de {activeYear}

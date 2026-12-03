@@ -2,6 +2,7 @@
 
 import { ALL_YEAR_CHAMBERS, getChamberMeta, getExhibitsForYear } from '@/lib/catalog';
 import { useMuseumStore } from '@/store/useMuseumStore';
+import { MuseumSafeImage } from '@/components/ui/museum-safe-image';
 
 export function Fallback2DView() {
   const activeYear = useMuseumStore((s) => s.activeYear);
@@ -91,14 +92,11 @@ export function Fallback2DView() {
                   key={m.id}
                   className="overflow-hidden rounded-2xl border border-white/15 bg-slate-900/75"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={
-                      m.imageUrl.startsWith('data:') || m.imageUrl.startsWith('/')
-                        ? m.imageUrl
-                        : `/api/image-proxy?url=${encodeURIComponent(m.imageUrl)}`
-                    }
+                  <MuseumSafeImage
+                    src={m.imageUrl}
                     alt={m.title}
+                    year={activeYear}
+                    sourceName={m.sourceName}
                     className="h-36 w-full object-cover"
                   />
                   <div className="p-3">

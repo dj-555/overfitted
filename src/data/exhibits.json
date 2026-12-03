@@ -99,6 +99,20 @@
     "glitchId": "glitch-2018-mirror"
   },
   {
+    "id": "ex-2020-covid-mrna",
+    "year": 2020,
+    "wing": "main",
+    "era": "acceleration",
+    "title": "Pandémie de Covid-19 : Science Ouverte & Vaccins à ARN",
+    "subtitle": "Séquençage ouvert SARS-CoV-2 · Solidarité mondiale & ARN messager",
+    "summary": "Face au coronavirus SARS-CoV-2 en 2020, le partage mondial immédiat du génome viral dès janvier, la mobilisation héroïque des soignants et trente ans de recherche fondamentale permettent de concevoir les premiers vaccins à ARN messager en moins de onze mois.",
+    "impactScore": 8900,
+    "eraMultiplier": 1.25,
+    "shape": "helix",
+    "accentColor": "#06B6D4",
+    "tags": ["covid-19", "coronavirus", "arn-messager", "santé-mondiale", "science-ouverte"]
+  },
+  {
     "id": "ex-2020-surfrider",
     "year": 2020,
     "wing": "ocean",

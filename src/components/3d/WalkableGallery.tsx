@@ -109,6 +109,9 @@ export function WalkableGallery() {
   const activeKnowledge = useMuseumStore((s) => s.activeKnowledge);
   const lowGpuMode = useMuseumStore((s) => s.lowGpuMode);
   const teleportToSpot = useMuseumStore((s) => s.teleportToSpot);
+  const hideBackgroundPlaques = useMuseumStore((s) =>
+    Boolean(s.activeHologram || s.activeModal || s.selectedWallMedia)
+  );
 
   const centerGlobeRef = useRef<THREE.Mesh>(null);
   const globeMatRef = useRef<THREE.ShaderMaterial>(null);
@@ -413,24 +416,26 @@ export function WalkableGallery() {
             uniforms={globeUniforms}
           />
         </mesh>
-        <Html center position={[0, 2.75, 0]} style={{ pointerEvents: 'none' }}>
-          <div className="whitespace-nowrap rounded-xl border border-amber-700/25 bg-white/95 px-4 py-1.5 text-center text-slate-900 shadow-xl backdrop-blur-md">
-            <div className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-amber-700">
-              {wing === 'explorer'
-                ? 'AILE II · NAMIB 2018'
-                : wing === 'ocean'
-                  ? 'AILE III · SURFRIDER 2020'
-                  : `${chamberMeta.planetName} · ${chamberMeta.timeDilation}`}
+        {!hideBackgroundPlaques && (
+          <Html center position={[0, 2.75, 0]} style={{ pointerEvents: 'none' }}>
+            <div className="whitespace-nowrap rounded-xl border border-amber-700/25 bg-[#fcfaf6]/95 px-4 py-1.5 text-center text-stone-900 shadow-xl backdrop-blur-md">
+              <div className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-amber-800">
+                {wing === 'explorer'
+                  ? 'AILE II · NAMIB 2018'
+                  : wing === 'ocean'
+                    ? 'AILE III · SURFRIDER 2020'
+                    : `${chamberMeta.planetName} · ${chamberMeta.timeDilation}`}
+              </div>
+              <div className="font-display text-sm font-bold text-stone-950">
+                {wing === 'explorer'
+                  ? 'Stéphane Lévin — Survie Extrême'
+                  : wing === 'ocean'
+                    ? 'Surfrider — Océan & Citoyens'
+                    : chamberMeta.breakthrough}
+              </div>
             </div>
-            <div className="font-display text-sm font-bold text-slate-950">
-              {wing === 'explorer'
-                ? 'Stéphane Lévin — Survie Extrême'
-                : wing === 'ocean'
-                  ? 'Surfrider — Océan & Citoyens'
-                  : chamberMeta.breakthrough}
-            </div>
-          </div>
-        </Html>
+          </Html>
+        )}
       </group>
 
       {/* Wing II Rover */}
@@ -442,7 +447,7 @@ export function WalkableGallery() {
       )}
 
       {/* Live Open-Meteo Telemetry Plaque */}
-      {activeKnowledge?.telemetry && (
+      {activeKnowledge?.telemetry && !hideBackgroundPlaques && (
         <Html center position={[4.8, 3.6, -13.2]} style={{ pointerEvents: 'none' }}>
           <div className="w-[310px] rounded-2xl border border-slate-900/15 bg-white/95 p-3.5 text-left text-slate-900 shadow-xl backdrop-blur-md">
             <div className="flex items-center justify-between">

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   --bg-void: #04060d;
   --text-primary: #f8fafc;
   --accent-gold: #ffbe76;

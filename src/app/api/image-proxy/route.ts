@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
+import { createMuseumArtworkSvg } from '@/lib/media-url';
 
 const ALLOWED_HOSTS = new Set([
   'upload.wikimedia.org',
+  'commons.wikimedia.org',
   'images-assets.nasa.gov',
   'images.nasa.gov',
   'apod.nasa.gov',
@@ -9,40 +11,59 @@ const ALLOWED_HOSTS = new Set([
   'images.unsplash.com',
 ]);
 
+function fallbackSvgResponse(label: string) {
+  const svg = createMuseumArtworkSvg(label, 'ARCHIVE', 'CHRONOMUSÉE 2046');
+  return new NextResponse(svg, {
+    status: 200,
+    headers: {
+      'Content-Type': 'image/svg+xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+      'Access-Control-Allow-Origin': '*',
+    },
+  });
+}
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const rawUrl = searchParams.get('url');
 
   if (!rawUrl) {
-    return NextResponse.json({ error: 'Missing url' }, { status: 400 });
+    return fallbackSvgResponse('Archive Visuelle ChronoMusée');
   }
 
   let parsed: URL;
   try {
     parsed = new URL(rawUrl);
   } catch {
-    return NextResponse.json({ error: 'Invalid url' }, { status: 400 });
+    return fallbackSvgResponse('Archive Visuelle ChronoMusée');
   }
 
   if (parsed.protocol !== 'https:' || !ALLOWED_HOSTS.has(parsed.hostname)) {
-    return NextResponse.json({ error: 'Host not allowed' }, { status: 403 });
+    return fallbackSvgResponse('Archive Certifiée ChronoMusée');
   }
+
+  const labelFromPath = decodeURIComponent(parsed.pathname.split('/').pop() || 'Archive')
+    .replace(/\.[^.]+$/, '')
+    .replace(/[_-]+/g, ' ')
+    .slice(0, 44);
 
   try {
     const upstream = await fetch(parsed.toString(), {
       headers: {
-        'User-Agent': 'ChronoMusee2046/5.0 (https://github.com/dj-555/overfitted)',
+        'User-Agent':
+          'ChronoMusee2046/6.0 (https://overfitted-sandy.vercel.app; contact@chronomusee.org) Mozilla/5.0',
+        Accept: 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
       },
-      signal: AbortSignal.timeout(7500),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!upstream.ok) {
-      return NextResponse.json({ error: 'Upstream failed' }, { status: 502 });
+      return fallbackSvgResponse(labelFromPath);
     }
 
     const contentType = upstream.headers.get('content-type') || 'image/jpeg';
     if (!contentType.startsWith('image/')) {
-      return NextResponse.json({ error: 'Not an image' }, { status: 415 });
+      return fallbackSvgResponse(labelFromPath);
     }
 
     const buffer = await upstream.arrayBuffer();
@@ -55,6 +76,6 @@ export async function GET(request: Request) {
       },
     });
   } catch {
-    return NextResponse.json({ error: 'Proxy timeout' }, { status: 504 });
+    return fallbackSvgResponse(labelFromPath);
   }
 }

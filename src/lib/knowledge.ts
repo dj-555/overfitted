@@ -262,7 +262,7 @@ export async function getEnrichedKnowledge(
   wing: WingType = 'main'
 ): Promise<KnowledgePayload> {
   const safeYear = Math.min(2046, Math.max(2006, Math.round(year)));
-  const cacheKey = `v3-${wing}-${safeYear}`;
+  const cacheKey = `v6-${wing}-${safeYear}`;
 
   const mem = memoryCache.get(cacheKey);
   if (mem && mem.expiresAt > Date.now()) {
