@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { GraduationCap, Square, Volume2 } from 'lucide-react';
-import { getChamberMeta, getExhibitsForYear } from '@/lib/catalog';
+import { GraduationCap, Square } from 'lucide-react';
+import { getHistoryEventById } from '@/lib/history';
 import { narratorEngine, type NarratorState } from '@/lib/narrator';
 import { useMuseumStore } from '@/store/useMuseumStore';
 
@@ -19,13 +19,11 @@ import { useMuseumStore } from '@/store/useMuseumStore';
 export function CuratorTeacher3D() {
   const activeYear = useMuseumStore((s) => s.activeYear);
   const viewMode = useMuseumStore((s) => s.viewMode);
-  const exhibits = useMuseumStore((s) => s.exhibits);
   const activeHologram = useMuseumStore((s) => s.activeHologram);
   const activeHistorySlot = useMuseumStore((s) => s.activeHistorySlot);
   const activeKnowledge = useMuseumStore((s) => s.activeKnowledge);
   const activeModal = useMuseumStore((s) => s.activeModal);
   const selectedWallMedia = useMuseumStore((s) => s.selectedWallMedia);
-  const projectHologram = useMuseumStore((s) => s.projectHologram);
 
   const rootRef = useRef<THREE.Group>(null);
   const torsoRef = useRef<THREE.Group>(null);
@@ -44,7 +42,6 @@ export function CuratorTeacher3D() {
   const floorHaloRef = useRef<THREE.Mesh>(null);
 
   const [hovered, setHovered] = useState(false);
-  const [hasIntroduced, setHasIntroduced] = useState(false);
   const [speech, setSpeech] = useState<NarratorState>(() => narratorEngine.getState());
   const energyRef = useRef(0);
 
@@ -66,50 +63,9 @@ export function CuratorTeacher3D() {
         : viewMode === 'wing-ocean'
           ? "l'Aile Océan dédiée à Surfrider Foundation en 2020"
           : `la galerie de l'année ${activeYear}`;
-    setHasIntroduced(true);
     narratorEngine.speak(
-      `Bonjour et bienvenue ! Je suis le Professeur Chronos, votre conservateur et guide à travers le ChronoMusée 2046. Nous sommes actuellement dans ${wingLabel}. Cliquez sur n'importe quel tableau mural ou piédestal, et je vous raconterai l'histoire de chaque découverte !`
+      `Bonjour et bienvenue ! Je suis le Professeur Chronos, votre conservateur et guide à travers le ChronoMusée 2046. Nous sommes actuellement dans ${wingLabel}. Choisissez n'importe quel événement sur les murs ou les piédestaux, et je vous raconterai toute son histoire !`
     );
-  };
-
-  const handleStartLecture = () => {
-    if (speech.speaking) {
-      narratorEngine.stop();
-      return;
-    }
-
-    if (activeHologram) {
-      void narratorEngine.narrateYearOrExhibit({
-        year: activeHologram.year,
-        title: activeHologram.title,
-        summary: activeHologram.description,
-        aiSynthesis: activeKnowledge?.aiSynthesis,
-      });
-      return;
-    }
-
-    // Start a full 3D classroom lecture on this room's flagship exhibit!
-    const wing =
-      viewMode === 'wing-explorer' ? 'explorer' : viewMode === 'wing-ocean' ? 'ocean' : 'main';
-    const roomExhibits =
-      wing === 'main'
-        ? getExhibitsForYear(activeYear, exhibits)
-        : exhibits.filter((e) => e.wing === wing);
-    const leadExhibit = roomExhibits[0];
-    const leadMedia = activeKnowledge?.media?.[0];
-    const meta = getChamberMeta(activeYear);
-
-    projectHologram({
-      id: leadExhibit?.id ?? `lecture-${activeYear}`,
-      year: activeYear,
-      title: leadExhibit?.title ?? meta.planetName,
-      subtitle: leadExhibit?.subtitle ?? meta.breakthrough,
-      description: leadExhibit?.summary ?? meta.breakthrough,
-      imageUrl: leadExhibit?.imageUrl ?? leadMedia?.imageUrl,
-      sourceName: leadExhibit?.sourceName ?? leadMedia?.sourceName ?? 'Archive ChronoMusée',
-      sourceUrl: leadMedia?.sourceUrl,
-      exhibitId: leadExhibit?.id,
-    });
   };
 
   const handleTeacherClick = () => {
@@ -117,11 +73,25 @@ export function CuratorTeacher3D() {
       narratorEngine.stop();
       return;
     }
-    if (!activeHologram && !hasIntroduced) {
-      introduceSelf();
+
+    // When an event is chosen, Prof. Chronos talks about that exact event!
+    if (activeHologram) {
+      const hist = getHistoryEventById(activeHologram.id);
+      if (hist) {
+        narratorEngine.speak(hist.narration);
+      } else {
+        void narratorEngine.narrateYearOrExhibit({
+          year: activeHologram.year,
+          title: activeHologram.title,
+          summary: activeHologram.description,
+          aiSynthesis: activeKnowledge?.aiSynthesis,
+        });
+      }
       return;
     }
-    handleStartLecture();
+
+    // When NO event is clicked, Prof. Chronos introduces himself!
+    introduceSelf();
   };
 
   useFrame(({ clock, camera }, delta) => {
@@ -499,24 +469,14 @@ export function CuratorTeacher3D() {
             </button>
           ) : (
             !activeHologram && (
-              <div className="pointer-events-auto flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={introduceSelf}
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c59b45]/80 bg-[#1c1613]/95 px-3.5 py-1.5 text-xs font-bold text-[#fef3c7] shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#2d241f]"
-                >
-                  <GraduationCap className="h-3.5 w-3.5 text-[#fbbf24]" />
-                  Me présenter
-                </button>
-                <button
-                  type="button"
-                  onClick={handleStartLecture}
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c59b45]/75 bg-[#fcfaf6]/95 px-3.5 py-1.5 text-xs font-bold text-[#1c1613] shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#fef3c7]"
-                >
-                  <Volume2 className="h-3.5 w-3.5 text-[#92400e]" />
-                  Lancer le cours
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={introduceSelf}
+                className="pointer-events-auto flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#c59b45]/80 bg-[#1c1613]/95 px-4 py-1.5 text-xs font-bold text-[#fef3c7] shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#2d241f]"
+              >
+                <GraduationCap className="h-3.5 w-3.5 text-[#fbbf24]" />
+                Prof. Chronos · Qui suis-je ?
+              </button>
             )
           )}
         </Html>
