@@ -178,6 +178,33 @@ function wrapHtml({ badge, title, subtitle, metaLeft, body }) {
     color: #5c4522;
     border-top: 1px solid rgba(180, 138, 62, 0.35);
   }
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 6px 0 10px 0;
+  }
+  .flow-step {
+    flex: 1 1 110px;
+    border: 1.5px solid #c59b45;
+    background: #fdfaf3;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 8.4pt;
+    line-height: 1.35;
+  }
+  .flow-step strong {
+    display: block;
+    color: #7f1d1d;
+    font-size: 8.5pt;
+    margin-bottom: 2px;
+  }
+  .flow-arrow {
+    font-weight: 800;
+    color: #b48a3e;
+    font-size: 11pt;
+  }
   .footer {
     margin-top: 12px;
     padding-top: 6px;
@@ -217,21 +244,30 @@ const DOCS = [
     title: 'ChronoMusée 2046 — Le Musée des Réussites de l’Humanité (2006–2046)',
     subtitle:
       'Musée spatial 3D interactif en orbite autour de Gargantua, intégrant le Sujet 2026 ainsi que les ailes 2018 (Namib) et 2020 (Surfrider).',
-    metaLeft: '<strong>Chronologie :</strong> 41 Terres · 123 Événements',
+    metaLeft: '<strong>Chronologie :</strong> 41 Terres · 123 Événements · 369 Photos',
     body: `
-      <h2>1. Concept & Scénario</h2>
+      <h2>1. Concept, Scénario &amp; Workflow Visiteur</h2>
       <p>De retour d'un voyage en <strong>2046</strong> après avoir saisi un prompt obscur, le visiteur reconstruit le <strong>Musée des Réussites de l'Humanité (2006–2046)</strong> en orbite autour du trou noir Gargantua. Chaque année correspond à une planète-musée visitable à pied en 3D, complétée par deux ailes rétrospectives (<strong>Aile II · Explorateurs Namib 2018</strong> et <strong>Aile III · Océan Surfrider 2020</strong>).</p>
+      <div class="flow">
+        <div class="flow-step"><strong>1. Hub Galaxie</strong>Orbiter autour de Gargantua, choisir une Terre (2006–2046) ou la frise chronologique.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>2. Galerie 3D</strong>Se déplacer en vue libre (ZQSD/Flèches), inspecter les 3 tableaux dorés et les socles 3D.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>3. Prof. Chronos</strong>Cliquer sur l'enseignant 3D ou un événement : narration vocale + fiche détaillée.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>4. Passeport &amp; VIP</strong>Gagner des Chrono-Tokens (🪙), auditer les données et débloquer Terre-2046 VIP.</div>
+      </div>
       <div class="grid-2">
         ${figure(IMG_GALAXY, 'Hub Galactique Gargantua — 41 Terres-Musées (2006–2046) + Ailes II & III.')}
         ${figure(IMG_GALLERY, 'Galerie 3D Terre-2030 — 3 tableaux dorés séparés, verrière étoilée & Prof. Chronos.')}
       </div>
-      <h2>2. Architecture & Fonctionnalités Clés</h2>
+      <h2>2. Comment ça fonctionne (Architecture Technique)</h2>
       <ul>
-        <li><strong>123 Grands Événements (3 par année, 2006–2046) :</strong> Trois catégories distinctes par année, validés par schéma Zod (<code>src/types/history.ts</code>), avec récits en 3 paragraphes, faits clés chiffrés, sources vérifiées (<code>docs/history-sources.md</code>) et étiquetage strict <code>ARCHIVE RÉELLE</code> vs <code>PROJECTION 2046</code>.</li>
+        <li><strong>123 Grands Événements (3 par année, 2006–2046) :</strong> Validés par schéma Zod (<code>src/types/history.ts</code>), répartis en 3 catégories distinctes par année, avec récits en 3 paragraphes, faits clés chiffrés, sources vérifiées (<code>docs/history-sources.md</code>) et étiquetage strict <code>ARCHIVE RÉELLE</code> (2006–2026) vs <code>PROJECTION 2046</code> (2027–2046).</li>
         <li><strong>369 Photographies Référencées :</strong> Collectées et vérifiées via <code>scripts/build-history-media.mjs</code> et <code>npm run verify:media</code> (crédit, licence, source officielle + visionneuse plein écran <code>ImageLightboxModal</code>).</li>
-        <li><strong>Prof. Chronos (Guide 3D Parlant) :</strong> Avatar 3D articulé (<code>CuratorTeacher3D.tsx</code>) avec synchronisation labiale, clignement des yeux et baguette de direction. Se présente lorsqu'on clique sur lui sans événement actif, et lit/explique l'événement sélectionné.</li>
-        <li><strong>Chronique 2006–2046 (<code>/chronique</code>) :</strong> Frise éditoriale filtrable par catégorie/recherche avec favoris et progression sauvegardés en IndexedDB.</li>
-        <li><strong>Accessibilité & Éco-conception :</strong> Mode <strong>2D Accessible</strong> sans WebGL (<code>Fallback2DView.tsx</code>), Mode <strong>Éco GPU</strong>, navigation clavier et sous-titres en direct.</li>
+        <li><strong>Prof. Chronos (Guide 3D &amp; IA <code>/api/curator</code>) :</strong> Avatar 3D articulé (<code>CuratorTeacher3D.tsx</code>) avec synchronisation labiale, clignement des yeux et baguette de direction. L'IA analyse l'intention (<code>parseVisitorIntent</code>) pour proposer des visites guidées multi-étapes (ex. « Visite guidée vers 2006 ») ou des anecdotes, avec repli local déterministe hors-ligne.</li>
+        <li><strong>Chronique Éditoriale (<code>/chronique</code>) :</strong> Frise complète filtrable par catégorie/recherche avec favoris et progression sauvegardés en IndexedDB (<code>src/lib/idb.ts</code>).</li>
+        <li><strong>Accessibilité &amp; Éco-conception :</strong> Mode <strong>2D Accessible</strong> sans WebGL (<code>Fallback2DView.tsx</code>), Mode <strong>Éco GPU</strong>, navigation clavier complète et sous-titres synchronisés.</li>
       </ul>
       ${figure(IMG_PROF, 'Fiche curatorial 3D Prof. Chronos — Carte albâtre & or avec narration vocale en direct.')}
     `,
@@ -244,30 +280,35 @@ const DOCS = [
       'Mécaniques de casino détournées sans argent réel pour explorer la chronologie 2006–2046 et déverrouiller la Chambre VIP 2046.',
     metaLeft: '<strong>Contact Jury :</strong> defiCGI.nuitdelinfo@gmail.com',
     body: `
-      <h2>1. Où trouver la fonctionnalité et comment l’utiliser</h2>
-      <ol>
-        <li>Ouvrez <a href="https://overfitted-sandy.vercel.app">https://overfitted-sandy.vercel.app</a> et cliquez sur <strong>« Casino 3D »</strong> dans la barre de navigation supérieure (ou dans le dock en bas de n'importe quelle galerie 3D).</li>
-        <li><strong>Onglet 1 — Roulette Européenne 3D (<code>CasinoLounge3D.tsx</code>) :</strong> Cliquez sur <strong>« Lancer la Bille »</strong>. La bille d'ivoire physique rebondit sur un cylindre à 45 poches (<code>2006–2046 + Namib + Océan + 2046 VIP</code>) et vous propulse directement dans la galerie 3D de l'époque tirée au sort.</li>
-        <li><strong>Onglet 2 — Cartes 3D &amp; Bluff IA :</strong> Une carte 3D s'élève sur le tapis vert. Décidez s'il s'agit d'une <strong>« Vraie Archive »</strong> ou d'une <strong>« Hallucination IA »</strong>. Enchaînez <strong>3 bonnes réponses</strong> (ou décrochez le Jackpot Roulette) pour déverrouiller l'<strong>Archive Quantique VIP 2046</strong>.</li>
-      </ol>
+      <h2>1. Workflow Complet : Comment utiliser le Casino 3D</h2>
+      <div class="flow">
+        <div class="flow-step"><strong>1. Accès direct</strong>Cliquer sur « Casino 3D » dans la barre supérieure ou le dock d'une galerie.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>2. Roulette 3D</strong>Lancer la bille d'ivoire sur les 45 poches pour se téléporter vers une époque.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>3. Bluff IA (Cartes)</strong>Analyser la carte 3D, demander l'Indice IA et voter : Vraie Archive ou Hallucination.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>4. Jackpot VIP 2046</strong>Enchaîner 3 bonnes réponses ou tomber sur 2046 débloque la Chambre VIP.</div>
+      </div>
       <div class="grid-2">
-        ${figure(IMG_ROULETTE, 'Roulette Temporelle 3D (41 Terres + Namib + Océan) avec bille physique.')}
+        ${figure(IMG_ROULETTE, 'Roulette Temporelle 3D (41 Terres + Namib + Océan + 2046 VIP) avec bille physique.')}
         ${figure(IMG_CARDS, 'Cartes 3D & Bluff IA — Indice IA, Défi P2P et choix Vraie Archive / Hallucination.')}
       </div>
-      <h2>2. Mécanique Casino, Valeur Ajoutée &amp; Rôle de l’IA</h2>
+      <h2>2. Comment ça fonctionne (Mécanique Casino, UX &amp; IA)</h2>
       <ul>
-        <li><strong>Valeur ajoutée :</strong> Transforme la découverte historique en jeu d'esprit critique (distinguer une vraie percée scientifique d'une hallucination plausible) tout en servant de téléporteur ludique vers les 41 époques. Aucun argent réel : uniquement des <strong>Chrono-Tokens (🪙)</strong> gratuits gagnés en explorant (+10 🪙 par artefact).</li>
-        <li><strong>Composante IA (<code>/api/curator</code> mode <code>bluff</code>) :</strong> Utilise <strong>Groq <code>llama-3.3-70b-versatile</code></strong> (avec repli déterministe local hors-ligne) pour générer un indice rhétorique ambigu sans jamais révéler si la carte est vraie ou fausse.</li>
+        <li><strong>Détournement utile &amp; Zéro argent réel :</strong> Les mécaniques de hasard et de bluff servent à <strong>naviguer dans l'histoire</strong> (Roulette-Téléporteur) et à <strong>exercer l'esprit critique</strong> face aux hallucinations IA (Cartes Bluff). Les visiteurs gagnent des <strong>Chrono-Tokens (🪙)</strong> gratuits (+10 🪙 par artefact visité, +10 🪙 sur la page 404).</li>
+        <li><strong>Workflow Roulette Européenne 3D (<code>CasinoLounge3D.tsx</code>) :</strong> Le cylindre 3D modélise les 41 années (2006–2046) + <code>Namib</code> + <code>Océan</code> + <code>0/00</code>. La physique d'inertie ralentit la bille avant de déclencher <code>playWin()</code> et d'ouvrir directement la salle 3D tirée au sort.</li>
+        <li><strong>Workflow Cartes &amp; Bluff IA (<code>/api/curator</code>, <code>mode: 'bluff'</code>) :</strong> Le serveur appelle <strong>Groq <code>llama-3.3-70b-versatile</code></strong> (avec repli déterministe local si hors-ligne) pour générer un indice rhétorique ambigu sans révéler la réponse. Le joueur peut aussi cliquer sur <strong>« Défier P2P »</strong> pour envoyer la carte en direct aux autres visiteurs via WebRTC (<code>sendBluff</code>).</li>
       </ul>
       <h2>3. Liste complète des références Casino &amp; Easter Eggs (+1 pt)</h2>
       <table>
-        <thead><tr><th>Référence / Easter Egg</th><th>Emplacement dans le code</th><th>Effet / Accès</th></tr></thead>
+        <thead><tr><th>Référence / Easter Egg</th><th>Emplacement dans le code</th><th>Fonctionnement exact</th></tr></thead>
         <tbody>
-          <tr><td><strong>Page 404 « Chambre Perdue dans le Temps »</strong></td><td><code>src/app/not-found.tsx</code></td><td>Visiter <code>/route-invalide</code> offre un jeton perdu (<strong>+10 Chrono-Tokens</strong>)</td></tr>
-          <tr><td><strong>Sons Casino WebAudio</strong></td><td><code>src/lib/audio.ts</code></td><td><code>playChip()</code> (clic jeton) &amp; <code>playWin()</code> (arpège victoire)</td></tr>
-          <tr><td><strong>Cartes 3D animées recto-verso</strong></td><td><code>src/components/3d/CasinoLounge3D.tsx</code></td><td>Rotation et retournement fluide sur tapis de feutre vert</td></tr>
-          <tr><td><strong>Duel P2P Bluff en direct</strong></td><td><code>src/lib/p2p.ts</code> (<code>sendBluff</code>)</td><td>Bouton <strong>« Défier P2P »</strong> envoyant la carte aux autres visiteurs WebRTC</td></tr>
-          <tr><td><strong>Déblocage Chambre VIP 2046</strong></td><td><code>src/store/useMuseumStore.ts</code></td><td>Série de 3 victoires ou case Jackpot <code>2046</code> sur la roulette</td></tr>
+          <tr><td><strong>Page 404 « Chambre Perdue dans le Temps »</strong></td><td><code>src/app/not-found.tsx</code></td><td>Visiter <code>/route-invalide</code> attribue un jeton perdu (<strong>+10 Chrono-Tokens</strong>) et ramène au musée.</td></tr>
+          <tr><td><strong>Sons Casino WebAudio</strong></td><td><code>src/lib/audio.ts</code></td><td>Synthèse WebAudio sans fichier externe : <code>playChip()</code> (clic jeton) &amp; <code>playWin()</code> (arpège victoire).</td></tr>
+          <tr><td><strong>Cartes 3D animées recto-verso</strong></td><td><code>src/components/3d/CasinoLounge3D.tsx</code></td><td>Lévitation et retournement fluide sur tapis de feutre vert avec lueur dorée.</td></tr>
+          <tr><td><strong>Duel P2P Bluff en direct</strong></td><td><code>src/lib/p2p.ts</code> (<code>sendBluff</code>)</td><td>Bouton <strong>« Défier P2P »</strong> diffusant le défi de carte aux pairs connectés en WebRTC.</td></tr>
+          <tr><td><strong>Déblocage Chambre VIP 2046</strong></td><td><code>src/store/useMuseumStore.ts</code></td><td>Série de 3 victoires consécutives ou case Jackpot <code>2046</code> sur la roulette.</td></tr>
         </tbody>
       </table>
       <h2>4. Lancement local</h2>
@@ -284,10 +325,19 @@ npm install --legacy-peer-deps &amp;&amp; npm run build &amp;&amp; npm run start
     metaLeft: '<strong>Contact Jury :</strong> jgallet@cesi.fr',
     body: `
       <div class="warn">
-        <strong>Note aux évaluateurs :</strong> Ce document détaille la solution exacte des 3 anomalies plantées. Pour préserver l'effet de découverte sur <a href="https://overfitted-sandy.vercel.app">https://overfitted-sandy.vercel.app</a>, nous vous invitons à explorer d'abord les salles <strong>2018 (Aile Namib)</strong>, <strong>2026</strong> et <strong>2035</strong> !
+        <strong>Note aux évaluateurs :</strong> Ce document détaille le workflow de détection et la solution exacte des 3 anomalies plantées. Pour préserver l'effet de découverte sur <a href="https://overfitted-sandy.vercel.app">https://overfitted-sandy.vercel.app</a>, nous vous invitons à explorer d'abord les salles <strong>2018 (Aile Namib)</strong>, <strong>2026</strong> et <strong>2035</strong> !
       </div>
-      <h2>1. Présentation &amp; Intention Narrative</h2>
-      <p>Dans ChronoMusée 2046, le narrateur revient de 2046 avec des <strong>souvenirs instables</strong>. Plutôt que de piéger gratuitement le visiteur, <strong>3 incohérences volontaires</strong> traduisent cette mémoire fragmentée. L'utilisateur peut ouvrir le journal via <strong>« Anomalies 0/3 »</strong> dans la barre supérieure et cliquer sur <strong>« Signaler une anomalie »</strong> dans la fiche de l'artefact (+25 🪙 par détection).</p>
+      <h2>1. Workflow d’Enquête &amp; Intention Narrative</h2>
+      <p>Dans ChronoMusée 2046, le narrateur revient de 2046 avec des <strong>souvenirs instables</strong>. Plutôt que de piéger gratuitement le visiteur, <strong>3 incohérences volontaires</strong> (<code>src/data/glitches.json</code>) traduisent cette mémoire fragmentée et récompensent l'observation attentive.</p>
+      <div class="flow">
+        <div class="flow-step"><strong>1. Journal « Anomalies 0/3 »</strong>Ouvrir le suivi depuis la barre supérieure (<code>GlitchJournalModal.tsx</code>).</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>2. Téléportation</strong>Cliquer sur « Téléportation vers [année] » pour rejoindre le secteur suspect.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>3. Inspection 3D</strong>Repérer l'indice visuel (objet inversé, cadre retourné, texte contradictoire).</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>4. Signalement (+25 🪙)</strong>Cliquer sur « Signaler une anomalie » dans la fiche ; l'état est persisté en IndexedDB.</div>
+      </div>
       <h2>2. Description détaillée des 3 incohérences (<code>src/data/glitches.json</code>)</h2>
       <table>
         <thead><tr><th># &amp; ID</th><th>Emplacement exact</th><th>Incohérence &amp; Indices</th><th>Intention narrative</th></tr></thead>
@@ -323,16 +373,25 @@ npm install --legacy-peer-deps &amp;&amp; npm run build &amp;&amp; npm run start
       'Collaboration en temps réel entre navigateurs (avatars 3D, notes de salle, relevés Surfrider et duels Bluff) sans serveur relais.',
     metaLeft: '<strong>Code :</strong> <code>src/lib/p2p.ts</code> · <code>src/lib/idb.ts</code>',
     body: `
-      <h2>1. Choix Techniques P2P &amp; Local-First</h2>
+      <h2>1. Comment fonctionne le P2P dans ChronoMusée 2046</h2>
+      <div class="flow">
+        <div class="flow-step"><strong>1. Entrée en salle</strong><code>joinMuseumRoom(roomId)</code> rejoint un salon WebRTC dédié (ex. <code>cm2046-year-2030</code>).</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>2. Découverte Nostr</strong>Les relais publics Nostr échangent uniquement les offres SDP WebRTC.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>3. DataChannels directs</strong>3 canaux P2P : <code>pose</code> (avatars 3D), <code>note</code> (notes/Surfrider) et <code>bluff</code> (duels).</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>4. Persistance Locale</strong><code>idb-keyval</code> sauvegarde l'état utilisateur dans IndexedDB du navigateur.</div>
+      </div>
       <ul>
-        <li><strong>Transport P2P (<code>trystero/nostr</code> dans <code>src/lib/p2p.ts</code>) :</strong> Établit des canaux <strong>WebRTC DataChannel</strong> directs entre navigateurs dans chaque salle (<code>cm2046-year-&lt;YEAR&gt;</code>, <code>wing-explorer</code>, <code>wing-ocean</code>).</li>
+        <li><strong>Transport P2P (<code>trystero/nostr</code> dans <code>src/lib/p2p.ts</code>) :</strong> Crée des canaux <strong>WebRTC DataChannel</strong> directs entre navigateurs pour chaque salle (<code>cm2046-year-&lt;YEAR&gt;</code>, <code>wing-explorer</code>, <code>wing-ocean</code>). Les positions 3D (<code>pose</code>) sont stockées hors React dans <code>livePeerPoses</code> afin de maintenir 60 FPS sans re-rendus inutiles.</li>
         <li><strong>Stockage Local-First (<code>idb-keyval</code> dans <code>src/lib/idb.ts</code>) :</strong> Chaque visiteur conserve localement son passeport (41 Terres), ses favoris, ses notes de salle, ses décisions Data Detective, ses signalements d'anomalies et ses Chrono-Tokens.</li>
       </ul>
       <h2>2. Flux strictement P2P vs. Infrastructure Minimale</h2>
       <table>
         <thead><tr><th>Donnée échangée</th><th>Chemin réseau</th><th>Serveur applicatif impliqué ?</th></tr></thead>
         <tbody>
-          <tr><td>Positions 3D des avatars (<code>pose</code>)</td><td>Navigateur ↔ Navigateur (WebRTC)</td><td><strong>Non (0 %)</strong> — stocké hors React dans <code>livePeerPoses</code></td></tr>
+          <tr><td>Positions 3D des avatars (<code>pose</code>)</td><td>Navigateur ↔ Navigateur (WebRTC)</td><td><strong>Non (0 %)</strong> — stocké dans <code>livePeerPoses</code></td></tr>
           <tr><td>Notes de salle &amp; relevés Surfrider (<code>note</code>)</td><td>Navigateur ↔ Navigateur (WebRTC)</td><td><strong>Non (0 %)</strong> — persisté en IndexedDB</td></tr>
           <tr><td>Duels Casino « Défier P2P » (<code>bluff</code>)</td><td>Navigateur ↔ Navigateur (WebRTC)</td><td><strong>Non (0 %)</strong></td></tr>
           <tr><td>Découverte des pairs (signaling)</td><td>Relais Nostr publics gratuits (<code>damus.io</code>, <code>nos.lol</code>, <code>snort.social</code>)</td><td>Signalisation WebRTC uniquement (aucun relayage de contenu)</td></tr>
@@ -354,8 +413,18 @@ npm install --legacy-peer-deps &amp;&amp; npm run build &amp;&amp; npm run start
       'Permet à Claude, Cursor, ChatGPT ou Copilot d’explorer les 41 Terres, comparer des époques et proposer de nouvelles expositions.',
     metaLeft: '<strong>Endpoint :</strong> <code>https://overfitted-sandy.vercel.app/api/mcp</code>',
     body: `
-      <h2>1. Configuration 1-Page (Claude Desktop / Cursor / VS Code)</h2>
-      <p>Le serveur implémente <code>@modelcontextprotocol/sdk</code> avec <code>WebStandardStreamableHTTPServerTransport</code> sur <code>/api/mcp</code> (vérifiable via <code>GET /api/mcp</code>).</p>
+      <h2>1. Architecture &amp; Workflow d’un appel MCP</h2>
+      <p>Le serveur implémente <code>@modelcontextprotocol/sdk</code> avec <code>WebStandardStreamableHTTPServerTransport</code> sur <code>/api/mcp</code> (vérifiable via <code>GET /api/mcp</code>). Chaque requête suit un pipeline strict de validation et de réponse structurée.</p>
+      <div class="flow">
+        <div class="flow-step"><strong>1. Client IA</strong>Claude, Cursor ou Copilot envoie un appel JSON-RPC vers <code>/api/mcp</code>.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>2. Transport HTTP</strong><code>WebStandardStreamableHTTPServerTransport</code> route vers l'outil MCP.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>3. Validation &amp; Sécurité</strong>Schémas Zod + <code>sanitizeUserText()</code> + porte <code>confirmSubmission</code>.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>4. Catalogue / MongoDB</strong>Lecture des 41 Terres &amp; 123 événements ou écriture en base Atlas.</div>
+      </div>
+      <h2>2. Configuration 1-Clic (Claude Desktop / Cursor / VS Code)</h2>
       <pre>{
   "mcpServers": {
     "chronomusee-2046": {
@@ -363,7 +432,7 @@ npm install --legacy-peer-deps &amp;&amp; npm run build &amp;&amp; npm run start
     }
   }
 }</pre>
-      <h2>2. Les 6 Outils MCP Exposés (<code>src/app/api/mcp/route.ts</code>)</h2>
+      <h2>3. Les 6 Outils MCP Exposés (<code>src/app/api/mcp/route.ts</code>)</h2>
       <table>
         <thead><tr><th>Outil MCP</th><th>Type</th><th>Description &amp; Paramètres</th></tr></thead>
         <tbody>
@@ -375,10 +444,10 @@ npm install --legacy-peer-deps &amp;&amp; npm run build &amp;&amp; npm run start
           <tr><td><code>propose_exhibit</code></td><td><strong>Action (Écriture)</strong></td><td>Soumet une nouvelle invention au musée avec validation Zod et persistance MongoDB Atlas.</td></tr>
         </tbody>
       </table>
-      <h2>3. Sécurité &amp; Exemples de Prompts</h2>
+      <h2>4. Sécurité &amp; Exemples de Prompts</h2>
       <ul>
         <li><strong>Validation stricte Zod :</strong> <code>ProposeExhibitSchema</code> borne l'année (<code>2006–2046</code>), l'aile et les longueurs de texte.</li>
-        <li><strong>Porte de confirmation :</strong> <code>propose_exhibit</code> exige <code>confirmSubmission: true</code> avant toute écriture.</li>
+        <li><strong>Porte de confirmation :</strong> <code>propose_exhibit</code> exige <code>confirmSubmission: true</code> avant toute écriture en base.</li>
         <li><strong>Protection XSS &amp; Prompt Injection :</strong> <code>sanitizeUserText()</code> (<code>src/lib/sanitize.ts</code>) supprime les balises HTML et bloque les motifs d'injection.</li>
       </ul>
       <p><strong>Exemples à tester :</strong> <em>« Compare 2018 et 2042 dans ChronoMusée »</em> · <em>« Propose une exposition pour 2034 sur l'océan et confirme la soumission »</em>.</p>
@@ -392,15 +461,25 @@ npm install --legacy-peer-deps &amp;&amp; npm run build &amp;&amp; npm run start
       'Vérification déterministe des chiffres du musée, rejeu d’anomalies Avant/Après et journal d’audit persisté.',
     metaLeft: '<strong>Code :</strong> <code>src/lib/metrics.ts</code> · <code>DataDetectiveModal.tsx</code>',
     body: `
-      <h2>1. Accès &amp; Formule Déterministe Exacte</h2>
-      <p>Cliquez sur <strong>« AUDIT »</strong> dans la barre de navigation supérieure (ou sur le score d'impact dans les salles 3D) pour ouvrir l'inspecteur <strong>Data Detective</strong>.</p>
+      <h2>1. Workflow d’Audit Data Detective</h2>
+      <div class="flow">
+        <div class="flow-step"><strong>1. Ouverture</strong>Cliquer sur « AUDIT » (barre haute) ou « Vérifier ce chiffre » (barre basse).</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>2. Simulation</strong>Déclencher une anomalie pour comparer la « Référence saine » vs l'« État actuel ».</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>3. Inspection 3D</strong>Cliquer sur « Inspecter en Salle 3D → » pour vérifier l'artefact concerné.</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><strong>4. Décision &amp; Log</strong>Saisir la justification, valider (+20 🪙) et enregistrer dans le journal IndexedDB.</div>
+      </div>
+      <h2>2. Formule Déterministe Exacte</h2>
       <div class="callout">
         <strong>Formule exacte (<code>computeGlobalImpact</code> dans <code>src/lib/metrics.ts</code>) :</strong><br/>
-        <code>Impact Global = Σ round(impactScore × eraMultiplier)</code> avec <code>×1.0</code> (2006–2015), <code>×1.25</code> (2016–2026) et <code>×1.5</code> (2027–2046).
+        <code>Impact Global = Σ round(impactScore × eraMultiplier)</code> avec <code>×1.0</code> (2006–2015), <code>×1.25</code> (2016–2026) et <code>×1.5</code> (2027–2046).<br/>
+        Chaque ligne du tableau expose <code>Année</code>, <code>Artefact</code>, <code>Base × Mult</code> et le total calculé en temps réel avec mise en évidence des lignes corrompues.
       </div>
-      <h2>2. Rejeu d’Anomalies Avant / Après (<code>src/data/detective-anomalies.json</code>)</h2>
+      <h2>3. Rejeu d’Anomalies Avant / Après (<code>src/data/detective-anomalies.json</code>)</h2>
       <table>
-        <thead><tr><th>Anomalie simulable</th><th>Effet sur les données</th><th>Action &amp; Traçabilité</th></tr></thead>
+        <thead><tr><th>Anomalie simulable</th><th>Effet exact sur les données</th><th>Action &amp; Traçabilité</th></tr></thead>
         <tbody>
           <tr>
             <td><strong>Doublon Fusion 2038</strong> (<code>anom-fusion-2038-dup</code>)</td>
@@ -410,7 +489,7 @@ npm install --legacy-peer-deps &amp;&amp; npm run build &amp;&amp; npm run start
           <tr>
             <td><strong>Perte Télémétrie Surfrider 2020</strong> (<code>anom-ocean-2020-null</code>)</td>
             <td>Écrase <code>ex-2020-surfrider</code> à <code>0 pt</code> au lieu de <code>7 200 × 1.25 = 9 000 pts</code>.</td>
-            <td>Décision enregistrée en IndexedDB + bouton <strong>« Inspecter en Salle 3D → »</strong> pour téléporter dans la salle concernée.</td>
+            <td>Décision horodatée (<code>accepted-fix</code> ou <code>flagged</code>) enregistrée en IndexedDB + téléportation 3D directe.</td>
           </tr>
         </tbody>
       </table>
