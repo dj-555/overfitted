@@ -8,6 +8,7 @@ import { getChamberMeta, getEraForYear, getExhibitsForYear } from '@/lib/catalog
 import { earthFragmentShader, earthVertexShader } from '@/shaders/earth.glsl';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { ExhibitPedestal } from './ExhibitPedestal';
+import { CuratorTeacher3D } from './CuratorTeacher3D';
 import { HologramProjector3D } from './HologramProjector3D';
 import { HolographicWallScreen } from './HolographicWallScreen';
 import { PlayerController } from './PlayerController';
@@ -196,6 +197,9 @@ export function WalkableGallery() {
       <fog attach="fog" args={[skyBg, 28, 64]} />
 
       <PlayerController pedestals={pedestals} />
+
+      {/* 3D Articulated Speaking Museum Professor ("Prof. Chronos") Teaching the Class */}
+      <CuratorTeacher3D />
 
       {/* MCU / DC Volumetric 3D Hologram Projector + Auto Narrator */}
       <HologramProjector3D />

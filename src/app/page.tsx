@@ -13,6 +13,7 @@ import { BottomRightAssistantWidget } from '@/components/hud/BottomRightAssistan
 import { PlanetTelemetryCard } from '@/components/hud/PlanetTelemetryCard';
 import { ChronoRingScrubber } from '@/components/hud/ChronoRingScrubber';
 import { ChamberOverlay } from '@/components/hud/ChamberOverlay';
+import { ProfessorLectureDock } from '@/components/hud/ProfessorLectureDock';
 import { Fallback2DView } from '@/components/hud/Fallback2DView';
 import { ExhibitModal } from '@/components/modals/ExhibitModal';
 import { WallMediaModal } from '@/components/modals/WallMediaModal';
@@ -99,6 +100,7 @@ export default function HomePage() {
       <PlanetTelemetryCard />
       <ChronoRingScrubber />
       <ChamberOverlay />
+      <ProfessorLectureDock />
       <TransitionOverlay />
       <BottomRightAssistantWidget />
 

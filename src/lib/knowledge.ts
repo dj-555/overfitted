@@ -1,4 +1,4 @@
-import { getChamberMeta } from '@/lib/catalog';
+import { getChamberMeta, getVerifiedMediaForRoom } from '@/lib/catalog';
 import { getMongoClient } from '@/lib/mongodb';
 import type { EnrichedMedia, KnowledgePayload, LiveTelemetryBadge } from '@/types/knowledge';
 import type { WingType } from '@/types/museum';
@@ -262,7 +262,7 @@ export async function getEnrichedKnowledge(
   wing: WingType = 'main'
 ): Promise<KnowledgePayload> {
   const safeYear = Math.min(2046, Math.max(2006, Math.round(year)));
-  const cacheKey = `v6-${wing}-${safeYear}`;
+  const cacheKey = `v7-${wing}-${safeYear}`;
 
   const mem = memoryCache.get(cacheKey);
   if (mem && mem.expiresAt > Date.now()) {
@@ -316,36 +316,13 @@ export async function getEnrichedKnowledge(
     media.push(item);
   };
 
+  // Lead with HTTP-200 verified referenced NASA & Wikipedia web photographs so zero slots ever hang or fail!
+  const verifiedRoomMedia = getVerifiedMediaForRoom(safeYear, wing);
+  verifiedRoomMedia.forEach(pushUnique);
   pushUnique(wikiFr);
   nasaList.forEach(pushUnique);
   commonsList.forEach(pushUnique);
   pushUnique(wikiEn);
-
-  // Ensure every room always has 4 rich visual artworks (generate photorealistic concept art for future/missing slots)
-  const fallbackPrompts = [
-    `${meta.nasaQuery} museum archival photography cinematic ultra detailed`,
-    `futuristic ${meta.breakthrough} year ${safeYear} architectural scientific photography 8k`,
-    `humanity achievement ${meta.wikiTopic.replace(/_/g, ' ')} documentary photo high resolution`,
-    `earth biosphere observatory ${safeYear} ${meta.nasaQuery} realistic`,
-  ];
-
-  let genIdx = 0;
-  while (media.length < 4 && genIdx < fallbackPrompts.length) {
-    const prompt = encodeURIComponent(fallbackPrompts[genIdx]);
-    const seed = safeYear * 10 + genIdx;
-    media.push({
-      id: `gen-${safeYear}-${genIdx}`,
-      title:
-        genIdx === 0
-          ? meta.planetName
-          : `${meta.breakthrough.slice(0, 46)} (${safeYear})`,
-      description: `Reconstitution visuelle haute définition consacrée à la percée de ${safeYear} : ${meta.breakthrough}.`,
-      imageUrl: `https://image.pollinations.ai/prompt/${prompt}?width=960&height=640&nologo=true&seed=${seed}`,
-      sourceName: safeYear >= 2027 ? 'Groq-2046' : 'Archive',
-      year: safeYear,
-    });
-    genIdx++;
-  }
 
   const payload: KnowledgePayload = {
     year: safeYear,

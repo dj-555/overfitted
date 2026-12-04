@@ -6,6 +6,7 @@ import { narratorEngine } from '@/lib/narrator';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { MuseumSafeImage } from '@/components/ui/museum-safe-image';
+import { ProfessorAvatar } from '@/components/ui/professor-avatar';
 
 export function WallMediaModal() {
   const selectedWallMedia = useMuseumStore((s) => s.selectedWallMedia);
@@ -78,29 +79,32 @@ export function WallMediaModal() {
         )}
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#c59b45]/35 pt-4">
-          <button
-            type="button"
-            onClick={() => {
-              if (isSpeaking) {
-                narratorEngine.stop();
-              } else {
-                void narratorEngine.narrateYearOrExhibit({
-                  year: selectedWallMedia.year,
-                  title: selectedWallMedia.title,
-                  summary: selectedWallMedia.description,
-                  aiSynthesis: activeKnowledge?.aiSynthesis,
-                });
-              }
-            }}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold shadow-sm transition ${
-              isSpeaking
-                ? 'bg-[#991b1b] text-white hover:bg-[#7f1d1d]'
-                : 'bg-[#1c1613] text-[#fef3c7] hover:bg-[#2c221d]'
-            }`}
-          >
-            {isSpeaking ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-            {isSpeaking ? 'Arrêter la narration' : 'Écouter la narration IA'}
-          </button>
+          <div className="flex items-center gap-3">
+            <ProfessorAvatar size={42} />
+            <button
+              type="button"
+              onClick={() => {
+                if (isSpeaking) {
+                  narratorEngine.stop();
+                } else {
+                  void narratorEngine.narrateYearOrExhibit({
+                    year: selectedWallMedia.year,
+                    title: selectedWallMedia.title,
+                    summary: selectedWallMedia.description,
+                    aiSynthesis: activeKnowledge?.aiSynthesis,
+                  });
+                }
+              }}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold shadow-sm transition ${
+                isSpeaking
+                  ? 'bg-[#991b1b] text-white hover:bg-[#7f1d1d]'
+                  : 'bg-[#1c1613] text-[#fef3c7] hover:bg-[#2c221d]'
+              }`}
+            >
+              {isSpeaking ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+              {isSpeaking ? 'Arrêter le Professeur' : 'Écouter Prof. Chronos'}
+            </button>
+          </div>
 
           {selectedWallMedia.sourceUrl && (
             <a

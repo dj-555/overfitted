@@ -1,5 +1,10 @@
 import { create } from 'zustand';
-import { SEED_EXHIBITS, MATRIX_GLITCHES, getExhibitsForYear } from '@/lib/catalog';
+import {
+  SEED_EXHIBITS,
+  MATRIX_GLITCHES,
+  getExhibitsForYear,
+  getInstantKnowledge,
+} from '@/lib/catalog';
 import { loadPersistedState, savePersistedKey } from '@/lib/idb';
 import { p2pManager, type BluffChallengePayload } from '@/lib/p2p';
 import { soundEngine } from '@/lib/audio';
@@ -146,7 +151,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
   visitedYears: [2026],
   collectedExhibitIds: [],
 
-  activeKnowledge: null,
+  activeKnowledge: getInstantKnowledge(2026, 'main'),
   loadingKnowledge: false,
   autoNarrate: false,
 
@@ -380,9 +385,9 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
         title: ex.title,
         subtitle: ex.subtitle,
         description: ex.summary,
-        imageUrl: leadImg?.imageUrl,
-        sourceName: leadImg?.sourceName ?? 'Archive ChronoMusée',
-        sourceUrl: leadImg?.sourceUrl,
+        imageUrl: ex.imageUrl ?? leadImg?.imageUrl,
+        sourceName: ex.sourceName ?? leadImg?.sourceName ?? 'NASA',
+        sourceUrl: ex.sourceUrl ?? leadImg?.sourceUrl,
         exhibitId: ex.id,
       };
       get().projectHologram(holo);
@@ -480,21 +485,29 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
   },
 
   fetchKnowledge: async (year, wing) => {
-    const key = `${wing}-${year}`;
+    const key = `v7-${wing}-${year}`;
     const cached = clientKnowledgeCache.get(key);
     if (cached) {
       set({ activeKnowledge: cached, loadingKnowledge: false });
       return;
     }
-    set({ loadingKnowledge: true });
+    // Pre-populate 4 HTTP-200 verified referenced web photos immediately in 0ms!
+    const instant = getInstantKnowledge(year, wing);
+    set({ activeKnowledge: instant, loadingKnowledge: true });
     try {
       const res = await fetch(`/api/knowledge?year=${year}&wing=${wing}`);
       if (!res.ok) throw new Error('Failed');
       const payload = (await res.json()) as KnowledgePayload;
-      clientKnowledgeCache.set(key, payload);
-      set({ activeKnowledge: payload, loadingKnowledge: false });
+      const merged: KnowledgePayload = {
+        ...payload,
+        media: payload.media && payload.media.length >= 4 ? payload.media : instant.media,
+        aiSynthesis: payload.aiSynthesis || instant.aiSynthesis,
+      };
+      clientKnowledgeCache.set(key, merged);
+      set({ activeKnowledge: merged, loadingKnowledge: false });
     } catch {
-      set({ loadingKnowledge: false });
+      clientKnowledgeCache.set(key, instant);
+      set({ activeKnowledge: instant, loadingKnowledge: false });
     }
   },
 

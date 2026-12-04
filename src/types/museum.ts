@@ -35,6 +35,7 @@ export interface ExhibitArtifact {
   glitchId?: string;
   imageUrl?: string;
   sourceName?: string;
+  sourceUrl?: string;
 }
 
 export interface YearChamberMeta {

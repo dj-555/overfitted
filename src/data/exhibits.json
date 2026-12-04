@@ -8,10 +8,17 @@
     "subtitle": "Calcul élastique & standards ouverts",
     "summary": "En 2006, la démocratisation du stockage distribué et des API publiques pose les fondations d'une intelligence collective planétaire.",
     "impactScore": 4200,
-    "eraMultiplier": 1.0,
+    "eraMultiplier": 1,
     "shape": "icosahedron",
     "accentColor": "#38BDF8",
-    "tags": ["cloud", "open-web", "infrastructure"]
+    "tags": [
+      "cloud",
+      "open-web",
+      "infrastructure"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Cloud_computing.svg/330px-Cloud_computing.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Cloud_computing"
   },
   {
     "id": "ex-2008-ledger",
@@ -22,10 +29,17 @@
     "subtitle": "Confiance mathématique sans tiers central",
     "summary": "La publication des premiers protocoles de consensus décentralisé inspire plus tard les réseaux citoyens résilients post-2030.",
     "impactScore": 4600,
-    "eraMultiplier": 1.0,
+    "eraMultiplier": 1,
     "shape": "prism",
     "accentColor": "#38BDF8",
-    "tags": ["cryptographie", "décentralisation", "p2p"]
+    "tags": [
+      "cryptographie",
+      "décentralisation",
+      "p2p"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/LHC.svg/330px-LHC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Large_Hadron_Collider"
   },
   {
     "id": "ex-2010-foldit",
@@ -36,10 +50,17 @@
     "subtitle": "Quand le jeu vidéo accélère la biologie",
     "summary": "Des milliers de joueurs résolvent en quelques semaines une structure enzymatique rétrovirale jusque-là hors de portée des supercalculateurs.",
     "impactScore": 5400,
-    "eraMultiplier": 1.0,
+    "eraMultiplier": 1,
     "shape": "helix",
     "accentColor": "#38BDF8",
-    "tags": ["biologie", "science-citoyenne", "jeu"]
+    "tags": [
+      "biologie",
+      "science-citoyenne",
+      "jeu"
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Foldit_icon.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Foldit"
   },
   {
     "id": "ex-2012-deeplearn",
@@ -50,10 +71,17 @@
     "subtitle": "Vision par ordinateur & GPU",
     "summary": "Le basculement vers l'apprentissage profond sur GPU ouvre la voie au diagnostic médical assisté et à la robotique autonome.",
     "impactScore": 5800,
-    "eraMultiplier": 1.0,
+    "eraMultiplier": 1,
     "shape": "octahedron",
     "accentColor": "#38BDF8",
-    "tags": ["ia", "gpu", "vision"]
+    "tags": [
+      "ia",
+      "gpu",
+      "vision"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Candidate_Higgs_Events_in_ATLAS_and_CMS.png/330px-Candidate_Higgs_Events_in_ATLAS_and_CMS.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Higgs_boson"
   },
   {
     "id": "ex-2015-climate",
@@ -64,10 +92,17 @@
     "subtitle": "Mesurer la Terre en temps réel",
     "summary": "L'alliance de traités climatiques mondiaux et de constellations de micro-satellites rend chaque tonne de carbone traçable.",
     "impactScore": 6100,
-    "eraMultiplier": 1.0,
+    "eraMultiplier": 1,
     "shape": "torusKnot",
     "accentColor": "#F59E0B",
-    "tags": ["climat", "satellites", "données"]
+    "tags": [
+      "climat",
+      "satellites",
+      "données"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Warped_Space_and_Time_Around_Colliding_Black_Holes_%28Courtesy_Caltech-MIT-LIGO_Laboratory%2C_produced_by_SXS_project%29.webm/330px-Warped_Space_and_Time_Around_Colliding_Black_Holes_%28Courtesy_Caltech-MIT-LIGO_Laboratory%2C_produced_by_SXS_project%29.webm.jpg",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Gravitational_wave"
   },
   {
     "id": "ex-2018-namib-capsule",
@@ -81,7 +116,14 @@
     "eraMultiplier": 1.25,
     "shape": "octahedron",
     "accentColor": "#F59E0B",
-    "tags": ["explorateur", "namib", "survie"]
+    "tags": [
+      "explorateur",
+      "namib",
+      "survie"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Namib_desert_MODIS.jpg/330px-Namib_desert_MODIS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Namib"
   },
   {
     "id": "ex-2018-rover",
@@ -95,8 +137,15 @@
     "eraMultiplier": 1.25,
     "shape": "prism",
     "accentColor": "#F59E0B",
-    "tags": ["robot", "télémétrie", "explorateur"],
-    "glitchId": "glitch-2018-mirror"
+    "tags": [
+      "robot",
+      "télémétrie",
+      "explorateur"
+    ],
+    "glitchId": "glitch-2018-mirror",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Sossusvlei.jpg/330px-Sossusvlei.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sossusvlei"
   },
   {
     "id": "ex-2020-covid-mrna",
@@ -110,7 +159,16 @@
     "eraMultiplier": 1.25,
     "shape": "helix",
     "accentColor": "#06B6D4",
-    "tags": ["covid-19", "coronavirus", "arn-messager", "santé-mondiale", "science-ouverte"]
+    "tags": [
+      "covid-19",
+      "coronavirus",
+      "arn-messager",
+      "santé-mondiale",
+      "science-ouverte"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Covid-19_SP_-_UTI_V._Nova_Cachoeirinha.jpg/330px-Covid-19_SP_-_UTI_V._Nova_Cachoeirinha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/COVID-19_pandemic"
   },
   {
     "id": "ex-2020-surfrider",
@@ -124,7 +182,14 @@
     "eraMultiplier": 1.25,
     "shape": "torusKnot",
     "accentColor": "#06B6D4",
-    "tags": ["océan", "surfrider", "météo"]
+    "tags": [
+      "océan",
+      "surfrider",
+      "météo"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Porto_Covo_Outubro_2014-3.jpg/330px-Porto_Covo_Outubro_2014-3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Wind_wave"
   },
   {
     "id": "ex-2020-pollution-log",
@@ -138,7 +203,14 @@
     "eraMultiplier": 1.25,
     "shape": "helix",
     "accentColor": "#06B6D4",
-    "tags": ["écologie", "citoyen", "littoral"]
+    "tags": [
+      "écologie",
+      "citoyen",
+      "littoral"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Biarritz%E2%80%94View_from_Esplanade_Elisabeth_II.jpg/330px-Biarritz%E2%80%94View_from_Esplanade_Elisabeth_II.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Biarritz"
   },
   {
     "id": "ex-2022-jwst",
@@ -152,7 +224,14 @@
     "eraMultiplier": 1.25,
     "shape": "icosahedron",
     "accentColor": "#A855F7",
-    "tags": ["espace", "astronomie", "jwst"]
+    "tags": [
+      "espace",
+      "astronomie",
+      "jwst"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/JWST_spacecraft_model_3.png/330px-JWST_spacecraft_model_3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
   },
   {
     "id": "ex-2026-prompt",
@@ -166,8 +245,15 @@
     "eraMultiplier": 1.25,
     "shape": "torusKnot",
     "accentColor": "#22D3EE",
-    "tags": ["nuit-de-linfo", "p2p", "ia"],
-    "glitchId": "glitch-2026-contradiction"
+    "tags": [
+      "nuit-de-linfo",
+      "p2p",
+      "ia"
+    ],
+    "glitchId": "glitch-2026-contradiction",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Earthset_%28art002e009288%29.jpg/330px-Earthset_%28art002e009288%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Artemis_II"
   },
   {
     "id": "ex-2030-microgrid",
@@ -181,7 +267,14 @@
     "eraMultiplier": 1.5,
     "shape": "prism",
     "accentColor": "#10B981",
-    "tags": ["énergie", "solaire", "résilience"]
+    "tags": [
+      "énergie",
+      "solaire",
+      "résilience"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Electrical_and_Mechanical_Services_Department_Headquarters_Photovoltaics.jpg/330px-Electrical_and_Mechanical_Services_Department_Headquarters_Photovoltaics.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Solar_power"
   },
   {
     "id": "ex-2035-desal",
@@ -195,8 +288,15 @@
     "eraMultiplier": 1.5,
     "shape": "helix",
     "accentColor": "#10B981",
-    "tags": ["eau", "biomimétisme", "océan"],
-    "glitchId": "glitch-2035-anachronism"
+    "tags": [
+      "eau",
+      "biomimétisme",
+      "océan"
+    ],
+    "glitchId": "glitch-2035-anachronism",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Reverse_osmosis_desalination_plant.JPG/330px-Reverse_osmosis_desalination_plant.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Desalination"
   },
   {
     "id": "ex-2038-tokamak",
@@ -210,7 +310,14 @@
     "eraMultiplier": 1.5,
     "shape": "torusKnot",
     "accentColor": "#10B981",
-    "tags": ["fusion", "énergie", "physique"]
+    "tags": [
+      "fusion",
+      "énergie",
+      "physique"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/EAST_Tokamak_plasma_image3.jpg/330px-EAST_Tokamak_plasma_image3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Fusion_power"
   },
   {
     "id": "ex-2042-lunar",
@@ -224,7 +331,14 @@
     "eraMultiplier": 1.5,
     "shape": "octahedron",
     "accentColor": "#E879F9",
-    "tags": ["lune", "habitat", "explorateur"]
+    "tags": [
+      "lune",
+      "habitat",
+      "explorateur"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Mooncolony.jpg/330px-Mooncolony.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Colonization_of_the_Moon"
   },
   {
     "id": "ex-2046-gargantua",
@@ -239,6 +353,13 @@
     "shape": "icosahedron",
     "accentColor": "#E879F9",
     "vipLocked": true,
-    "tags": ["2046", "vip", "gargantua"]
+    "tags": [
+      "2046",
+      "vip",
+      "gargantua"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Black_hole_-_Messier_87.jpg/330px-Black_hole_-_Messier_87.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Supermassive_black_hole"
   }
 ]

@@ -15,6 +15,7 @@ import {
 import { narratorEngine } from '@/lib/narrator';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { MuseumSafeImage } from '@/components/ui/museum-safe-image';
+import { ProfessorAvatar } from '@/components/ui/professor-avatar';
 
 /**
  * High-Contrast Curatorial 3D Hologram Projector inside the Sunlit Museum Gallery.
@@ -209,11 +210,12 @@ export function HologramProjector3D() {
               {/* Top Curatorial Header Bar */}
               <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-2.5">
                 <div className="flex flex-wrap items-center gap-2">
+                  <ProfessorAvatar size={34} />
                   <span className="rounded-full border border-amber-300/50 bg-amber-400/20 px-2.5 py-0.5 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-amber-200">
-                    Projection 3D · {activeHologram.year}
+                    Cours 3D · {activeHologram.year}
                   </span>
                   <span className="rounded-full border border-cyan-300/40 bg-cyan-400/15 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold uppercase text-cyan-200">
-                    Source : {activeHologram.sourceName}
+                    Réf : {activeHologram.sourceName}
                   </span>
                   {speaking && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-emerald-200">
@@ -228,7 +230,7 @@ export function HologramProjector3D() {
                           style={{ animationDelay: '0.3s' }}
                         />
                       </span>
-                      Narrateur IA actif
+                      Prof. Chronos enseigne en 3D
                     </span>
                   )}
                 </div>
