@@ -1,3 +1,5 @@
+import { soundEngine } from '@/lib/audio';
+
 export interface NarratorState {
   speaking: boolean;
   text: string | null;
@@ -89,6 +91,7 @@ class NarratorVoiceEngine {
 
     window.speechSynthesis.cancel();
     this.clearTicker();
+    soundEngine.pauseForVoice();
 
     const utter = new SpeechSynthesisUtterance(clean);
     utter.lang = 'fr-FR';
@@ -127,6 +130,7 @@ class NarratorVoiceEngine {
       this.currentExcerpt = null;
       this.energy = 0;
       this.clearTicker();
+      soundEngine.resumeAfterVoice();
       this.notify();
     };
 
@@ -136,6 +140,7 @@ class NarratorVoiceEngine {
       this.currentExcerpt = null;
       this.energy = 0;
       this.clearTicker();
+      soundEngine.resumeAfterVoice();
       this.notify();
     };
 
@@ -151,6 +156,7 @@ class NarratorVoiceEngine {
     this.currentText = null;
     this.currentExcerpt = null;
     this.energy = 0;
+    soundEngine.resumeAfterVoice();
     this.notify();
   }
 

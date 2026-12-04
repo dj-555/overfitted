@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useEffect } from 'react';
 import { getChamberMeta } from '@/lib/catalog';
 import { narratorEngine } from '@/lib/narrator';
+import { soundEngine } from '@/lib/audio';
 import { p2pManager } from '@/lib/p2p';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { TopTelemetryBar } from '@/components/hud/TopTelemetryBar';
@@ -46,6 +47,15 @@ export default function HomePage() {
 
   useEffect(() => {
     void hydrate();
+    const unlock = () => {
+      soundEngine.unlockAndStart();
+    };
+    window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('keydown', unlock, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
   }, [hydrate]);
 
   // Trigger automatic voice narration when entering a gallery if autoNarrate is enabled

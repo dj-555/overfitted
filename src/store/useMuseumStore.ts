@@ -167,7 +167,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
 
   lowGpuMode: false,
   fallback2D: false,
-  audioEnabled: false,
+  audioEnabled: true,
 
   chronoTokens: 100,
   winStreak: 0,

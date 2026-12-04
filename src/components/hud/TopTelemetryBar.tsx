@@ -92,6 +92,16 @@ export function TopTelemetryBar() {
           </button>
           <button
             type="button"
+            onClick={toggleAudio}
+            className={`rounded-full p-2 transition ${
+              audioEnabled ? 'bg-amber-100 text-amber-900' : 'hover:bg-slate-100'
+            }`}
+            title={audioEnabled ? 'Couper la musique' : 'Activer la musique'}
+          >
+            {audioEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+          </button>
+          <button
+            type="button"
             onClick={toggleLowGpu}
             className={`rounded-full p-2 transition ${
               lowGpuMode ? 'bg-amber-200 text-slate-950' : 'hover:bg-slate-100'

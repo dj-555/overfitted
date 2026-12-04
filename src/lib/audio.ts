@@ -1,9 +1,8 @@
 class SoundEngine {
   private ctx: AudioContext | null = null;
-  private droneOsc1: OscillatorNode | null = null;
-  private droneOsc2: OscillatorNode | null = null;
-  private droneGain: GainNode | null = null;
-  private enabled = false;
+  private soundtrack: HTMLAudioElement | null = null;
+  private enabled = true;
+  private voiceActive = false;
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -20,61 +19,72 @@ class SoundEngine {
     return this.ctx;
   }
 
+  private ensureSoundtrack(): HTMLAudioElement | null {
+    if (typeof window === 'undefined') return null;
+    if (!this.soundtrack) {
+      const audio = new Audio('/audio/soundtrack.aac');
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.volume = 0.42;
+      this.soundtrack = audio;
+    }
+    return this.soundtrack;
+  }
+
+  public isEnabled(): boolean {
+    return this.enabled;
+  }
+
   public setEnabled(on: boolean) {
     this.enabled = on;
-    if (on) {
-      this.startDrone();
+    if (on && !this.voiceActive) {
+      this.startSoundtrack();
     } else {
-      this.stopDrone();
+      this.pauseSoundtrack();
     }
   }
 
-  public startDrone() {
-    if (!this.enabled) return;
-    const ctx = this.ensureContext();
-    if (!ctx || this.droneOsc1) return;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 180;
-
-    const gain = ctx.createGain();
-    gain.gain.value = 0.04;
-
-    const osc1 = ctx.createOscillator();
-    osc1.type = 'sine';
-    osc1.frequency.value = 55;
-
-    const osc2 = ctx.createOscillator();
-    osc2.type = 'triangle';
-    osc2.frequency.value = 82.5;
-
-    osc1.connect(filter);
-    osc2.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc1.start();
-    osc2.start();
-
-    this.droneOsc1 = osc1;
-    this.droneOsc2 = osc2;
-    this.droneGain = gain;
+  /**
+   * Called on first user pointer/keyboard gesture so browser autoplay policy allows playback.
+   */
+  public unlockAndStart() {
+    if (!this.enabled || this.voiceActive) return;
+    this.startSoundtrack();
   }
 
-  public stopDrone() {
-    try {
-      this.droneOsc1?.stop();
-      this.droneOsc2?.stop();
-      this.droneOsc1?.disconnect();
-      this.droneOsc2?.disconnect();
-      this.droneGain?.disconnect();
-    } catch {
-      // Ignore already stopped
+  public startSoundtrack() {
+    if (!this.enabled || this.voiceActive) return;
+    const track = this.ensureSoundtrack();
+    if (!track) return;
+    if (track.paused) {
+      void track.play().catch(() => {
+        // Browser will allow playback on next user gesture
+      });
     }
-    this.droneOsc1 = null;
-    this.droneOsc2 = null;
-    this.droneGain = null;
+  }
+
+  public pauseSoundtrack() {
+    if (this.soundtrack && !this.soundtrack.paused) {
+      this.soundtrack.pause();
+    }
+  }
+
+  /**
+   * Stops the soundtrack immediately when Prof. Chronos starts speaking.
+   */
+  public pauseForVoice() {
+    this.voiceActive = true;
+    this.pauseSoundtrack();
+  }
+
+  /**
+   * Resumes the looped soundtrack when Prof. Chronos finishes or stops speaking.
+   */
+  public resumeAfterVoice() {
+    this.voiceActive = false;
+    if (this.enabled) {
+      this.startSoundtrack();
+    }
   }
 
   public playWarp() {
@@ -117,7 +127,7 @@ class SoundEngine {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(1800, now);
     osc.frequency.exponentialRampToValueAtTime(900, now + 0.06);
-    gain.gain.setValueAtTime(0.07, now);
+    gain.gain.setValueAtTime(0.05, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
     osc.connect(gain);
     gain.connect(ctx.destination);
