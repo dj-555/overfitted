@@ -524,7 +524,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
     const events = getHistoryEventsForYear(activeYear);
     const ev = events.find((e) => e.slot === slot) ?? events[0];
     if (!ev) return;
-    const wallZ = [6.4, 0.0, -6.4][slot - 1] ?? 0;
+    const wallZ = [7.2, 0.0, -7.2][slot - 1] ?? 0;
     get().markEventRead(ev.id);
     set({ activeHistorySlot: slot, teleportSpot: [-5.2, 0, wallZ] });
     get().projectHologram({

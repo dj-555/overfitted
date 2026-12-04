@@ -101,7 +101,7 @@ export function CuratorTeacher3D() {
 
     // Smoothly walk Prof. Chronos beside the selected Wall Frame or 3D Projection Board when teaching
     if (rootRef.current) {
-      const slotZ = activeHistorySlot ? ([6.4, 0.0, -6.4][activeHistorySlot - 1] ?? -3.65) : -3.65;
+      const slotZ = activeHistorySlot ? ([7.2, 0.0, -7.2][activeHistorySlot - 1] ?? -3.65) : -3.65;
       const targetX = activeHistorySlot ? -6.6 : activeHologram ? -3.45 : -2.65;
       const targetZ = activeHistorySlot ? slotZ - 1.25 : activeHologram ? -3.65 : -5.6;
       rootRef.current.position.x = THREE.MathUtils.lerp(

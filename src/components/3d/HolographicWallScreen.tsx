@@ -181,17 +181,19 @@ export function HolographicWallScreen({
     drawPhoto(null);
 
     let cancelled = false;
-    const directUrl = getDisplayImageUrl(media.imageUrl);
+    // Use same-origin /api/image-proxy first for WebGL CanvasTexture so browser non-CORS cache never taints it!
     const proxyUrl = getProxyImageUrl(media.imageUrl);
+    const directUrl = getDisplayImageUrl(media.imageUrl);
+    const primaryUrl = proxyUrl || directUrl;
 
-    if (directUrl) {
+    if (primaryUrl) {
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => {
         if (!cancelled) drawPhoto(img);
       };
       img.onerror = () => {
-        if (cancelled || !proxyUrl || proxyUrl === directUrl) {
+        if (cancelled || !directUrl || directUrl === primaryUrl) {
           if (!cancelled) drawPhoto(null);
           return;
         }
@@ -203,9 +205,9 @@ export function HolographicWallScreen({
         fallbackImg.onerror = () => {
           if (!cancelled) drawPhoto(null);
         };
-        fallbackImg.src = proxyUrl;
+        fallbackImg.src = directUrl;
       };
-      img.src = directUrl;
+      img.src = primaryUrl;
     }
 
     return () => {
@@ -266,9 +268,9 @@ export function HolographicWallScreen({
       <mesh position={[0, 0.35, 0.035]} scale={hovered ? 1.015 : 1.0}>
         <planeGeometry args={[3.52, 2.62]} />
         {photoTex ? (
-          <meshBasicMaterial map={photoTex} toneMapped={false} />
+          <meshBasicMaterial key={photoTex.uuid} map={photoTex} toneMapped={false} />
         ) : (
-          <meshBasicMaterial color="#1e293b" />
+          <meshBasicMaterial key="loading" color="#2b2118" />
         )}
       </mesh>
 

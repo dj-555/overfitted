@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, MeshReflectorMaterial } from '@react-three/drei';
+import { Html, MeshReflectorMaterial, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 import { getChamberMeta, getEraForYear, getExhibitsForYear } from '@/lib/catalog';
 import { earthFragmentShader, earthVertexShader } from '@/shaders/earth.glsl';
@@ -117,6 +117,7 @@ export function WalkableGallery() {
   const centerGlobeRef = useRef<THREE.Mesh>(null);
   const globeMatRef = useRef<THREE.ShaderMaterial>(null);
   const roverRef = useRef<THREE.Mesh>(null);
+  const cosmosRef = useRef<THREE.Group>(null);
 
   const marbleTex = useMemo(() => createMarbleFloorTexture(), []);
 
@@ -160,10 +161,10 @@ export function WalkableGallery() {
     [wing, era.eraIndex, activeYear]
   );
 
-  // 3 Grand Framed Artworks along the Left Gallery Wall (Les 3 Grands Événements de l'année)
+  // 3 Grand Framed Artworks centered cleanly inside the 3 bays between the fluted columns
   const wallExhibits = useMemo(() => {
     const mediaList = activeKnowledge?.media ?? [];
-    const leftZ = [6.4, 0.0, -6.4];
+    const leftZ = [7.2, 0.0, -7.2];
     return mediaList.slice(0, 3).map((m, i) => ({
       media: m,
       position: [-9.78, 3.25, leftZ[i]] as [number, number, number],
@@ -186,6 +187,9 @@ export function WalkableGallery() {
       roverRef.current.position.z = -11.5 + Math.sin(t * 0.5) * 1.8;
       roverRef.current.rotation.y = -t * 0.5;
     }
+    if (cosmosRef.current) {
+      cosmosRef.current.rotation.y = t * 0.018;
+    }
   });
 
   const skyBg =
@@ -194,7 +198,63 @@ export function WalkableGallery() {
   return (
     <group>
       <color attach="background" args={[skyBg]} />
-      <fog attach="fog" args={[skyBg, 28, 64]} />
+      <fog attach="fog" args={[skyBg, 42, 145]} />
+
+      {/* Outer Deep-Space Panorama Visible Through the Right Museum Windows & Skylight */}
+      <group ref={cosmosRef} position={[12, 4, 0]}>
+        {/* Deep Space Dome Surrounding the Exterior of the Gallery */}
+        <mesh>
+          <sphereGeometry args={[95, 40, 40]} />
+          <meshBasicMaterial color="#040816" side={THREE.BackSide} fog={false} />
+        </mesh>
+
+        {/* Dense Starfield Visible Through Windows & Atrium Skylight */}
+        <Stars radius={58} depth={28} count={3600} factor={4.5} saturation={0.35} fade={false} speed={0.4} />
+
+        {/* Distant Gargantua-Style Golden-Orange Black Hole & Accretion Ring */}
+        <group position={[38, 12, -14]} rotation={[0.35, -0.6, 0.2]}>
+          <mesh>
+            <sphereGeometry args={[3.4, 32, 32]} />
+            <meshBasicMaterial color="#020308" fog={false} />
+          </mesh>
+          <mesh rotation={[Math.PI / 2.2, 0, 0]}>
+            <torusGeometry args={[6.2, 0.42, 16, 64]} />
+            <meshBasicMaterial color="#f59e0b" fog={false} />
+          </mesh>
+          <mesh rotation={[Math.PI / 2.2, 0, 0]}>
+            <torusGeometry args={[7.8, 0.18, 12, 64]} />
+            <meshBasicMaterial color="#fde68a" transparent opacity={0.7} fog={false} />
+          </mesh>
+        </group>
+
+        {/* Orbiting Blue-Green Sister Earth Visible Right Outside the Middle Window */}
+        <group position={[22, 4.8, 2.5]}>
+          <mesh>
+            <sphereGeometry args={[2.3, 32, 32]} />
+            <meshStandardMaterial
+              color="#2563eb"
+              emissive="#0ea5e9"
+              emissiveIntensity={0.45}
+              roughness={0.4}
+              fog={false}
+            />
+          </mesh>
+          <mesh rotation={[Math.PI / 2.5, 0.25, 0]}>
+            <torusGeometry args={[3.4, 0.08, 12, 48]} />
+            <meshBasicMaterial color="#7dd3fc" transparent opacity={0.75} fog={false} />
+          </mesh>
+        </group>
+
+        {/* Distant Amber Desert Planet (Namib) & Violet Horizon World */}
+        <mesh position={[28, 8.2, 18]}>
+          <sphereGeometry args={[1.65, 28, 28]} />
+          <meshStandardMaterial color="#d97706" emissive="#b45309" emissiveIntensity={0.4} fog={false} />
+        </mesh>
+        <mesh position={[25, 10.5, -24]}>
+          <sphereGeometry args={[1.9, 28, 28]} />
+          <meshStandardMaterial color="#8b5cf6" emissive="#6d28d9" emissiveIntensity={0.45} fog={false} />
+        </mesh>
+      </group>
 
       <PlayerController pedestals={pedestals} />
 
@@ -278,8 +338,8 @@ export function WalkableGallery() {
         <meshStandardMaterial color="#d4af37" metalness={0.8} roughness={0.28} />
       </mesh>
 
-      {/* Classical Fluted Columns with Brushed-Gold Capitals along Left & Right Walls */}
-      {[-11.2, -5.8, -0.2, 5.4, 11.0].map((zPos, i) => (
+      {/* Classical Fluted Columns with Brushed-Gold Capitals framing each painting bay */}
+      {[-10.8, -3.6, 3.6, 10.8].map((zPos, i) => (
         <group key={i} position={[-9.55, 0, zPos]}>
           <mesh position={[0, 4.2, 0]} castShadow receiveShadow>
             <cylinderGeometry args={[0.32, 0.36, 8.0, 24]} />
@@ -376,8 +436,8 @@ export function WalkableGallery() {
         </group>
       ))}
 
-      {/* Crimson Velvet Museum Stanchion Ropes ("Cordons de Musée") Protecting Left Wall Paintings */}
-      {[-10.2, -5.6, -0.2, 5.4, 10.6].map((zPost, idx) => (
+      {/* Crimson Velvet Museum Stanchion Ropes ("Cordons de Musée") aligned with Column Bays */}
+      {[-10.8, -3.6, 3.6, 10.8].map((zPost, idx) => (
         <group key={idx} position={[-8.3, 0, zPost]}>
           {/* Brass Post */}
           <mesh position={[0, 0.48, 0]} castShadow>
@@ -393,9 +453,9 @@ export function WalkableGallery() {
             <meshStandardMaterial color="#fbbf24" metalness={0.95} roughness={0.15} />
           </mesh>
           {/* Crimson Velvet Rope segment to next post */}
-          {idx < 4 && (
-            <mesh position={[0, 0.78, 2.55]} rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.024, 0.024, 5.1, 12]} />
+          {idx < 3 && (
+            <mesh position={[0, 0.78, 3.6]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.024, 0.024, 7.2, 12]} />
               <meshStandardMaterial color="#991b1b" roughness={0.75} />
             </mesh>
           )}
