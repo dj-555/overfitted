@@ -137,8 +137,12 @@ export function EditorialGridOverlay() {
           </div>
         </div>
 
-        {/* Bottom-Right: Delta Cafés Asymmetric 2x2 Bento Card Cluster */}
-        <div className="pointer-events-auto hidden w-full max-w-md flex-col gap-2.5 sm:flex lg:mr-14">
+        {/* Top-Right Under Navbar: Delta Cafés Asymmetric 2x2 Bento Card Cluster */}
+        <div
+          className={`pointer-events-auto fixed right-5 top-24 z-20 hidden w-full max-w-[390px] flex-col gap-2.5 transition-all duration-500 ease-out sm:right-8 lg:flex ${
+            isExploring ? '-translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
+          }`}
+        >
           <div className="grid grid-cols-2 gap-2.5">
             <div className="flex flex-col gap-2.5">
               {/* Top Pill Link */}
@@ -158,10 +162,10 @@ export function EditorialGridOverlay() {
                 className="group relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#120b0a]/85 p-3.5 text-left backdrop-blur-xl transition hover:border-amber-300/60"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-tech text-[10px] text-amber-300">
+                  <span className="truncate font-mono-tech text-[10px] text-amber-300">
                     {meta.planetName}
                   </span>
-                  <Globe2 className="h-4 w-4 text-cyan-300" />
+                  <Globe2 className="h-4 w-4 shrink-0 text-cyan-300" />
                 </div>
                 <div>
                   <div className="line-clamp-2 text-xs font-semibold text-white">
@@ -197,7 +201,7 @@ export function EditorialGridOverlay() {
                   className="h-full w-full object-cover"
                 />
               )}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-3">
+              <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-3">
                 <div className="font-mono-tech text-[9px] uppercase text-amber-300">
                   {leadPhoto?.sourceName ?? 'ARCHIVE'} · {activeYear}
                 </div>
@@ -208,23 +212,25 @@ export function EditorialGridOverlay() {
             </button>
           </div>
 
-          {/* Bottom Wide History & Voice Card */}
+          {/* Wide History & Voice Card */}
           <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-[#120b0a]/85 p-3 backdrop-blur-xl">
-            <MuseumSafeImage
-              src={secondPhoto?.imageUrl}
-              alt={secondPhoto?.title ?? meta.planetName}
-              year={activeYear}
-              sourceName={secondPhoto?.sourceName}
-              className="h-14 w-16 shrink-0 rounded-xl object-cover"
-            />
+            <div className="h-14 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10">
+              <MuseumSafeImage
+                src={secondPhoto?.imageUrl}
+                alt={secondPhoto?.title ?? meta.planetName}
+                year={activeYear}
+                sourceName={secondPhoto?.sourceName}
+                className="h-full w-full object-cover"
+              />
+            </div>
             <div className="min-w-0 flex-1">
               <Link
                 href="/chronique"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-amber-300"
+                className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-white hover:text-amber-300"
               >
                 Chronique 2006–2046 →
               </Link>
-              <p className="line-clamp-2 text-[11px] text-slate-300">
+              <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-300">
                 {activeKnowledge?.aiSynthesis || meta.breakthrough}
               </p>
             </div>
