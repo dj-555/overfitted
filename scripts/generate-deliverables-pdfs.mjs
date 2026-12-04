@@ -239,6 +239,129 @@ function wrapHtml({ badge, title, subtitle, metaLeft, body }) {
 
 const DOCS = [
   {
+    file: '00-Guide-Depot-Et-Emails.pdf',
+    badge: 'GUIDE DE DÉPÔT & EMAILS OFFICIELS',
+    title: 'Guide Complet de Dépôt — Site nuitdelinfo.com & Emails Partenaires',
+    subtitle:
+      'Tableau récapitulatif des 6 dépôts, adresses email, objets, contenus prêts à copier-coller et pièces jointes PDF.',
+    metaLeft: '<strong>Équipe :</strong> Overfitted · 6 PDF prêts',
+    body: `
+      <h2>1. Tableau Récapitulatif : Où déposer chaque élément</h2>
+      <table>
+        <thead>
+          <tr><th>Défi / Sujet</th><th>Où déposer</th><th>Destinataire / Champ</th><th>PDF à joindre</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sujet National (Sujet 1 · 2026)</strong></td>
+            <td>Site <code>nuitdelinfo.com</code> (Fiche Équipe)</td>
+            <td>Sélectionner <strong>Sujet 1 — 2026</strong> + URL Live + GitHub</td>
+            <td><code>01-Sujet-National-Musee-2026.pdf</code></td>
+          </tr>
+          <tr>
+            <td><strong>CGI — All in sur l'UX</strong></td>
+            <td><strong>Email</strong> + <code>nuitdelinfo.com</code></td>
+            <td><code>defiCGI.nuitdelinfo@gmail.com</code></td>
+            <td><code>02-Defi-CGI-All-In-UX.pdf</code></td>
+          </tr>
+          <tr>
+            <td><strong>CESI — Bug dans la matrice</strong></td>
+            <td><strong>Email</strong> + <code>nuitdelinfo.com</code></td>
+            <td><code>jgallet@cesi.fr</code></td>
+            <td><code>03-Defi-CESI-Bug-Dans-La-Matrice.pdf</code></td>
+          </tr>
+          <tr>
+            <td><strong>AXOPEN — P2P Serverless</strong></td>
+            <td><code>nuitdelinfo.com</code> (+ email si indiqué sur le défi)</td>
+            <td>GitHub <code>README.md</code> + PDF</td>
+            <td><code>04-Defi-AXOPEN-P2P.pdf</code></td>
+          </tr>
+          <tr>
+            <td><strong>Cyberg — MCP « IA qu'à demander »</strong></td>
+            <td><code>nuitdelinfo.com</code> (+ email si indiqué sur le défi)</td>
+            <td>Endpoint : <code>https://overfitted-sandy.vercel.app/api/mcp</code></td>
+            <td><code>05-Defi-MCP-IA-Qua-Demander.pdf</code></td>
+          </tr>
+          <tr>
+            <td><strong>BGH — Data Detective</strong></td>
+            <td><code>nuitdelinfo.com</code> (+ email si indiqué sur le défi)</td>
+            <td>URL Live + GitHub <code>README.md</code> + PDF</td>
+            <td><code>06-Defi-BGH-Data-Detective.pdf</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. Texte pour la Fiche Équipe (<code>nuitdelinfo.com</code>)</h2>
+      <div class="callout">
+        <strong>Liens à saisir :</strong> Site : <code>https://overfitted-sandy.vercel.app</code> · GitHub : <code>https://github.com/dj-555/overfitted</code> · MCP : <code>https://overfitted-sandy.vercel.app/api/mcp</code>
+      </div>
+      <pre>ChronoMusée 2046 est un musée spatial 3D (Three.js / React Three Fiber + Next.js) en orbite autour de Gargantua retraçant les réussites de l'humanité de 2006 à 2046 (123 événements documentés, 369 images vérifiées, guide 3D parlant Prof. Chronos, frise /chronique), enrichi des ailes rétrospectives 2018 (Namib) et 2020 (Surfrider).
+Le projet intègre les 5 défis partenaires : Casino 3D &amp; Bluff IA (CGI), serveur MCP Streamable HTTP à 6 outils (/api/mcp), collaboration WebRTC P2P sans serveur + IndexedDB (AXOPEN), audit mathématique Data Detective (BGH), et 3 anomalies temporelles Bug dans la matrice (CESI).</pre>
+
+      <h2>3. Email 1 — CGI (<code>defiCGI.nuitdelinfo@gmail.com</code>)</h2>
+      <p><strong>Pièce jointe :</strong> <code>deliverables/pdf/02-Defi-CGI-All-In-UX.pdf</code><br/>
+      <strong>Objet :</strong> <code>[Nuit de l'Info 2026] Rendu Défi CGI "All in sur l'UX" — ChronoMusée 2046 (Équipe Overfitted)</code></p>
+      <pre>Bonjour l'équipe CGI,
+
+Voici notre rendu pour le défi « All in sur l'expérience utilisateur » intégré à notre projet ChronoMusée 2046 (Sujet 1 — Le Musée des Réussites de l'Humanité, 2006–2046).
+
+• Démo en ligne : https://overfitted-sandy.vercel.app
+• Dépôt GitHub : https://github.com/dj-555/overfitted
+• Chef d'équipe : Mohamed Dhia Ben Aouiene
+
+1. Où trouver la fonctionnalité :
+Cliquez sur « Casino 3D » dans la barre de navigation supérieure (ou dans le dock en bas de n'importe quelle galerie 3D).
+
+2. Mécaniques Casino &amp; Valeur ajoutée (0 € réel) :
+- Roulette Temporelle Européenne 3D (41 Terres 2006–2046 + Aile Namib 2018 + Aile Surfrider 2020 + Jackpot 2046 VIP) : téléporte et personnalise la visite.
+- Cartes 3D &amp; Bluff IA (« Vraie Archive ou Hallucination IA ») : entraîne l'esprit critique avec des Chrono-Tokens gratuits et débloque la Chambre VIP 2046 après 3 victoires.
+
+3. Intervention de l'IA &amp; Easter Eggs :
+Route /api/curator (mode "bluff") propulsée par Groq (llama-3.3-70b-versatile) avec repli déterministe local. Easter eggs : Page 404 « Chambre Perdue dans le Temps » (+10 🪙), sons WebAudio, cartes 3D recto-verso et duels « Défier P2P » en WebRTC.
+
+Vous trouverez en pièce jointe notre guide PDF détaillé avec captures d'écran.
+Bonne évaluation ! — Mohamed Dhia Ben Aouiene &amp; l'équipe Overfitted</pre>
+
+      <h2>4. Email 2 — CESI Saint-Nazaire (<code>jgallet@cesi.fr</code>)</h2>
+      <p><strong>Pièce jointe :</strong> <code>deliverables/pdf/03-Defi-CESI-Bug-Dans-La-Matrice.pdf</code><br/>
+      <strong>Objet :</strong> <code>[Nuit de l'Info 2026] Rendu Défi CESI "Bug dans la matrice" — ChronoMusée 2046</code></p>
+      <pre>Bonjour,
+
+Voici notre rendu pour le défi « Bug dans la matrice » intégré à ChronoMusée 2046.
+• Site en ligne (à tester avant de lire le PDF pour préserver la découverte) : https://overfitted-sandy.vercel.app
+• Dépôt GitHub : https://github.com/dj-555/overfitted
+• Chef d'équipe : Mohamed Dhia Ben Aouiene
+
+Nous avons intégré 3 incohérences discrètes mais identifiables liées au scénario (« souvenirs de 2046 qui s'effritent »), accompagnées d'un journal d'enquête (« Anomalies 0/3 ») et d'un bouton « Signaler une anomalie » sur chaque fiche d'artefact.
+Le document PDF joint décrit l'emplacement, les indices et l'intention narrative des 3 anomalies.
+
+Cordialement,
+Mohamed Dhia Ben Aouiene &amp; l'équipe Overfitted</pre>
+
+      <h2>5. Textes Prêts — AXOPEN, Cyberg (MCP) &amp; BGH (pour formulaire ou email)</h2>
+      <table>
+        <thead><tr><th>Organisation</th><th>Objet / Titre</th><th>Contenu prêt à copier + Pièce jointe</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>AXOPEN</strong><br/>(<code>04-Defi-AXOPEN-P2P.pdf</code>)</td>
+            <td><code>[Ndi 2026] Rendu Défi AXOPEN P2P — ChronoMusée 2046</code></td>
+            <td>Transport WebRTC navigateur-à-navigateur (<code>trystero/nostr</code>, canaux <code>pose</code>, <code>note</code>, <code>bluff</code>) + persistance locale IndexedDB (<code>idb-keyval</code>), 0 € de serveur WebSocket, limites documentées dans le PDF joint et le <code>README.md</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Cyberg</strong><br/>(<code>05-Defi-MCP-IA-Qua-Demander.pdf</code>)</td>
+            <td><code>[Ndi 2026] Rendu Défi Cyberg MCP — ChronoMusée 2046</code></td>
+            <td>Serveur MCP Streamable HTTP live : <code>https://overfitted-sandy.vercel.app/api/mcp</code> exposant 6 outils (<code>search_exhibits</code>, <code>generate_guided_tour</code>, <code>get_year_events</code>, <code>search_events</code>, <code>compare_years</code>, <code>propose_exhibit</code>) sécurisés par Zod + <code>sanitizeUserText()</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>BGH Experts</strong><br/>(<code>06-Defi-BGH-Data-Detective.pdf</code>)</td>
+            <td><code>[Ndi 2026] Rendu Défi BGH Data Detective — ChronoMusée 2046</code></td>
+            <td>Inspecteur « AUDIT » en direct : formule <code>Σ round(impactScore × eraMultiplier)</code>, rejeu Avant/Après de 2 anomalies (<code>anom-fusion-2038-dup</code>, <code>anom-ocean-2020-null</code>), justification et journal persisté en IndexedDB.</td>
+          </tr>
+        </tbody>
+      </table>
+    `,
+  },
+  {
     file: '01-Sujet-National-Musee-2026.pdf',
     badge: 'SUJET NATIONAL (SUJET 1 · 2026)',
     title: 'ChronoMusée 2046 — Le Musée des Réussites de l’Humanité (2006–2046)',
