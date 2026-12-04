@@ -11,6 +11,7 @@ interface TourStop {
   label: string;
   year?: number;
   wing?: 'explorer' | 'ocean';
+  slot?: 1 | 2 | 3;
 }
 
 /**
@@ -28,13 +29,15 @@ export function BottomRightAssistantWidget() {
   const toggleAutoNarrate = useMuseumStore((s) => s.toggleAutoNarrate);
   const jumpToYear = useMuseumStore((s) => s.jumpToYear);
   const enterWing = useMuseumStore((s) => s.enterWing);
+  const inspectHistorySlot = useMuseumStore((s) => s.inspectHistorySlot);
+  const viewMode = useMuseumStore((s) => s.viewMode);
   const setActiveModal = useMuseumStore((s) => s.setActiveModal);
 
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<'chat' | 'voice' | 'mcp'>('chat');
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState<
-    Array<{ role: 'ai' | 'user'; text: string; stops?: TourStop[] }>
+    Array<{ role: 'ai' | 'user'; text: string; stops?: TourStop[]; followUpChips?: string[] }>
   >([
     {
       role: 'ai',
@@ -43,6 +46,7 @@ export function BottomRightAssistantWidget() {
         { label: '2018 · Namib', wing: 'explorer' },
         { label: '2020 · Surfrider', wing: 'ocean' },
       ],
+      followUpChips: ['Visite guidée vers 2006', 'Où sont les 3 anomalies ?'],
     },
   ]);
   const [loading, setLoading] = useState(false);
@@ -66,10 +70,17 @@ export function BottomRightAssistantWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mode, year: activeYear, question: q }),
       });
-      const data = (await res.json()) as { reply?: string; stops?: TourStop[] };
+      const data = (await res.json()) as {
+        reply?: string;
+        stops?: TourStop[];
+        followUpChips?: string[];
+      };
       const reply =
         data.reply ?? 'Explorez 2018 (Namib), 2020 (Surfrider) et 2038 (Fusion).';
-      setMessages((m) => [...m, { role: 'ai', text: reply, stops: data.stops }]);
+      setMessages((m) => [
+        ...m,
+        { role: 'ai', text: reply, stops: data.stops, followUpChips: data.followUpChips },
+      ]);
     } catch {
       setMessages((m) => [
         ...m,
@@ -184,7 +195,11 @@ export function BottomRightAssistantWidget() {
                             onClick={() => {
                               setOpen(false);
                               if (st.wing) enterWing(st.wing);
-                              else if (st.year) jumpToYear(st.year);
+                              else if (st.year && st.slot && viewMode === 'chamber' && activeYear === st.year) {
+                                inspectHistorySlot(st.slot);
+                              } else if (st.year) {
+                                jumpToYear(st.year);
+                              }
                             }}
                             className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-slate-950 hover:bg-amber-300"
                           >
@@ -193,6 +208,23 @@ export function BottomRightAssistantWidget() {
                         ))}
                       </div>
                     )}
+                    {m.role === 'ai' &&
+                      i === messages.length - 1 &&
+                      m.followUpChips &&
+                      m.followUpChips.length > 0 && (
+                        <div className="mt-1.5 flex flex-wrap gap-1 border-t border-white/10 pt-1.5">
+                          {m.followUpChips.map((chip) => (
+                            <button
+                              key={chip}
+                              type="button"
+                              onClick={() => void askCurator('qa', chip)}
+                              className="rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[9px] text-amber-200 hover:bg-white/15"
+                            >
+                              {chip}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                   </div>
                 ))}
                 {loading && <div className="text-[11px] text-slate-400">Connexion Groq...</div>}

@@ -10,12 +10,14 @@ interface TourStop {
   label: string;
   year?: number;
   wing?: 'explorer' | 'ocean';
+  slot?: 1 | 2 | 3;
 }
 
 interface ChatMessage {
   role: 'ai' | 'user';
   text: string;
   stops?: TourStop[];
+  followUpChips?: string[];
 }
 
 const QUICK_PROMPTS = [
@@ -28,9 +30,11 @@ const QUICK_PROMPTS = [
 export function CuratorChatDrawer() {
   const activeModal = useMuseumStore((s) => s.activeModal);
   const activeYear = useMuseumStore((s) => s.activeYear);
+  const viewMode = useMuseumStore((s) => s.viewMode);
   const setActiveModal = useMuseumStore((s) => s.setActiveModal);
   const jumpToYear = useMuseumStore((s) => s.jumpToYear);
   const enterWing = useMuseumStore((s) => s.enterWing);
+  const inspectHistorySlot = useMuseumStore((s) => s.inspectHistorySlot);
 
   const [question, setQuestion] = useState('');
   const [voiceReply, setVoiceReply] = useState(true);
@@ -62,7 +66,11 @@ export function CuratorChatDrawer() {
   const navigateStop = (stop: TourStop) => {
     setActiveModal(null);
     if (stop.wing) enterWing(stop.wing);
-    else if (stop.year) jumpToYear(stop.year);
+    else if (stop.year && stop.slot && viewMode === 'chamber' && activeYear === stop.year) {
+      inspectHistorySlot(stop.slot);
+    } else if (stop.year) {
+      jumpToYear(stop.year);
+    }
   };
 
   const ask = async (mode: 'qa' | 'tour', customQ?: string) => {
@@ -89,8 +97,15 @@ export function CuratorChatDrawer() {
           history: historySnapshot,
         }),
       });
-      const data = (await res.json()) as { reply: string; stops?: TourStop[] };
-      setMessages((m) => [...m, { role: 'ai', text: data.reply, stops: data.stops }]);
+      const data = (await res.json()) as {
+        reply: string;
+        stops?: TourStop[];
+        followUpChips?: string[];
+      };
+      setMessages((m) => [
+        ...m,
+        { role: 'ai', text: data.reply, stops: data.stops, followUpChips: data.followUpChips },
+      ]);
       if (voiceReply && data.reply) {
         narratorEngine.speak(data.reply.replace(/\[[^\]]+\]/g, ''));
       }
@@ -231,6 +246,23 @@ export function CuratorChatDrawer() {
                 ))}
               </div>
             )}
+            {m.role === 'ai' &&
+              i === messages.length - 1 &&
+              m.followUpChips &&
+              m.followUpChips.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1 border-t border-[#c59b45]/20 pt-2">
+                  {m.followUpChips.map((chip) => (
+                    <button
+                      key={chip}
+                      type="button"
+                      onClick={() => void ask('qa', chip)}
+                      className="rounded-full border border-[#c59b45]/35 bg-white/5 px-2 py-0.5 text-[10px] text-[#e5d5b5] hover:bg-white/15"
+                    >
+                      {chip}
+                    </button>
+                  ))}
+                </div>
+              )}
           </div>
         ))}
         {loading && (
