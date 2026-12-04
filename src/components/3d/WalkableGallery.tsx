@@ -2,10 +2,11 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, MeshReflectorMaterial, Stars } from '@react-three/drei';
+import { Html, MeshReflectorMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 import { getChamberMeta, getEraForYear, getExhibitsForYear } from '@/lib/catalog';
 import { earthFragmentShader, earthVertexShader } from '@/shaders/earth.glsl';
+import { gargantuaFragmentShader, gargantuaVertexShader } from '@/shaders/gargantua.glsl';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { ExhibitPedestal } from './ExhibitPedestal';
 import { CuratorTeacher3D } from './CuratorTeacher3D';
@@ -118,6 +119,14 @@ export function WalkableGallery() {
   const globeMatRef = useRef<THREE.ShaderMaterial>(null);
   const roverRef = useRef<THREE.Mesh>(null);
   const cosmosRef = useRef<THREE.Group>(null);
+  const windowGargantuaRef = useRef<THREE.Mesh>(null);
+  const windowGargantuaMatRef = useRef<THREE.ShaderMaterial>(null);
+  const windowPlanet1Ref = useRef<THREE.Mesh>(null);
+  const windowPlanet1MatRef = useRef<THREE.ShaderMaterial>(null);
+  const windowPlanet2Ref = useRef<THREE.Mesh>(null);
+  const windowPlanet2MatRef = useRef<THREE.ShaderMaterial>(null);
+  const windowPlanet3Ref = useRef<THREE.Mesh>(null);
+  const windowPlanet3MatRef = useRef<THREE.ShaderMaterial>(null);
 
   const marbleTex = useMemo(() => createMarbleFloorTexture(), []);
 
@@ -161,6 +170,64 @@ export function WalkableGallery() {
     [wing, era.eraIndex, activeYear]
   );
 
+  const windowGargantuaUniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uWarpIntensity: { value: 0 },
+    }),
+    []
+  );
+  const windowPlanet1Uniforms = useMemo(
+    () => ({ uTime: { value: 0 }, uEra: { value: 1 }, uSeed: { value: 4.2 }, uSelected: { value: 1.0 } }),
+    []
+  );
+  const windowPlanet2Uniforms = useMemo(
+    () => ({ uTime: { value: 0 }, uEra: { value: 3 }, uSeed: { value: 8.7 }, uSelected: { value: 0.6 } }),
+    []
+  );
+  const windowPlanet3Uniforms = useMemo(
+    () => ({ uTime: { value: 0 }, uEra: { value: 2 }, uSeed: { value: 12.1 }, uSelected: { value: 0.8 } }),
+    []
+  );
+
+  // Rich Multi-Color Cosmic Starfield & Golden Galaxy Dust for Museum Windows
+  const windowStarGeo = useMemo(() => {
+    const count = lowGpuMode ? 2200 : 5200;
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const cGold = new THREE.Color('#ffb347');
+    const cAmber = new THREE.Color('#ea580c');
+    const cBlue = new THREE.Color('#60a5fa');
+    const cViolet = new THREE.Color('#c084fc');
+    const cWhite = new THREE.Color('#f8fafc');
+    const temp = new THREE.Color();
+
+    for (let i = 0; i < count; i++) {
+      const r = 24 + Math.random() * 58;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.65;
+      positions[i * 3 + 2] = r * Math.cos(phi);
+
+      const pick = i % 10;
+      if (pick < 3) temp.copy(cWhite);
+      else if (pick < 5) temp.copy(cGold);
+      else if (pick < 7) temp.copy(cBlue);
+      else if (pick < 9) temp.copy(cAmber);
+      else temp.copy(cViolet);
+
+      colors[i * 3] = temp.r;
+      colors[i * 3 + 1] = temp.g;
+      colors[i * 3 + 2] = temp.b;
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    return geo;
+  }, [lowGpuMode]);
+
   // 3 Grand Framed Artworks centered cleanly inside the 3 bays between the fluted columns
   const wallExhibits = useMemo(() => {
     const mediaList = activeKnowledge?.media ?? [];
@@ -174,7 +241,7 @@ export function WalkableGallery() {
     }));
   }, [activeKnowledge]);
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock, camera }) => {
     const t = clock.getElapsedTime();
     if (centerGlobeRef.current) {
       centerGlobeRef.current.rotation.y = t * 0.25;
@@ -188,8 +255,20 @@ export function WalkableGallery() {
       roverRef.current.rotation.y = -t * 0.5;
     }
     if (cosmosRef.current) {
-      cosmosRef.current.rotation.y = t * 0.018;
+      cosmosRef.current.rotation.y = t * 0.012;
     }
+    if (windowGargantuaRef.current) {
+      windowGargantuaRef.current.quaternion.copy(camera.quaternion);
+    }
+    if (windowGargantuaMatRef.current) {
+      windowGargantuaMatRef.current.uniforms.uTime.value = t;
+    }
+    if (windowPlanet1Ref.current) windowPlanet1Ref.current.rotation.y = t * 0.14;
+    if (windowPlanet1MatRef.current) windowPlanet1MatRef.current.uniforms.uTime.value = t;
+    if (windowPlanet2Ref.current) windowPlanet2Ref.current.rotation.y = t * 0.11;
+    if (windowPlanet2MatRef.current) windowPlanet2MatRef.current.uniforms.uTime.value = t;
+    if (windowPlanet3Ref.current) windowPlanet3Ref.current.rotation.y = t * 0.16;
+    if (windowPlanet3MatRef.current) windowPlanet3MatRef.current.uniforms.uTime.value = t;
   });
 
   const skyBg =
@@ -205,55 +284,89 @@ export function WalkableGallery() {
         {/* Deep Space Dome Surrounding the Exterior of the Gallery */}
         <mesh>
           <sphereGeometry args={[95, 40, 40]} />
-          <meshBasicMaterial color="#040816" side={THREE.BackSide} fog={false} />
+          <meshBasicMaterial color="#030612" side={THREE.BackSide} fog={false} />
         </mesh>
 
-        {/* Dense Starfield Visible Through Windows & Atrium Skylight */}
-        <Stars radius={58} depth={28} count={3600} factor={4.5} saturation={0.35} fade={false} speed={0.4} />
+        {/* Rich Golden-Blue-Violet Starfield & Cosmic Dust */}
+        <points geometry={windowStarGeo}>
+          <pointsMaterial
+            size={0.26}
+            vertexColors
+            transparent
+            opacity={0.95}
+            sizeAttenuation
+            depthWrite={false}
+            fog={false}
+          />
+        </points>
 
-        {/* Distant Gargantua-Style Golden-Orange Black Hole & Accretion Ring */}
-        <group position={[38, 12, -14]} rotation={[0.35, -0.6, 0.2]}>
-          <mesh>
-            <sphereGeometry args={[3.4, 32, 32]} />
-            <meshBasicMaterial color="#020308" fog={false} />
-          </mesh>
-          <mesh rotation={[Math.PI / 2.2, 0, 0]}>
-            <torusGeometry args={[6.2, 0.42, 16, 64]} />
-            <meshBasicMaterial color="#f59e0b" fog={false} />
-          </mesh>
-          <mesh rotation={[Math.PI / 2.2, 0, 0]}>
-            <torusGeometry args={[7.8, 0.18, 12, 64]} />
-            <meshBasicMaterial color="#fde68a" transparent opacity={0.7} fog={false} />
-          </mesh>
-        </group>
+        {/* Real GLSL Gargantua Black Hole & Golden-Orange Accretion Disk */}
+        <mesh ref={windowGargantuaRef} position={[34, 8.5, -10]}>
+          <planeGeometry args={[20, 20]} />
+          <shaderMaterial
+            ref={windowGargantuaMatRef}
+            vertexShader={gargantuaVertexShader}
+            fragmentShader={gargantuaFragmentShader}
+            uniforms={windowGargantuaUniforms}
+            transparent
+            depthWrite={false}
+            fog={false}
+          />
+        </mesh>
 
-        {/* Orbiting Blue-Green Sister Earth Visible Right Outside the Middle Window */}
-        <group position={[22, 4.8, 2.5]}>
-          <mesh>
-            <sphereGeometry args={[2.3, 32, 32]} />
-            <meshStandardMaterial
-              color="#2563eb"
-              emissive="#0ea5e9"
-              emissiveIntensity={0.45}
-              roughness={0.4}
+        {/* Realistic GLSL Sister Earth (Continents, Oceans, Clouds & Atmospheric Ring) */}
+        <group position={[22, 4.4, 3.2]}>
+          <mesh ref={windowPlanet1Ref}>
+            <sphereGeometry args={[2.1, 40, 40]} />
+            <shaderMaterial
+              ref={windowPlanet1MatRef}
+              vertexShader={earthVertexShader}
+              fragmentShader={earthFragmentShader}
+              uniforms={windowPlanet1Uniforms}
               fog={false}
             />
           </mesh>
-          <mesh rotation={[Math.PI / 2.5, 0.25, 0]}>
-            <torusGeometry args={[3.4, 0.08, 12, 48]} />
-            <meshBasicMaterial color="#7dd3fc" transparent opacity={0.75} fog={false} />
+          <mesh rotation={[Math.PI / 2.4, 0.25, 0]}>
+            <torusGeometry args={[2.95, 0.045, 12, 64]} />
+            <meshBasicMaterial color="#38bdf8" transparent opacity={0.65} fog={false} />
           </mesh>
         </group>
 
-        {/* Distant Amber Desert Planet (Namib) & Violet Horizon World */}
-        <mesh position={[28, 8.2, 18]}>
-          <sphereGeometry args={[1.65, 28, 28]} />
-          <meshStandardMaterial color="#d97706" emissive="#b45309" emissiveIntensity={0.4} fog={false} />
-        </mesh>
-        <mesh position={[25, 10.5, -24]}>
-          <sphereGeometry args={[1.9, 28, 28]} />
-          <meshStandardMaterial color="#8b5cf6" emissive="#6d28d9" emissiveIntensity={0.45} fog={false} />
-        </mesh>
+        {/* Realistic GLSL Namib Desert World */}
+        <group position={[27, 6.2, 13.5]}>
+          <mesh ref={windowPlanet2Ref}>
+            <sphereGeometry args={[1.6, 36, 36]} />
+            <shaderMaterial
+              ref={windowPlanet2MatRef}
+              vertexShader={earthVertexShader}
+              fragmentShader={earthFragmentShader}
+              uniforms={windowPlanet2Uniforms}
+              fog={false}
+            />
+          </mesh>
+          <mesh rotation={[Math.PI / 2.3, -0.2, 0]}>
+            <torusGeometry args={[2.25, 0.035, 12, 64]} />
+            <meshBasicMaterial color="#fbbf24" transparent opacity={0.65} fog={false} />
+          </mesh>
+        </group>
+
+        {/* Realistic GLSL Solarpunk Horizon World */}
+        <group position={[25, 7.8, -19]}>
+          <mesh ref={windowPlanet3Ref}>
+            <sphereGeometry args={[1.8, 36, 36]} />
+            <shaderMaterial
+              ref={windowPlanet3MatRef}
+              vertexShader={earthVertexShader}
+              fragmentShader={earthFragmentShader}
+              uniforms={windowPlanet3Uniforms}
+              fog={false}
+            />
+          </mesh>
+          <mesh rotation={[Math.PI / 2.5, 0.15, 0]}>
+            <torusGeometry args={[2.5, 0.035, 12, 64]} />
+            <meshBasicMaterial color="#34d399" transparent opacity={0.6} fog={false} />
+          </mesh>
+        </group>
       </group>
 
       <PlayerController pedestals={pedestals} />
