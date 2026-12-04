@@ -1,10 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Award, Bot, Compass, MessageSquare, Send, Sparkles, Volume2, X } from 'lucide-react';
+import { Award, Compass, MessageSquare, Send, Sparkles, Volume2, X } from 'lucide-react';
 import { narratorEngine } from '@/lib/narrator';
 import { getChamberMeta } from '@/lib/catalog';
 import { useMuseumStore } from '@/store/useMuseumStore';
+import { ProfessorAvatar } from '@/components/ui/professor-avatar';
+
+interface TourStop {
+  label: string;
+  year?: number;
+  wing?: 'explorer' | 'ocean';
+}
 
 /**
  * OTT-style Bottom-Right Floating Launcher & Pop-up Card.
@@ -26,10 +33,16 @@ export function BottomRightAssistantWidget() {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<'chat' | 'voice' | 'mcp'>('chat');
   const [question, setQuestion] = useState('');
-  const [messages, setMessages] = useState<Array<{ role: 'ai' | 'user'; text: string }>>([
+  const [messages, setMessages] = useState<
+    Array<{ role: 'ai' | 'user'; text: string; stops?: TourStop[] }>
+  >([
     {
       role: 'ai',
-      text: 'Bonjour ! Je suis le Conservateur IA du ChronoMusée 2046. Demandez-moi un parcours ou une anecdote sur n’importe quelle année (2006–2046).',
+      text: 'Bonjour ! Je suis Prof. Chronos. Demandez-moi une visite guidée ou une anecdote sur n’importe quelle année (2006–2046).',
+      stops: [
+        { label: '2018 · Namib', wing: 'explorer' },
+        { label: '2020 · Surfrider', wing: 'ocean' },
+      ],
     },
   ]);
   const [loading, setLoading] = useState(false);
@@ -53,11 +66,10 @@ export function BottomRightAssistantWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mode, year: activeYear, question: q }),
       });
-      const data = (await res.json()) as { reply?: string };
-      setMessages((m) => [
-        ...m,
-        { role: 'ai', text: data.reply ?? 'Explorez 2018 (Namib), 2020 (Surfrider) et 2038 (Fusion).' },
-      ]);
+      const data = (await res.json()) as { reply?: string; stops?: TourStop[] };
+      const reply =
+        data.reply ?? 'Explorez 2018 (Namib), 2020 (Surfrider) et 2038 (Fusion).';
+      setMessages((m) => [...m, { role: 'ai', text: reply, stops: data.stops }]);
     } catch {
       setMessages((m) => [
         ...m,
@@ -75,14 +87,12 @@ export function BottomRightAssistantWidget() {
       {open && (
         <div className="mb-3 flex w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0a0812]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
           {/* Popover Header */}
-          <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-amber-500/15 to-violet-500/15 px-4 py-3">
-            <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400 text-slate-950">
-                <Bot className="h-4 w-4" />
-              </span>
+          <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-amber-500/15 to-rose-500/15 px-4 py-3">
+            <div className="flex items-center gap-2.5">
+              <ProfessorAvatar size={34} />
               <div>
                 <div className="font-display text-xs font-semibold text-white">
-                  Concierge ChronoMusée
+                  Prof. Chronos · Concierge IA
                 </div>
                 <div className="font-mono-tech text-[10px] text-amber-300">
                   {visitedYears.length}/41 Terres · {chronoTokens} 🪙
@@ -164,7 +174,25 @@ export function BottomRightAssistantWidget() {
                         : 'ml-6 bg-amber-400/20 text-amber-100'
                     }`}
                   >
-                    {m.text}
+                    <p>{m.text}</p>
+                    {m.role === 'ai' && m.stops && m.stops.length > 0 && (
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {m.stops.map((st) => (
+                          <button
+                            key={st.label}
+                            type="button"
+                            onClick={() => {
+                              setOpen(false);
+                              if (st.wing) enterWing(st.wing);
+                              else if (st.year) jumpToYear(st.year);
+                            }}
+                            className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-slate-950 hover:bg-amber-300"
+                          >
+                            {st.label} →
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
                 {loading && <div className="text-[11px] text-slate-400">Connexion Groq...</div>}
