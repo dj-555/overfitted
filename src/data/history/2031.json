@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2031-glacier-albedo",
+    "year": 2031,
+    "slot": 1,
+    "category": "planet",
+    "kind": "projection",
+    "title": "Boucliers d'albédo pour sauver les glaciers",
+    "hook": "Des membranes biodégradables ultra-réfléchissantes freinent la fonte estivale des glaciers alpins et andins, véritables châteaux d'eau de millions d'habitants.",
+    "story": "Dans la chronologie de 2046 du ChronoMusée, cette initiative prolonge les expériences réelles menées sur les glaciers suisses (comme le glacier du Rhône) avec des géotextiles blancs et les travaux du GIEC sur la cryosphère. Lorsque la neige disparaît tôt, la glace sombre absorbe davantage de chaleur solaire et fond plus vite.\n\nEn 2031, selon cette projection, des textiles minéraux biosourcés et sans microplastiques sont déployés sur des zones critiques par des drones porteurs. En renvoyant près de 85 % du rayonnement solaire, ces boucliers locaux ralentissent l'ablation estivale.\n\nMesure d'urgence ciblée, cette technique ne sauve pas les calottes polaires, mais elle protège l'approvisionnement en eau douce et la stabilité des barrages hydroélectriques de montagne en attendant les effets de la décarbonation.",
+    "keyFacts": [
+      { "label": "Pratique réelle extrapolée", "value": "Géotextiles glaciaires (Alpes) & rapports GIEC" },
+      { "label": "Albédo visé", "value": "85 % de réflexion solaire" },
+      { "label": "Contrainte clé", "value": "Matériau 100 % minéral sans microplastiques" },
+      { "label": "Objectif local", "value": "-40 à -60 % de fonte estivale ciblée" }
+    ],
+    "whoWhere": {
+      "people": ["Glaciologues", "Ingénieurs en matériaux biosourcés"],
+      "place": "Massifs alpins, andins et himalayens",
+      "date": "2031 (projection)"
+    },
+    "didYouKnow": "La neige fraîche réfléchit jusqu'à 80 à 90 % de la lumière solaire, contre seulement 20 à 40 % pour la glace nue et poussiéreuse, créant un cercle vicieux de fonte accélérée.",
+    "legacy": "En préservant des réserves glaciaires vitales pendant les décennies critiques, ces boucliers locaux aident les vallées à traverser le pic climatique jusqu'en 2046.",
+    "impactScore": 7700,
+    "accentColor": "#38bdf8",
+    "sources": [
+      { "name": "IPCC — Special Report on the Ocean and Cryosphere", "url": "https://www.ipcc.ch/srocc/" },
+      { "name": "Wikipedia — Glacier", "url": "https://en.wikipedia.org/wiki/Glacier" }
+    ],
+    "narration": "Pour protéger nos châteaux d'eau alpins, notre projection de 2031 extrapole les bâches blanches déjà testées dans les Alpes vers des membranes minérales sans plastique. Elles renvoient la lumière du soleil pour offrir un répit aux glaciers.",
+    "tags": ["glaciers", "climat", "albedo", "projection"]
+  },
+  {
+    "id": "2031-juice-jupiter",
+    "year": 2031,
+    "slot": 2,
+    "category": "space",
+    "kind": "real",
+    "title": "JUICE arrive chez Jupiter et ses lunes glacées",
+    "hook": "Après huit ans de voyage, la sonde européenne JUICE atteint le système jovien pour sonder les océans cachés sous la glace de Ganymede, Callisto et Europe.",
+    "story": "Lancée le 14 avril 2023 par une fusée Ariane 5 depuis Kourou, la mission JUICE (Jupiter Icy Moons Explorer) de l'Agence spatiale européenne arrive dans le système de Jupiter en juillet 2031. Son périple aura inclus plusieurs assistances gravitationnelles autour de la Terre, de la Lune et de Vénus.\n\nPendant plus de trois ans, ses dix instruments scientifiques effectuent des survols rapprochés d'Europe, de Callisto et de Ganymede. L'objectif est de caractériser les océans d'eau liquide enfouis sous des kilomètres de croûte glacée et d'évaluer leur habitabilité potentielle.\n\nFin 2034, JUICE doit accomplir une première historique en se plaçant en orbite autour de Ganymede, devenant le tout premier engin spatial à orbiter autour d'une lune autre que la nôtre.",
+    "keyFacts": [
+      { "label": "Arrivée à Jupiter", "value": "Juillet 2031" },
+      { "label": "Lancement", "value": "14 avril 2023 (Ariane 5)" },
+      { "label": "Cibles principales", "value": "Ganymede, Callisto, Europe" },
+      { "label": "Première historique", "value": "Mise en orbite autour de Ganymede (fin 2034)" }
+    ],
+    "whoWhere": {
+      "people": ["Agence spatiale européenne (ESA)", "Consortiums scientifiques européens"],
+      "place": "Système de Jupiter",
+      "date": "Juillet 2031"
+    },
+    "didYouKnow": "Ganymede est la seule lune connue du Système solaire à posséder son propre champ magnétique interne, généré par un noyau liquide.",
+    "legacy": "Les données de JUICE redessinent la carte des mondes océans du Système solaire, au cœur de l'exobiologie en 2046.",
+    "impactScore": 9200,
+    "accentColor": "#a855f7",
+    "sources": [
+      { "name": "ESA — JUICE Mission", "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice" },
+      { "name": "Wikipedia — Jupiter Icy Moons Explorer", "url": "https://en.wikipedia.org/wiki/Jupiter_Icy_Moons_Explorer" }
+    ],
+    "narration": "Juillet 2031 : après huit ans d'odyssée spatiale, la sonde européenne JUICE atteint enfin Jupiter. Elle va plonger son regard radar sous la glace d'Europe, de Callisto et de Ganymede à la recherche d'océans potentiellement habitables.",
+    "tags": ["jupiter", "esa", "juice", "espace"]
+  },
+  {
+    "id": "2031-personalised-medicine",
+    "year": 2031,
+    "slot": 3,
+    "category": "health",
+    "kind": "projection",
+    "title": "La médecine préventive personnalisée devient universelle",
+    "hook": "Le séquençage génomique rapide et les biomarqueurs sanguins permettent d'ajuster chaque traitement avant même l'apparition des symptômes.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, cette évolution extrapole les initiatives réelles de santé publique comme le programme européen « 1+ Million Genomes », le projet américain All of Us et les recommandations de l'OMS sur la génomique. Longtemps réservée aux centres hospitaliers de pointe, la médecine de précision change d'échelle.\n\nEn 2031, selon cette projection, le coût effondré du séquençage complet et des tests multi-biomarqueurs permet d'intégrer la pharmacogénomique dans les soins courants. Chaque patient reçoit une posologie adaptée à son métabolisme, évitant des millions d'effets indésirables.\n\nLa santé bascule ainsi du curatif tardif vers une prévention précoce, prolongeant l'espérance de vie en bonne santé à l'approche de 2046.",
+    "keyFacts": [
+      { "label": "Programmes réels extrapolés", "value": "EU 1+ Million Genomes & NIH All of Us" },
+      { "label": "Coût projeté d'un génome", "value": "< 100 € en routine clinique" },
+      { "label": "Apport clé", "value": "Pharmacogénomique sans effets secondaires" },
+      { "label": "Cible OMS", "value": "Dépistage précoce généralisé" }
+    ],
+    "whoWhere": {
+      "people": ["Réseaux hospitaliers publics", "Chercheurs en génomique clinique"],
+      "place": "Systèmes de santé nationaux",
+      "date": "2031 (projection)"
+    },
+    "didYouKnow": "On estime que plus de 90 % des individus portent au moins une variation génétique qui modifie leur réponse à un médicament courant.",
+    "legacy": "Cette médecine préventive sur mesure constitue le socle de la longévité en bonne santé célébrée en 2046.",
+    "impactScore": 8400,
+    "accentColor": "#ec4899",
+    "sources": [
+      { "name": "European Commission — 1+ Million Genomes Initiative", "url": "https://digital-strategy.ec.europa.eu/en/policies/1-million-genomes" },
+      { "name": "Wikipedia — Personalized medicine", "url": "https://en.wikipedia.org/wiki/Personalized_medicine" }
+    ],
+    "narration": "Voici la médecine sur mesure, telle que notre chronologie de 2046 la projette à partir des grands programmes génomiques européens et américains. Au lieu d'attendre la maladie, on adapte dès 2031 chaque dose et chaque dépistage au profil biologique du patient.",
+    "tags": ["sante", "genomique", "prevention", "projection"]
+  }
+]

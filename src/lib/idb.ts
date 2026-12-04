@@ -12,6 +12,8 @@ const KEYS = {
   FALLBACK_2D: 'cm_fallback_2d',
   VISITED_YEARS: 'cm_visited_years',
   COLLECTED_EXHIBITS: 'cm_collected_exhibits',
+  FAVORITE_EVENTS: 'cm_favorite_events',
+  READ_EVENTS: 'cm_read_events',
 } as const;
 
 export interface PersistedMuseumState {
@@ -25,6 +27,8 @@ export interface PersistedMuseumState {
   fallback2D: boolean;
   visitedYears: number[];
   collectedExhibitIds: string[];
+  favoriteEventIds: string[];
+  readEventIds: string[];
 }
 
 export async function loadPersistedState(): Promise<Partial<PersistedMuseumState>> {
@@ -41,6 +45,8 @@ export async function loadPersistedState(): Promise<Partial<PersistedMuseumState
       fallback2D,
       visitedYears,
       collectedExhibitIds,
+      favoriteEventIds,
+      readEventIds,
     ] = await Promise.all([
       get<boolean>(KEYS.UNLOCKED_2046),
       get<number>(KEYS.CHRONO_TOKENS),
@@ -52,6 +58,8 @@ export async function loadPersistedState(): Promise<Partial<PersistedMuseumState
       get<boolean>(KEYS.FALLBACK_2D),
       get<number[]>(KEYS.VISITED_YEARS),
       get<string[]>(KEYS.COLLECTED_EXHIBITS),
+      get<string[]>(KEYS.FAVORITE_EVENTS),
+      get<string[]>(KEYS.READ_EVENTS),
     ]);
 
     return {
@@ -65,6 +73,8 @@ export async function loadPersistedState(): Promise<Partial<PersistedMuseumState
       ...(fallback2D !== undefined && { fallback2D }),
       ...(visitedYears !== undefined && { visitedYears }),
       ...(collectedExhibitIds !== undefined && { collectedExhibitIds }),
+      ...(favoriteEventIds !== undefined && { favoriteEventIds }),
+      ...(readEventIds !== undefined && { readEventIds }),
     };
   } catch {
     return {};

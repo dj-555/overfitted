@@ -1,0 +1,109 @@
+[
+  {
+    "id": "2043-rna-medicine",
+    "year": 2043,
+    "slot": 1,
+    "category": "health",
+    "kind": "projection",
+    "title": "La médecine ARN personnalisée pour tous",
+    "hook": "Des formulations à ARN messager conçues en quelques jours ciblent cancers rares et maladies métaboliques.",
+    "story": "Après le succès des vaccins à ARNm contre la COVID-19 au début des années 2020, la recherche s'est tournée vers l'oncologie personnalisée et les thérapies géniques transitoires. En prolongeant ces essais cliniques réels, cette projection de la chronologie 2046 du musée décrit l'industrialisation des micro-usines hospitalières d'ARN.\n\nEn 2043, selon ce scénario prospectif, le séquençage d'une tumeur permet de synthétiser un traitement ARN spécifique au patient en moins d'une semaine, à coût maîtrisé grâce à la standardisation des nanoparticules lipidiques.\n\nDans la vision du ChronoMusée, la médecine cesse d'appliquer des protocoles uniformes pour s'adapter à chaque génome individuel.",
+    "keyFacts": [
+      { "label": "Projection délai", "value": "Formulation sur mesure en 5 jours" },
+      { "label": "Base réelle", "value": "Vaccins ARNm & essais oncologiques" },
+      { "label": "Objectif équité", "value": "Micro-unités régionales de synthèse" },
+      { "label": "Cibles", "value": "Cancers rares et maladies génétiques" }
+    ],
+    "whoWhere": {
+      "people": ["Biologistes moléculaires", "Pharmacies hospitalières de synthèse"],
+      "place": "Centres médicaux régionaux",
+      "date": "2043 (projection)"
+    },
+    "didYouKnow": "Katalin Karikó et Drew Weissman ont reçu le prix Nobel de médecine en 2023 pour leurs découvertes sur les modifications de nucléosides ayant permis les vaccins à ARNm efficaces.",
+    "legacy": "La démocratisation de la médecine ARN complète les gains d'autonomie sanitaire acquis depuis 2041.",
+    "impactScore": 8700,
+    "accentColor": "#EC4899",
+    "sources": [
+      {
+        "name": "Wikipedia — RNA therapeutics",
+        "url": "https://en.wikipedia.org/wiki/RNA_therapeutics"
+      }
+    ],
+    "narration": "Chaque patient possède une histoire biologique unique. En 2043, notre projection prolonge l'essor réel de l'ARN messager pour imaginer des traitements conçus en quelques jours et accessibles à tous.",
+    "tags": ["santé", "arn", "oncologie", "projection"]
+  },
+  {
+    "id": "2043-thirty-by-thirty",
+    "year": 2043,
+    "slot": 2,
+    "category": "planet",
+    "kind": "projection",
+    "title": "Biodiversité : la promesse 30 x 30 est tenue",
+    "hook": "Avec l'appui des peuples autochtones, trente pour cent des terres émergées deviennent des corridors vivants.",
+    "story": "Adopté en décembre 2022 à Montréal, le Cadre mondial de la biodiversité de Kunming-Montréal fixait l'objectif 30x30 : protéger 30 % des terres et des mers. En extrapolant cet accord réel de la Convention sur la diversité biologique (CDB), cette projection de la chronologie 2046 du musée raconte l'accomplissement effectif du volet terrestre.\n\nEn 2043, selon ce scénario, les États et les communautés autochtones — gardiennes de près de 80 % de la biodiversité restante — relient les réserves fragmentées par des corridors écologiques continus, freinant l'érosion des espèces.\n\nPour le ChronoMusée, préserver le tissu du vivant est la condition première de toute civilisation durable.",
+    "keyFacts": [
+      { "label": "Projection surface", "value": "30 % des terres et eaux intérieures" },
+      { "label": "Base réelle", "value": "Accord Kunming-Montréal (COP15, 2022)" },
+      { "label": "Acteurs clés", "value": "Peuples autochtones & gouvernance locale" },
+      { "label": "Objectif vivant", "value": "Connectivité des corridors fauniques" }
+    ],
+    "whoWhere": {
+      "people": ["Peuples autochtones et communautés locales", "Signataires de la CDB"],
+      "place": "Écosystèmes terrestres mondiaux",
+      "date": "2043 (projection)"
+    },
+    "didYouKnow": "En décembre 2022, 196 parties à la Convention sur la diversité biologique ont adopté la cible 3 du Cadre Kunming-Montréal, appelée « 30x30 », reconnaissant explicitement les droits des peuples autochtones.",
+    "legacy": "La restauration des forêts et zones humides soutient l'équilibre carbone négatif atteint en 2045.",
+    "impactScore": 9000,
+    "accentColor": "#16A34A",
+    "sources": [
+      {
+        "name": "Wikipedia — 30 by 30",
+        "url": "https://en.wikipedia.org/wiki/30_by_30"
+      },
+      {
+        "name": "CBD — Kunming-Montreal Framework",
+        "url": "https://www.cbd.int/gbf"
+      }
+    ],
+    "narration": "Voici la promesse de Montréal enfin tenue. Dans cette projection de 2043, trente pour cent des terres sont protégées et reliées, avec les peuples autochtones en première ligne de cette alliance.",
+    "tags": ["biodiversité", "30x30", "écologie", "projection"]
+  },
+  {
+    "id": "2043-lunar-radio-telescope",
+    "year": 2043,
+    "slot": 3,
+    "category": "space",
+    "kind": "projection",
+    "title": "Un radiotélescope dans un cratère de la face cachée",
+    "hook": "À l'abri du vacarme radio terrestre, un filet de câbles écoute l'aube cosmique avant les premières étoiles.",
+    "story": "Sur Terre, l'ionosphère et les émissions radio humaines rendent presque impossible l'observation des ondes décamétriques issues des âges sombres de l'Univers. En extrapolant le projet réel Lunar Crater Radio Telescope (LCRT) étudié par le JPL et le programme NASA NIAC, cette projection de la chronologie 2046 du musée relate son déploiement robotisé.\n\nEn 2043, selon ce scénario, des robots grimpeurs déploient un maillage métallique de plus d'un kilomètre de diamètre au fond d'un cratère de la face cachée de la Lune, protégé de la Terre par 3 474 km de roche lunaire.\n\nCe regard silencieux sur l'Univers primordial enrichit l'archive scientifique léguée en 2046.",
+    "keyFacts": [
+      { "label": "Projection diamètre", "value": "Réflecteur maillé de 1 km" },
+      { "label": "Base réelle", "value": "Projet LCRT (NASA JPL / NIAC)" },
+      { "label": "Fenêtre spectrale", "value": "Longueurs d'onde 10 à 50 mètres" },
+      { "label": "Objectif science", "value": "Signaux des Âges sombres cosmiques" }
+    ],
+    "whoWhere": {
+      "people": ["Astrophysiciens du JPL", "Robots de déploiement DuAxel"],
+      "place": "Face cachée de la Lune",
+      "date": "2043 (projection)"
+    },
+    "didYouKnow": "Le concept réel LCRT du NASA Jet Propulsion Laboratory a reçu un financement NIAC de Phase II pour étudier l'installation d'un télescope de 1 km dans un cratère lunaire de 3 à 5 km.",
+    "legacy": "Les données cosmologiques captées depuis la face cachée intègrent le socle de l'Archive quantique de 2046.",
+    "impactScore": 8500,
+    "accentColor": "#6366F1",
+    "sources": [
+      {
+        "name": "Wikipedia — Lunar Crater Radio Telescope",
+        "url": "https://en.wikipedia.org/wiki/Lunar_Crater_Radio_Telescope"
+      },
+      {
+        "name": "NASA — Lunar Crater Radio Telescope",
+        "url": "https://www.nasa.gov/general/lunar-crater-radio-telescope-lcrt-on-the-far-side-of-the-moon/"
+      }
+    ],
+    "narration": "De l'autre côté de la Lune règne un silence radio absolu. En 2043, notre chronologie prolonge le projet réel LCRT de la NASA : un immense filet tendu dans un cratère écoute les tout premiers murmures du cosmos.",
+    "tags": ["lune", "astronomie", "radiotélescope", "projection"]
+  }
+]

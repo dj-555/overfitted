@@ -1,0 +1,96 @@
+[
+  {
+    "id": "2006-pluto-dwarf",
+    "year": 2006,
+    "slot": 1,
+    "category": "science",
+    "kind": "real",
+    "title": "Pluton perd son statut de planète",
+    "hook": "Comment un vote à Prague a-t-il rayé la neuvième planète des manuels scolaires après 76 ans d'histoire ?",
+    "story": "Depuis sa découverte par Clyde Tombaugh en 1930, Pluton occupait la neuvième place du Système solaire. Mais dès les années 1990, les télescopes révèlent la ceinture de Kuiper et des dizaines d'objets glacés similaires. En 2005, la détection d'Éris, aussi massif que Pluton, déclenche une crise : faut-il compter douze planètes ou redéfinir le terme ?\n\nLe 24 août 2006, lors de la 26e assemblée générale de l'Union astronomique internationale à Prague, les astronomes adoptent une définition stricte. Une planète doit orbiter autour du Soleil, être sphérique par sa gravité et avoir nettoyé le voisinage de son orbite. Pluton échoue au troisième critère et devient une « planète naine », aux côtés d'Éris et de Cérès.\n\nCette décision a appris au grand public que la science n'est pas figée dans le marbre : elle révise ses catégories lorsque de nouvelles observations l'exigent. Aujourd'hui encore, l'étude des mondes de la ceinture de Kuiper éclaire la formation primitive du Système solaire.",
+    "keyFacts": [
+      { "label": "Date du vote", "value": "24 août 2006 (Prague)" },
+      { "label": "Critères requis", "value": "3 conditions strictes" },
+      { "label": "Durée du statut", "value": "76 ans (1930–2006)" },
+      { "label": "Nouvelle catégorie", "value": "Planète naine" },
+      { "label": "Masse d'Éris", "value": "Comparable à Pluton" }
+    ],
+    "whoWhere": {
+      "people": ["Union astronomique internationale", "Mike Brown", "Clyde Tombaugh"],
+      "place": "Prague, République tchèque",
+      "date": "24 août 2006"
+    },
+    "didYouKnow": "En 2006, la sonde New Horizons avait déjà décollé depuis sept mois vers Pluton en portant une partie des cendres de son découvreur Clyde Tombaugh.",
+    "legacy": "Dans les archives de 2046, le déclassement de Pluton reste le symbole d'une science humble capable de corriger ses propres dogmes face aux données.",
+    "impactScore": 6400,
+    "accentColor": "#38BDF8",
+    "sources": [
+      { "name": "Wikipedia — Pluton", "url": "https://fr.wikipedia.org/wiki/Pluton_(plan%C3%A8te_naine)" },
+      { "name": "IAU — Resolution B5", "url": "https://www.iau.org/news/pressreleases/detail/iau0603/" }
+    ],
+    "narration": "Approchez-vous, chers visiteurs ! En 2006, à Prague, les astronomes ont pris une décision courageuse : retirer à Pluton son titre de planète. Vous voyez, en science, changer d'avis devant de nouvelles preuves est la plus belle preuve de rigueur.",
+    "tags": ["astronomie", "pluton", "uai", "système-solaire"]
+  },
+  {
+    "id": "2006-aws-cloud",
+    "year": 2006,
+    "slot": 2,
+    "category": "tech",
+    "kind": "real",
+    "title": "Amazon Web Services invente le cloud à la demande",
+    "hook": "Comment une librairie en ligne a-t-elle transformé ses serveurs internes en infrastructure mondiale louée à l'heure ?",
+    "story": "Au début des années 2000, lancer un service web exigeait d'acheter des serveurs coûteux, de louer des baies en centre de données et d'attendre des mois de livraison. Chez Amazon, les ingénieurs peinaient eux-mêmes à dimensionner leurs machines pour absorber les pics de Noël tout en évitant le gaspillage le reste de l'année.\n\nEn mars 2006, Amazon Web Services lance S3 pour le stockage, suivi en août par EC2 pour la puissance de calcul élastique. Pour la première fois, n'importe quel développeur peut louer un serveur virtuel par carte bancaire en quelques minutes et ne payer que ce qu'il consomme réellement.\n\nCe basculement vers l'informatique en nuage a abaissé le coût de création des start-up et permis l'essor du streaming, du mobile et de l'intelligence artificielle. Presque toute l'économie numérique contemporaine repose encore sur ce modèle d'infrastructure mutualisée.",
+    "keyFacts": [
+      { "label": "Lancement d'Amazon S3", "value": "14 mars 2006" },
+      { "label": "Lancement d'Amazon EC2", "value": "25 août 2006" },
+      { "label": "Modèle tarifaire", "value": "Paiement à l'usage (à l'heure)" },
+      { "label": "Initiateurs", "value": "Andy Jassy, Chris Pinkham, Jeff Bezos" }
+    ],
+    "whoWhere": {
+      "people": ["Andy Jassy", "Chris Pinkham", "Jeff Bezos"],
+      "place": "Seattle, États-Unis",
+      "date": "Mars – Août 2006"
+    },
+    "didYouKnow": "L'idée initiale d'EC2 a été prototypée par une petite équipe basée au Cap, en Afrique du Sud, dirigée par Chris Pinkham et Benjamin Black.",
+    "legacy": "Vers 2046, l'héritage d'AWS se lit dans nos réseaux distribués souverains et sobres, nés de cette première séparation entre matériel physique et calcul logique.",
+    "impactScore": 7200,
+    "accentColor": "#818CF8",
+    "sources": [
+      { "name": "Wikipedia — Amazon Web Services", "url": "https://en.wikipedia.org/wiki/Amazon_Web_Services" },
+      { "name": "Wikipedia FR — Amazon Web Services", "url": "https://fr.wikipedia.org/wiki/Amazon_Web_Services" }
+    ],
+    "narration": "Regardez bien cette date : 2006. Avant cela, il fallait posséder ses propres machines pour exister sur Internet. Avec S3 et EC2, le calcul est devenu aussi fluide que l'électricité au bout d'une prise murale.",
+    "tags": ["cloud", "aws", "infrastructure", "web"]
+  },
+  {
+    "id": "2006-yunus-nobel",
+    "year": 2006,
+    "slot": 3,
+    "category": "society",
+    "kind": "real",
+    "title": "Muhammad Yunus, Nobel de la paix pour le microcrédit",
+    "hook": "Pourquoi prêter quelques dizaines de dollars sans garantie bancaire a-t-il mérité le prix Nobel de la paix ?",
+    "story": "Dans le Bangladesh des années 1970, les banques traditionnelles refusaient tout prêt aux paysans et artisanes sans patrimoine, les condamnant aux taux usuriers des prêteurs locaux. Professeur d'économie à l'université de Chittagong, Muhammad Yunus prête un jour 27 dollars de sa poche à 42 fabricants de tabourets en bambou du village de Jobra : tous le remboursent.\n\nIl fonde alors la Grameen Bank, institution pionnière du microcrédit fondée sur la confiance mutuelle et les groupes de solidarité, principalement destinée aux femmes. Le 13 octobre 2006, le comité Nobel d'Oslo décerne le prix Nobel de la paix conjointement à Muhammad Yunus et à la Grameen Bank.\n\nEn reconnaissant qu'une paix durable passe aussi par l'émancipation économique par le bas, ce prix a légitimé la microfinance mondiale tout en ouvrant un débat nécessaire sur ses dérives commerciales ultérieures.",
+    "keyFacts": [
+      { "label": "Annonce du Nobel", "value": "13 octobre 2006" },
+      { "label": "Premier prêt à Jobra", "value": "27 $ pour 42 personnes (1976)" },
+      { "label": "Fondation Grameen Bank", "value": "1983 (Bangladesh)" },
+      { "label": "Bénéficiaires principaux", "value": "Femmes en milieu rural" }
+    ],
+    "whoWhere": {
+      "people": ["Muhammad Yunus", "Grameen Bank"],
+      "place": "Oslo, Norvège / Dacca, Bangladesh",
+      "date": "13 octobre 2006"
+    },
+    "didYouKnow": "En 2006, plus de 95 % des emprunteurs de la Grameen Bank étaient des femmes, qui réinvestissaient majoritairement leurs revenus dans la santé et l'éducation de leurs enfants.",
+    "legacy": "Pour les citoyens de 2046, l'expérience de Yunus rappelle que l'innovation sociale compte autant que l'innovation technique pour bâtir une société résiliente.",
+    "impactScore": 6100,
+    "accentColor": "#F59E0B",
+    "sources": [
+      { "name": "NobelPrize.org — 2006 Peace Prize", "url": "https://www.nobelprize.org/prizes/peace/2006/yunus/facts/" },
+      { "name": "Wikipedia — Muhammad Yunus", "url": "https://fr.wikipedia.org/wiki/Muhammad_Yunus" }
+    ],
+    "narration": "Voici une leçon d'économie profondément humaine, chers visiteurs. En 2006, le prix Nobel de la paix a récompensé une idée simple : faire confiance à celles et ceux que les banques ignoraient, en leur prêtant quelques dollars pour bâtir leur autonomie.",
+    "tags": ["microcrédit", "nobel", "économie-sociale", "bangladesh"]
+  }
+]

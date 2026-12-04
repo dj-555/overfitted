@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2012-higgs-boson",
+    "year": 2012,
+    "slot": 1,
+    "category": "science",
+    "kind": "real",
+    "title": "Le boson de Higgs est enfin découvert",
+    "hook": "Comment les physiciens du CERN ont-ils prouvé l'existence de la particule qui donne leur masse aux autres ?",
+    "story": "Prédit dès 1964 par François Englert, Robert Brout et Peter Higgs, le boson de Higgs était la dernière pièce manquante du modèle standard de la physique des particules. Sans le champ associé à ce boson, les particules élémentaires n'auraient aucune masse et aucun atome ne pourrait se former.\n\nLe 4 juillet 2012, dans un amphithéâtre comble du CERN à Genève, les collaborations indépendantes ATLAS et CMS annoncent l'observation d'un nouveau boson d'une masse d'environ 125 GeV/c² avec un degré de certitude statistique de 5 sigma. L'émotion gagne Peter Higgs, présent dans la salle, qui essuie une larme.\n\nRécompensée par le prix Nobel de physique en 2013, cette découverte couronne près de cinquante ans de quête théorique et expérimentale et ouvre un nouveau chapitre pour comprendre la matière noire et l'énergie du vide.",
+    "keyFacts": [
+      { "label": "Date de l'annonce", "value": "4 juillet 2012 (CERN, Genève)" },
+      { "label": "Masse mesurée", "value": "Environ 125 GeV/c²" },
+      { "label": "Expériences", "value": "ATLAS et CMS (LHC)" },
+      { "label": "Prix Nobel de physique", "value": "2013 (François Englert et Peter Higgs)" }
+    ],
+    "whoWhere": {
+      "people": ["François Englert", "Peter Higgs", "Fabiola Gianotti", "Joe Incandela"],
+      "place": "CERN, Genève, Suisse",
+      "date": "4 juillet 2012"
+    },
+    "didYouKnow": "Pour détecter le boson de Higgs, le LHC a provoqué des centaines de millions de milliards de collisions de protons, car la particule se désintègre en une fraction infime de seconde.",
+    "legacy": "En 2046, la maîtrise de la physique des hautes énergies et des capteurs quantiques prolonge directement l'effort collectif qui a révélé le champ de Higgs.",
+    "impactScore": 8800,
+    "accentColor": "#38BDF8",
+    "sources": [
+      { "name": "CERN — Le boson de Higgs", "url": "https://home.cern/fr/science/physics/higgs-boson" },
+      { "name": "NobelPrize.org — 2013 Physics Prize", "url": "https://www.nobelprize.org/prizes/physics/2013/summary/" }
+    ],
+    "narration": "Voici un moment d'émotion pure pour toute la physique ! Le 4 juillet 2012, au CERN, deux équipes indépendantes annoncent avoir capté la signature du boson de Higgs, quarante-huit ans après sa prédiction sur papier.",
+    "tags": ["physique", "cern", "higgs", "nobel"]
+  },
+  {
+    "id": "2012-curiosity-landing",
+    "year": 2012,
+    "slot": 2,
+    "category": "space",
+    "kind": "real",
+    "title": "Curiosity se pose sur Mars avec la grue céleste",
+    "hook": "Comment la NASA a-t-elle déposé un laboratoire roulant de 900 kilos sur Mars grâce à un treuil volant ?",
+    "story": "Avec sa masse de près de 900 kilogrammes — celle d'une petite voiture —, le rover Curiosity était bien trop lourd pour les coussins gonflables utilisés lors des missions martiennes précédentes. Les ingénieurs du Jet Propulsion Laboratory ont dû inventer une manœuvre audacieuse surnommée « les sept minutes de terreur ».\n\nLe 6 août 2012 à 5 h 17 UTC, après un freinage atmosphérique et l'ouverture d'un parachute supersonique, un étage propulsé — la « grue céleste » (Sky Crane) — descend le rover au bout de câbles jusqu'au sol du cratère Gale, puis s'envole s'écraser plus loin.\n\nDès ses premiers mois, Curiosity prouve que le cratère Gale abritait jadis un lac d'eau douce, confirmant que Mars a été habitable par le passé.",
+    "keyFacts": [
+      { "label": "Atterrissage", "value": "6 août 2012 UTC (Cratère Gale)" },
+      { "label": "Masse du rover", "value": "899 kilogrammes" },
+      { "label": "Source d'énergie", "value": "Générateur nucléaire MMRTG" },
+      { "label": "Innovation", "value": "Système Sky Crane (grue céleste)" }
+    ],
+    "whoWhere": {
+      "people": ["Adam Steltzner", "John Grotzinger", "Équipe NASA / JPL"],
+      "place": "Cratère Gale, Mars",
+      "date": "6 août 2012"
+    },
+    "didYouKnow": "En raison du délai de transmission radio entre Mars et la Terre (environ 14 minutes), Curiosity était déjà posé — ou détruit — bien avant que les ingénieurs ne reçoivent le signal du début de sa descente.",
+    "legacy": "En 2046, la précision des atterrissages autonomes sur Mars et la Lune s'appuie directement sur l'architecture Sky Crane inaugurée par Curiosity.",
+    "impactScore": 7800,
+    "accentColor": "#60A5FA",
+    "sources": [
+      { "name": "NASA — Mars Science Laboratory Curiosity", "url": "https://science.nasa.gov/mission/msl-curiosity/" },
+      { "name": "Wikipedia — Curiosity (rover)", "url": "https://fr.wikipedia.org/wiki/Curiosity_(astromobile)" }
+    ],
+    "narration": "Sept minutes de terreur en direct de Mars ! En août 2012, une grue volante à rétrofusées a déposé en douceur les neuf cents kilos de Curiosity au fond du cratère Gale, où coulait autrefois de l'eau liquide.",
+    "tags": ["mars", "curiosity", "nasa", "exploration"]
+  },
+  {
+    "id": "2012-alexnet",
+    "year": 2012,
+    "slot": 3,
+    "category": "tech",
+    "kind": "real",
+    "title": "AlexNet déclenche l'essor du deep learning",
+    "hook": "Comment un réseau de neurones entraîné sur deux cartes graphiques de jeu vidéo a-t-il pulvérisé les records de vision artificielle ?",
+    "story": "Pendant des décennies, la reconnaissance d'images par ordinateur reposait sur des règles mathématiques écrites à la main par des experts. Les progrès stagnaient et les réseaux de neurones artificiels, jugés trop gourmands en calcul, étaient délaissés par une grande partie de la communauté.\n\nEn septembre 2012, lors du concours ImageNet (ILSVRC), le réseau convolutif profond AlexNet — conçu par Alex Krizhevsky, Ilya Sutskever et Geoffrey Hinton à l'université de Toronto — obtient un taux d'erreur top-5 de 15,3 %, écrasant le deuxième concurrent bloqué à 26,2 %. Leur secret : combiner l'immense base ImageNet avec la puissance parallèle de deux cartes graphiques grand public NVIDIA GTX 580.\n\nCe bond de plus de dix points déclenche immédiatement l'ère moderne de l'apprentissage profond, transformant la médecine, la traduction et l'ensemble de l'intelligence artificielle.",
+    "keyFacts": [
+      { "label": "Compétition", "value": "ImageNet ILSVRC 2012" },
+      { "label": "Erreur top-5 AlexNet", "value": "15,3 % (contre 26,2 % pour le 2e)" },
+      { "label": "Matériel utilisé", "value": "2 GPU NVIDIA GTX 580" },
+      { "label": "Auteurs", "value": "Alex Krizhevsky, Ilya Sutskever, Geoffrey Hinton" }
+    ],
+    "whoWhere": {
+      "people": ["Alex Krizhevsky", "Ilya Sutskever", "Geoffrey Hinton"],
+      "place": "Toronto, Canada",
+      "date": "Automne 2012"
+    },
+    "didYouKnow": "L'entraînement complet d'AlexNet sur 1,2 million d'images a pris cinq à six jours dans la chambre d'Alex Krizhevsky sur deux cartes graphiques achetées pour joueurs.",
+    "legacy": "Toute l'intelligence artificielle contemporaine et les assistants visuels de 2046 descendent en ligne directe de ces huit couches de neurones entraînées sur GPU.",
+    "impactScore": 8500,
+    "accentColor": "#818CF8",
+    "sources": [
+      { "name": "Wikipedia — AlexNet", "url": "https://en.wikipedia.org/wiki/AlexNet" },
+      { "name": "NeurIPS — ImageNet Classification with Deep CNNs", "url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" }
+    ],
+    "narration": "Voici le moment où l'intelligence artificielle a soudainement ouvert les yeux ! En 2012, trois chercheurs de Toronto entraînent un réseau de neurones sur deux cartes graphiques de jeu vidéo et laissent tous leurs rivaux loin derrière.",
+    "tags": ["ia", "deep-learning", "alexnet", "vision"]
+  }
+]

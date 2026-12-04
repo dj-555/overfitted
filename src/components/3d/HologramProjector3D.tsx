@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { narratorEngine } from '@/lib/narrator';
+import { getHistoryEventById } from '@/lib/history';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { MuseumSafeImage } from '@/components/ui/museum-safe-image';
 import { ProfessorAvatar } from '@/components/ui/professor-avatar';
@@ -100,6 +101,7 @@ export function HologramProjector3D() {
   if (!activeHologram) return null;
 
   const isOverlayBlocked = Boolean(activeModal || selectedWallMedia);
+  const histEvent = getHistoryEventById(activeHologram.id);
 
   return (
     <group position={[0, 0, -4.2]}>
@@ -275,7 +277,25 @@ export function HologramProjector3D() {
                     {activeHologram.description}
                   </p>
 
-                  {activeKnowledge?.aiSynthesis && (
+                  {histEvent && histEvent.keyFacts.length > 0 && (
+                    <div className="grid grid-cols-2 gap-1.5 pt-1">
+                      {histEvent.keyFacts.slice(0, 4).map((kf) => (
+                        <div
+                          key={kf.label}
+                          className="rounded-lg border border-cyan-300/25 bg-white/[0.06] px-2.5 py-1"
+                        >
+                          <div className="text-[9px] uppercase tracking-wider text-cyan-300">
+                            {kf.label}
+                          </div>
+                          <div className="truncate font-mono-tech text-[11px] font-bold text-white">
+                            {kf.value}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {activeKnowledge?.aiSynthesis && !histEvent && (
                     <div className="rounded-lg border-l-2 border-amber-300 bg-white/[0.06] px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-100">
                       <strong className="text-amber-300">Voix du Conservateur : </strong>
                       <span className="line-clamp-2">{activeKnowledge.aiSynthesis}</span>

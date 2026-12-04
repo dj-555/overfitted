@@ -1,0 +1,101 @@
+[
+  {
+    "id": "2040-orbital-solar-farms",
+    "year": 2040,
+    "slot": 1,
+    "category": "planet",
+    "kind": "projection",
+    "title": "Les fermes solaires orbitales transmettent leur énergie",
+    "hook": "Au-dessus des nuages, des centrales solaires géostationnaires envoient un flux continu vers la Terre.",
+    "story": "Sur Terre, l'énergie solaire reste soumise au cycle jour-nuit et à la couverture nuageuse. En extrapolant les démonstrateurs réels de transmission sans fil comme le projet européen SOLARIS de l'ESA et le programme japonais OHISAMA de la JAXA, cette projection de la chronologie 2046 du musée décrit la mise en service des premières fermes solaires orbitales.\n\nEn 2040, selon ce scénario, des miroirs légers assemblés en orbite géostationnaire captent un rayonnement solaire huit fois plus intense qu'au sol et le convertissent en faisceaux micro-ondes sûrs vers des antennes rectrices côtières.\n\nCette infrastructure complète la fusion terrestre et sécurise l'alimentation électrique continue des régions isolées.",
+    "keyFacts": [
+      { "label": "Projection flux", "value": "Énergie continue 24h/24, 365 j/an" },
+      { "label": "Base réelle", "value": "ESA SOLARIS & JAXA OHISAMA" },
+      { "label": "Orbite visée", "value": "Géostationnaire (35 786 km)" },
+      { "label": "Objectif sécurité", "value": "Faisceau micro-ondes basse densité" }
+    ],
+    "whoWhere": {
+      "people": ["Agences ESA et JAXA", "Ingénieurs en énergie spatiale"],
+      "place": "Orbite géostationnaire & stations rectrices",
+      "date": "2040 (projection)"
+    },
+    "didYouKnow": "En 2023, l'expérience spatiale MAPLE de Caltech a réussi pour la première fois à transmettre sans fil une petite quantité d'énergie solaire captée en orbite vers des récepteurs sur Terre.",
+    "legacy": "L'énergie solaire spatiale alimente les usines de capture directe du carbone de 2044 sans concurrencer les terres agricoles.",
+    "impactScore": 8600,
+    "accentColor": "#F59E0B",
+    "sources": [
+      {
+        "name": "Wikipedia — Space-based solar power",
+        "url": "https://en.wikipedia.org/wiki/Space-based_solar_power"
+      }
+    ],
+    "narration": "Là-haut, il n'y a jamais de nuages. Dans notre projection pour 2040, inspirée des programmes SOLARIS et OHISAMA, des centrales solaires en orbite envoient une énergie douce et continue vers nos réseaux.",
+    "tags": ["énergie", "solaire", "orbite", "projection"]
+  },
+  {
+    "id": "2040-coal-exit",
+    "year": 2040,
+    "slot": 2,
+    "category": "society",
+    "kind": "projection",
+    "title": "La dernière centrale à charbon s'éteint",
+    "hook": "Deux siècles après la révolution industrielle, la combustion du charbon pour l'électricité prend fin.",
+    "story": "Combustible fondateur de l'ère industrielle, le charbon a longtemps représenté la première source mondiale d'émissions de dioxyde de carbone liées à l'électricité. En prolongeant les engagements réels de sortie du charbon pris lors des COP climatiques et par la Powering Past Coal Alliance, cette projection de la chronologie 2046 du musée marque la fermeture symbolique de la dernière tranche charbonnière active.\n\nEn 2040, selon ce scénario, la combinaison des renouvelables, du stockage longue durée et des premiers réacteurs à fusion permet de débrancher les ultimes chaudières thermiques tout en reconvertissant les bassins miniers.\n\nPour le ChronoMusée, ce geste clôt l'âge fossile et ouvre l'ère de la stabilisation climatique.",
+    "keyFacts": [
+      { "label": "Projection jalon", "value": "0 centrale à charbon raccordée" },
+      { "label": "Base réelle", "value": "Powering Past Coal Alliance & COP" },
+      { "label": "Objectif climat", "value": "Baisse massive du CO₂ électrique" },
+      { "label": "Volet social", "value": "Reconversion des bassins industriels" }
+    ],
+    "whoWhere": {
+      "people": ["Coalitions climatiques internationales", "Syndicats et opérateurs réseaux"],
+      "place": "Réseaux électriques mondiaux",
+      "date": "2040 (projection)"
+    },
+    "didYouKnow": "En septembre 2024, le Royaume-Uni — pourtant berceau de la révolution industrielle au charbon — a fermé sa toute dernière centrale électrique à charbon à Ratcliffe-on-Soar.",
+    "legacy": "La fin du charbon prépare le basculement vers une planète négative en carbone atteint en 2045.",
+    "impactScore": 9100,
+    "accentColor": "#10B981",
+    "sources": [
+      {
+        "name": "Wikipedia — Coal phase-out",
+        "url": "https://en.wikipedia.org/wiki/Coal_phase-out"
+      }
+    ],
+    "narration": "Écoutez ce silence dans les anciennes cheminées industrielles. En 2040, notre chronologie célèbre l'extinction de la dernière centrale à charbon, deux cents ans après le début de l'âge de la vapeur.",
+    "tags": ["climat", "charbon", "transition", "projection"]
+  },
+  {
+    "id": "2040-mars-first-crew",
+    "year": 2040,
+    "slot": 3,
+    "category": "space",
+    "kind": "projection",
+    "title": "Les premiers équipages humains foulent Mars",
+    "hook": "Après six mois de transit, des astronautes posent le pied sur la planète rouge et testent la vie multiplanétaire.",
+    "story": "Depuis les sondes Viking des années 1970, l'exploration humaine de Mars constituait l'horizon lointain des agences spatiales. En extrapolant les architectures réelles du programme Artemis Moon-to-Mars de la NASA et des lanceurs lourds réutilisables, cette projection de la chronologie 2046 du musée retrace l'arrivée du premier équipage mixte international.\n\nEn 2040, selon ce scénario, quatre astronautes atterrissent dans la plaine d'Arcadia Planitia, où des réserves de glace d'eau souterraine avaient déjà été cartographiées. Ils déploient des serres gonflables et produisent leur propre oxygène in situ.\n\nCet exploit transforme l'humanité en espèce capable de vivre et d'observer au-delà de la Terre et de la Lune.",
+    "keyFacts": [
+      { "label": "Projection équipage", "value": "4 à 6 astronautes internationaux" },
+      { "label": "Base réelle", "value": "Architecture NASA Moon-to-Mars" },
+      { "label": "Objectif transit", "value": "6 à 7 mois de vol interplanétaire" },
+      { "label": "Ressource clé", "value": "Glace d'eau souterraine (ISRU)" }
+    ],
+    "whoWhere": {
+      "people": ["Équipage international Mars-1", "Agences spatiales partenaires"],
+      "place": "Arcadia Planitia, Mars",
+      "date": "2040 (projection)"
+    },
+    "didYouKnow": "L'instrument MOXIE embarqué sur le rover Perseverance a déjà prouvé sur Mars qu'il était possible de fabriquer de l'oxygène respirable à partir du dioxyde de carbone de l'atmosphère martienne.",
+    "legacy": "L'expérience martienne alimente l'ingénierie des habitats lunaires fermés à 99,4 % de 2042.",
+    "impactScore": 9400,
+    "accentColor": "#F97316",
+    "sources": [
+      {
+        "name": "Wikipedia — Human mission to Mars",
+        "url": "https://en.wikipedia.org/wiki/Human_mission_to_Mars"
+      }
+    ],
+    "narration": "Un pas dans la poussière rouge. Dans cette projection de 2040, préparée par les missions lunaires Artemis, les premiers équipages humains foulent Mars et apprennent à produire leur propre oxygène.",
+    "tags": ["mars", "astronautes", "exploration", "projection"]
+  }
+]

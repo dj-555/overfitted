@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2007-iphone",
+    "year": 2007,
+    "slot": 1,
+    "category": "tech",
+    "kind": "real",
+    "title": "L'iPhone réinvente le téléphone",
+    "hook": "Comment un écran tactile multipoint sans clavier physique a-t-il mis Internet dans toutes les poches ?",
+    "story": "En 2007, les téléphones mobiles se divisaient entre appareils à touches numériques et assistants professionnels encombrants dotés de stylets. La navigation web sur mobile restait lente, frustrante et limitée à des versions appauvries des sites.\n\nLe 9 janvier 2007, à San Francisco, Steve Jobs présente le premier iPhone : un iPod à écran large, un téléphone et un communicateur Internet réunis dans un seul boîtier. Commercialisé le 29 juin 2007, son écran capacitif multipoint de 3,5 pouces répond directement aux doigts et adapte son interface à chaque usage.\n\nAvec l'arrivée ultérieure de l'App Store, le smartphone est devenu l'outil universel de notre quotidien : appareil photo, GPS, portefeuille et fenêtre permanente sur le savoir mondial, tout en posant de nouveaux défis d'attention et de dépendance numérique.",
+    "keyFacts": [
+      { "label": "Présentation (keynote)", "value": "9 janvier 2007 (San Francisco)" },
+      { "label": "Sortie commerciale US", "value": "29 juin 2007" },
+      { "label": "Écran", "value": "3,5 pouces, verre tactile multipoint" },
+      { "label": "Mémoire initiale", "value": "4 Go ou 8 Go" }
+    ],
+    "whoWhere": {
+      "people": ["Steve Jobs", "Jony Ive", "Scott Forstall"],
+      "place": "San Francisco, États-Unis",
+      "date": "9 janvier 2007"
+    },
+    "didYouKnow": "Lors de la démonstration en direct de janvier 2007, le prototype d'iPhone plantait si souvent que les ingénieurs avaient préparé plusieurs appareils préchargés selon un ordre précis.",
+    "legacy": "En 2046, nos interfaces ambiantes et lunettes légères descendent directement de ce geste inaugural : toucher directement l'information du bout des doigts.",
+    "impactScore": 8200,
+    "accentColor": "#818CF8",
+    "sources": [
+      { "name": "Wikipedia — iPhone (1st generation)", "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)" },
+      { "name": "Wikipedia FR — iPhone (1re génération)", "url": "https://fr.wikipedia.org/wiki/IPhone_(1re_g%C3%A9n%C3%A9ration)" }
+    ],
+    "narration": "Souvenez-vous des téléphones à petits boutons en plastique ! En janvier 2007, Steve Jobs supprime le clavier pour laisser place à un écran de verre vivant. En quelques années, l'ordinateur personnel a quitté le bureau pour tenir dans la paume de la main.",
+    "tags": ["smartphone", "iphone", "design", "mobilité"]
+  },
+  {
+    "id": "2007-ips-cells",
+    "year": 2007,
+    "slot": 2,
+    "category": "health",
+    "kind": "real",
+    "title": "Les cellules iPS humaines : reprogrammer la vie",
+    "hook": "Comment remonter l'horloge biologique d'une cellule de peau humaine jusqu'à son état embryonnaire ?",
+    "story": "Pendant des décennies, la médecine régénérative se heurtait à un mur technique et éthique : obtenir des cellules souches pluripotentes, capables de devenir n'importe quel tissu du corps, nécessitait de recourir à des embryons humains. On pensait le destin d'une cellule adulte pratiquement irréversible.\n\nEn novembre 2007, l'équipe de Shinya Yamanaka à l'université de Kyoto — et simultanément celle de James Thomson aux États-Unis — publie une percée historique. En introduisant seulement quatre facteurs de transcription génétique (Oct3/4, Sox2, Klf4 et c-Myc), Yamanaka reprogramme des cellules de peau humaine adultes en cellules souches pluripotentes induites (iPS).\n\nRécompensée par le prix Nobel de médecine en 2012, cette découverte permet aujourd'hui de modéliser des maladies génétiques en laboratoire, de tester des médicaments sans risque et de préparer des greffes tissulaires personnalisées sans rejet immunitaire.",
+    "keyFacts": [
+      { "label": "Publication clé", "value": "Novembre 2007 (revue Cell)" },
+      { "label": "Facteurs de Yamanaka", "value": "4 gènes (Oct3/4, Sox2, Klf4, c-Myc)" },
+      { "label": "Reconnaissance", "value": "Prix Nobel de médecine 2012" },
+      { "label": "Origine", "value": "Cellules de peau adultes humaines" }
+    ],
+    "whoWhere": {
+      "people": ["Shinya Yamanaka", "James Thomson"],
+      "place": "Kyoto, Japon / Madison, États-Unis",
+      "date": "Novembre 2007"
+    },
+    "didYouKnow": "Avant d'identifier les quatre gènes décisifs, Shinya Yamanaka et son équipe avaient dû passer au crible une liste de 24 gènes candidats chez la souris.",
+    "legacy": "La médecine préventive et l'impression d'organes sur mesure de 2046 puisent directement dans cette capacité à réinitialiser le programme cellulaire.",
+    "impactScore": 8400,
+    "accentColor": "#34D399",
+    "sources": [
+      { "name": "NobelPrize.org — Shinya Yamanaka", "url": "https://www.nobelprize.org/prizes/medicine/2012/yamanaka/facts/" },
+      { "name": "Wikipedia — Induced pluripotent stem cell", "url": "https://en.wikipedia.org/wiki/Induced_pluripotent_stem_cell" }
+    ],
+    "narration": "Voici l'une des plus grandes prouesses de la biologie moderne. En 2007, Shinya Yamanaka montre qu'avec quatre gènes seulement, une simple cellule de peau retrouve la jeunesse de ses débuts et peut redevenir neurone ou cellule cardiaque.",
+    "tags": ["biologie", "cellules-souches", "médecine", "nobel"]
+  },
+  {
+    "id": "2007-ipcc-nobel",
+    "year": 2007,
+    "slot": 3,
+    "category": "planet",
+    "kind": "real",
+    "title": "Le GIEC et Al Gore, Nobel pour le climat",
+    "hook": "Quand la diplomatie internationale a-t-elle reconnu le dérèglement climatique comme un enjeu de paix mondiale ?",
+    "story": "En 2007, le consensus scientifique sur le réchauffement climatique est encore régulièrement contesté dans le débat public. Pourtant, le quatrième rapport d'évaluation du GIEC, publié cette année-là, affirme avec une certitude sans précédent que le réchauffement du système climatique est sans équivoque et très probablement dû aux activités humaines.\n\nLe 12 octobre 2007, le comité Nobel norvégien attribue le prix Nobel de la paix conjointement au GIEC, présidé par Rajendra Pachauri, et à l'ancien vice-président américain Al Gore, auteur du documentaire « Une vérité qui dérange ». Le comité souligne le lien direct entre crise climatique, raréfaction des ressources et risques de conflits.\n\nCette distinction propulse l'expertise climatique au sommet de l'agenda politique mondial, ouvrant le chemin qui mènera, huit ans plus tard, à l'Accord de Paris.",
+    "keyFacts": [
+      { "label": "Date du prix Nobel", "value": "12 octobre 2007" },
+      { "label": "Rapport scientifique", "value": "4e rapport du GIEC (AR4, 2007)" },
+      { "label": "Lauréats", "value": "GIEC et Al Gore" },
+      { "label": "Président du GIEC", "value": "Rajendra Pachauri" }
+    ],
+    "whoWhere": {
+      "people": ["Al Gore", "Rajendra Pachauri", "Chercheurs du GIEC"],
+      "place": "Oslo, Norvège / Genève, Suisse",
+      "date": "12 octobre 2007"
+    },
+    "didYouKnow": "Le prix Nobel décerné au GIEC revenait collectivement à une organisation mobilisant des milliers de scientifiques bénévoles issus de plus de 130 pays.",
+    "legacy": "À l'horizon 2046, la gouvernance climatique mondiale s'appuie toujours sur cette alliance entre science collective rigoureuse et alerte citoyenne.",
+    "impactScore": 6900,
+    "accentColor": "#10B981",
+    "sources": [
+      { "name": "NobelPrize.org — 2007 Peace Prize", "url": "https://www.nobelprize.org/prizes/peace/2007/press-release/" },
+      { "name": "Wikipedia — GIEC", "url": "https://fr.wikipedia.org/wiki/Groupe_d%27experts_intergouvernemental_sur_l%27%C3%A9volution_du_climat" }
+    ],
+    "narration": "En 2007, chers visiteurs, le climat entre officiellement dans l'histoire de la paix mondiale. En récompensant le GIEC et Al Gore, le jury Nobel rappelle qu'un climat instable menace directement l'équilibre de nos sociétés.",
+    "tags": ["climat", "giec", "nobel", "environnement"]
+  }
+]

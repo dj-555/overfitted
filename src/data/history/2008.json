@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2008-lhc-first-beam",
+    "year": 2008,
+    "slot": 1,
+    "category": "science",
+    "kind": "real",
+    "title": "Le LHC lance son premier faisceau",
+    "hook": "Comment un anneau souterrain de 27 kilomètres a-t-il recréé les conditions d'énergie des premiers instants de l'Univers ?",
+    "story": "Pour sonder la structure intime de la matière au-delà du modèle standard, les physiciens du CERN avaient besoin d'une machine d'une puissance inédite. Pendant plus de dix ans, des milliers d'ingénieurs et de chercheurs de plus de cent nationalités ont assemblé le Grand collisionneur de hadrons (LHC) à 100 mètres sous la frontière franco-suisse.\n\nLe 10 septembre 2008, à 10 h 28, le premier faisceau de protons accomplit un tour complet de l'anneau de 27 kilomètres, refroidi à 1,9 kelvin par de l'hélium superfluide. Malgré un incident électrique survenu neuf jours plus tard qui imposera un an de réparations, la machine prouve sa viabilité.\n\nLe LHC a permis d'explorer des énergies jamais atteintes en laboratoire, ouvrant la voie à la découverte du boson de Higgs en 2012 et à la coopération scientifique ouverte à l'échelle planétaire.",
+    "keyFacts": [
+      { "label": "Premier faisceau", "value": "10 septembre 2008" },
+      { "label": "Circonférence", "value": "27 kilomètres" },
+      { "label": "Profondeur", "value": "Environ 100 mètres sous terre" },
+      { "label": "Température des aimants", "value": "1,9 K (−271,3 °C)" }
+    ],
+    "whoWhere": {
+      "people": ["Lyn Evans", "Robert Aymar", "Équipes du CERN"],
+      "place": "Meyrin (Genève), Suisse / Pays de Gex, France",
+      "date": "10 septembre 2008"
+    },
+    "didYouKnow": "L'intérieur du tube où circulent les protons du LHC est plus froid que l'espace intersidéral et présente un vide plus poussé que celui autour de la Lune.",
+    "legacy": "La physique fondamentale de 2046 hérite directement des détecteurs géants et du partage massif de données scientifiques inventés au CERN.",
+    "impactScore": 7900,
+    "accentColor": "#38BDF8",
+    "sources": [
+      { "name": "CERN — LHC First Beam", "url": "https://home.cern/science/accelerators/large-hadron-collider" },
+      { "name": "Wikipedia — Grand collisionneur de hadrons", "url": "https://fr.wikipedia.org/wiki/Grand_collisionneur_de_hadrons" }
+    ],
+    "narration": "Descendez avec moi à cent mètres sous la frontière franco-suisse ! Le 10 septembre 2008, les premiers protons parcourent les vingt-sept kilomètres du LHC. Cette cathédrale de science allait bientôt nous révéler les secrets de la masse.",
+    "tags": ["physique", "cern", "lhc", "particules"]
+  },
+  {
+    "id": "2008-bitcoin-paper",
+    "year": 2008,
+    "slot": 2,
+    "category": "tech",
+    "kind": "real",
+    "title": "Satoshi Nakamoto publie le livre blanc de Bitcoin",
+    "hook": "Comment un texte de neuf pages signé d'un pseudonyme a-t-il résolu l'énigme de la monnaie numérique sans banque ?",
+    "story": "En octobre 2008, alors que la crise financière mondiale ébranle la confiance dans les grandes banques, les systèmes de paiement en ligne dépendent tous d'intermédiaires centraux pour empêcher qu'un même euro numérique ne soit dépensé deux fois.\n\nLe 31 octobre 2008, un auteur ou collectif inconnu sous le pseudonyme de Satoshi Nakamoto publie sur une liste de diffusion cryptographique un document de neuf pages intitulé « Bitcoin: A Peer-to-Peer Electronic Cash System ». Il y décrit un registre public partagé — la blockchain — sécurisé par la preuve de travail cryptographique.\n\nAu-delà de la spéculation financière qui suivra, ce texte a inauguré l'ère des registres distribués, de la cryptographie appliquée au consensus et de nouveaux modèles de souveraineté numérique.",
+    "keyFacts": [
+      { "label": "Date de publication", "value": "31 octobre 2008" },
+      { "label": "Longueur du texte", "value": "9 pages" },
+      { "label": "Auteur", "value": "Satoshi Nakamoto (pseudonyme)" },
+      { "label": "Mécanisme clé", "value": "Preuve de travail (Proof of Work)" }
+    ],
+    "whoWhere": {
+      "people": ["Satoshi Nakamoto"],
+      "place": "Liste de diffusion cryptographique (Internet)",
+      "date": "31 octobre 2008"
+    },
+    "didYouKnow": "L'identité réelle de Satoshi Nakamoto reste l'un des plus grands mystères de l'histoire informatique : il a disparu des échanges publics en 2011.",
+    "legacy": "En 2046, les protocoles de vérification citoyenne et les registres P2P du musée s'inspirent de cette idée fondatrice : prouver la vérité par les mathématiques plutôt que par un tiers unique.",
+    "impactScore": 7600,
+    "accentColor": "#818CF8",
+    "sources": [
+      { "name": "Wikipedia — Bitcoin", "url": "https://en.wikipedia.org/wiki/Bitcoin" },
+      { "name": "Bitcoin.org — Whitepaper", "url": "https://bitcoin.org/bitcoin.pdf" }
+    ],
+    "narration": "Neuf pages seulement, publiées le 31 octobre 2008 sous un nom d'emprunt. Satoshi Nakamoto venait de proposer une monnaie sans banque centrale, reposant sur un grand livre comptable vérifiable par tous.",
+    "tags": ["bitcoin", "cryptographie", "blockchain", "p2p"]
+  },
+  {
+    "id": "2008-phoenix-ice",
+    "year": 2008,
+    "slot": 3,
+    "category": "space",
+    "kind": "real",
+    "title": "Phoenix touche de la glace d'eau sur Mars",
+    "hook": "Comment un bras robotique creusant le sol arctique martien a-t-il apporté la preuve directe de glace d'eau ?",
+    "story": "Pendant des années, les sondes en orbite autour de Mars avaient détecté des indices d'hydrogène sous la surface polaire, laissant soupçonner la présence de glace d'eau. Mais personne n'avait encore touché ni analysé directement cette glace in situ.\n\nPosé le 25 mai 2008 dans les plaines nordiques de Vastitas Borealis, l'atterrisseur Phoenix de la NASA creuse de petites tranchées grâce à son bras robotique de 2,35 mètres. Le 19 juin 2008, des images montrent que de petits éclats blancs mis au jour dans la tranchée « Dodo-Goldilocks » ont disparu en quatre jours par sublimation : la NASA confirme officiellement le 20 juin qu'il s'agit bien de glace d'eau.\n\nCette confirmation directe a transformé Mars d'un simple désert minéral en un environnement où l'eau existe sous forme solide, ressource cruciale pour la recherche de traces de vie passée et les futures missions humaines.",
+    "keyFacts": [
+      { "label": "Atterrissage sur Mars", "value": "25 mai 2008 (Vastitas Borealis)" },
+      { "label": "Confirmation de la glace", "value": "20 juin 2008 (NASA)" },
+      { "label": "Longueur du bras robotique", "value": "2,35 mètres" },
+      { "label": "Durée de la mission", "value": "157 sols martiens (mai–novembre 2008)" }
+    ],
+    "whoWhere": {
+      "people": ["Peter Smith", "Équipe NASA Phoenix", "JPL / Université de l'Arizona"],
+      "place": "Vastitas Borealis, Mars",
+      "date": "20 juin 2008"
+    },
+    "didYouKnow": "En plus de la glace d'eau, Phoenix a observé de la neige tombant des nuages martiens avant qu'elle ne se vaporise avant d'atteindre le sol.",
+    "legacy": "En 2046, l'approvisionnement en eau des premiers équipages martiens repose directement sur la cartographie de glace inaugurée par Phoenix.",
+    "impactScore": 6700,
+    "accentColor": "#60A5FA",
+    "sources": [
+      { "name": "NASA — Phoenix Mars Lander", "url": "https://science.nasa.gov/mission/phoenix/" },
+      { "name": "Wikipedia — Phoenix (spacecraft)", "url": "https://en.wikipedia.org/wiki/Phoenix_(spacecraft)" }
+    ],
+    "narration": "Regardez ces tranchées creusées dans le grand nord martien en 2008. En quatre jours, des morceaux blancs ont disparu sous le soleil : Phoenix venait de toucher et de prouver la présence de glace d'eau sur Mars.",
+    "tags": ["mars", "nasa", "phoenix", "eau"]
+  }
+]

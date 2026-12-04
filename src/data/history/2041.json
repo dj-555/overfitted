@@ -1,0 +1,101 @@
+[
+  {
+    "id": "2041-blue-pact",
+    "year": 2041,
+    "slot": 1,
+    "category": "planet",
+    "kind": "projection",
+    "title": "Le Pacte Bleu protège 30 % des océans",
+    "hook": "Les sanctuaires de haute mer forment un réseau continu qui régénère les stocks halieutiques et les cétacés.",
+    "story": "Pendant longtemps, moins de 3 % de la haute mer bénéficiait d'une protection effective, laissant les eaux internationales exposées à la surpêche et au chalutage profond. En extrapolant le traité réel BBNJ de l'ONU sur la biodiversité en haute mer (adopté en 2023) et l'objectif 30x30, cette projection de la chronologie 2046 du musée décrit la signature opérationnelle du Pacte Bleu.\n\nEn 2041, selon ce scénario, 30 % des océans du globe deviennent des aires marines intégralement protégées, surveillées par constellations satellites et drones acoustiques autonomes. Les couloirs migratoires des baleines et des thons retrouvent leur continuité.\n\nPour le ChronoMusée, la santé des océans est indissociable du bilan carbone planétaire de 2045.",
+    "keyFacts": [
+      { "label": "Projection surface", "value": "30 % des océans en aires protégées" },
+      { "label": "Base réelle", "value": "Traité ONU Haute Mer (BBNJ, 2023)" },
+      { "label": "Objectif halieutique", "value": "Reconstitution des grands pélagiques" },
+      { "label": "Surveillance", "value": "Satellites AIS & bouées acoustiques" }
+    ],
+    "whoWhere": {
+      "people": ["États signataires du traité BBNJ", "Biologistes marins"],
+      "place": "Haute mer et bassins océaniques",
+      "date": "2041 (projection)"
+    },
+    "didYouKnow": "En mars 2023, les États membres de l'ONU ont adopté le traité historique BBNJ (High Seas Treaty), premier cadre juridique contraignant pour protéger la biodiversité au-delà des juridictions nationales.",
+    "legacy": "Le Pacte Bleu complète l'objectif terrestre 30x30 atteint en 2043 et restaure le puits de carbone océanique.",
+    "impactScore": 8700,
+    "accentColor": "#0284C7",
+    "sources": [
+      {
+        "name": "Wikipedia — Marine protected area",
+        "url": "https://en.wikipedia.org/wiki/Marine_protected_area"
+      }
+    ],
+    "narration": "Voici le poumon bleu de la planète. En prolongeant le traité réel de l'ONU sur la haute mer, notre projection de 2041 protège trente pour cent des océans et rend la paix aux grands migrateurs.",
+    "tags": ["océans", "biodiversité", "pacte-bleu", "projection"]
+  },
+  {
+    "id": "2041-quantum-internet",
+    "year": 2041,
+    "slot": 2,
+    "category": "tech",
+    "kind": "projection",
+    "title": "L'internet quantique relie les continents",
+    "hook": "Des répéteurs à intrication distribuent des clés inviolables par les lois mêmes de la physique.",
+    "story": "Alors que la montée en puissance des ordinateurs quantiques menaçait le chiffrement classique RSA, les réseaux de télécommunication ont dû se réinventer. En s'appuyant sur les expériences réelles de distribution quantique de clés (QKD) par satellite comme Micius et les réseaux pilotes européens EuroQCI, cette projection de la chronologie 2046 du musée raconte l'interconnexion quantique intercontinentale.\n\nEn 2041, selon ce scénario prospectif, des répéteurs quantiques à mémoires optiques relaient des photons intriqués entre Europe, Amériques et Asie, couplés à des satellites en orbite moyenne. Toute tentative d'interception modifie l'état quantique et se trahit instantanément.\n\nCette infrastructure garantit l'intégrité des archives scientifiques et civiques jusqu'en 2046.",
+    "keyFacts": [
+      { "label": "Projection portée", "value": "Liaison intercontinentale par répéteurs" },
+      { "label": "Base réelle", "value": "EuroQCI & satellite quantique Micius" },
+      { "label": "Objectif sécurité", "value": "Inviolabilité physique (QKD)" },
+      { "label": "Couplage", "value": "Fibres terrestres + relais orbitaux" }
+    ],
+    "whoWhere": {
+      "people": ["Physiciens de l'information quantique", "Consortiums EuroQCI et QuTech"],
+      "place": "Réseaux optiques intercontinentaux",
+      "date": "2041 (projection)"
+    },
+    "didYouKnow": "En 2017, le satellite chinois Micius a réalisé la première visioconférence intercontinentale chiffrée par distribution quantique de clés entre Pékin et Vienne sur plus de 7 600 km.",
+    "legacy": "L'internet quantique prépare la synchronisation de la mémoire quantique de la civilisation en 2046.",
+    "impactScore": 8400,
+    "accentColor": "#A855F7",
+    "sources": [
+      {
+        "name": "Wikipedia — Quantum network",
+        "url": "https://en.wikipedia.org/wiki/Quantum_network"
+      }
+    ],
+    "narration": "Ici, l'information est protégée par les lois de la physique quantique. Dans cette projection de 2041, des répéteurs optiques relient les continents sans qu'aucune écoute ne puisse rester invisible.",
+    "tags": ["quantique", "réseau", "cryptographie", "projection"]
+  },
+  {
+    "id": "2041-healthspan",
+    "year": 2041,
+    "slot": 3,
+    "category": "health",
+    "kind": "projection",
+    "title": "Vivre plus longtemps en bonne santé",
+    "hook": "La médecine ne cherche plus seulement à prolonger les années, mais à préserver la vitalité jusqu'au grand âge.",
+    "story": "Pendant le XXe siècle, l'espérance de vie a bondi, mais les dernières décennies restaient souvent marquées par les maladies chroniques et la dépendance. En extrapolant les recherches réelles en géroscience sur les sénolytiques et la reprogrammation épigénétique partielle, cette projection de la chronologie 2046 du musée met l'accent sur le « healthspan », la durée de vie en bonne santé.\n\nEn 2041, selon ce scénario, des thérapies ciblées éliminent les cellules sénescentes inflammatoires et retardent l'apparition des pathologies cardiovasculaires et neurodégénératives. La prévention personnalisée devient accessible dans les soins courants.\n\nPour le musée, ce progrès redéfinit la solidarité entre générations et le temps consacré à la transmission.",
+    "keyFacts": [
+      { "label": "Projection gain", "value": "+10 à 12 ans en autonomie" },
+      { "label": "Base réelle", "value": "Géroscience & thérapies sénolytiques" },
+      { "label": "Objectif OMS", "value": "Réduction des maladies chroniques" },
+      { "label": "Approche", "value": "Prévention métabolique et cellulaire" }
+    ],
+    "whoWhere": {
+      "people": ["Chercheurs en géroscience", "Médecins de santé préventive"],
+      "place": "Systèmes de santé publique",
+      "date": "2041 (projection)"
+    },
+    "didYouKnow": "En 2012, Shinya Yamanaka a reçu le prix Nobel de médecine pour avoir montré que quatre facteurs génétiques suffisent à ramener une cellule adulte à un état jeune et pluripotent.",
+    "legacy": "Cette médecine préventive s'élargit à toute la population grâce aux thérapies ARN personnalisées de 2043.",
+    "impactScore": 8200,
+    "accentColor": "#F43F5E",
+    "sources": [
+      {
+        "name": "Wikipedia — Life extension",
+        "url": "https://en.wikipedia.org/wiki/Life_extension"
+      }
+    ],
+    "narration": "L'enjeu n'est pas d'ajouter des années figées, mais de garder l'élan et la curiosité intactes. En 2041, notre projection montre comment la géroscience préserve l'autonomie jusqu'au grand âge.",
+    "tags": ["santé", "longévité", "géroscience", "projection"]
+  }
+]

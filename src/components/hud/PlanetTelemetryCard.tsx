@@ -2,6 +2,7 @@
 
 import { Compass, ExternalLink, Globe2, Orbit, Sparkles, X } from 'lucide-react';
 import { getChamberMeta } from '@/lib/catalog';
+import { getHistoryEventsForYear } from '@/lib/history';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { MuseumSafeImage } from '@/components/ui/museum-safe-image';
 
@@ -37,6 +38,7 @@ export function PlanetTelemetryCard() {
 
   const leadMedia = activeKnowledge?.media?.[0];
   const isLocked2046 = !isWing && year === 2046 && !unlocked2046;
+  const yearEvents = !isWing ? getHistoryEventsForYear(year) : [];
 
   return (
     <aside className="pointer-events-auto fixed right-4 top-20 z-30 w-[calc(100vw-2rem)] max-w-sm rounded-3xl border border-white/15 bg-[#050811]/85 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-2xl transition-all">
@@ -106,10 +108,40 @@ export function PlanetTelemetryCard() {
         </div>
       </div>
 
-      {/* Live AI / Historical Plaque */}
-      <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-slate-200">
-        {activeKnowledge?.aiSynthesis || leadMedia?.description || meta.breakthrough}
-      </p>
+      {/* Compact 01 · 02 · 03 Events List with Mini Thumbnails */}
+      {yearEvents.length > 0 ? (
+        <div className="mt-3 space-y-1.5">
+          <div className="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-amber-300">
+            Les 3 Grands Événements ({year})
+          </div>
+          {yearEvents.map((ev) => (
+            <div
+              key={ev.id}
+              className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-1.5"
+            >
+              <div className="h-9 w-12 shrink-0 overflow-hidden rounded-lg">
+                <MuseumSafeImage
+                  src={ev.image?.url}
+                  alt={ev.title}
+                  year={year}
+                  sourceName={ev.image?.credit}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="font-mono-tech text-[9px] text-cyan-300">
+                  0{ev.slot} · {ev.kind === 'real' ? 'ARCHIVE RÉELLE' : 'PROJECTION 2046'}
+                </div>
+                <div className="truncate text-[11px] font-semibold text-white">{ev.title}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-slate-200">
+          {activeKnowledge?.aiSynthesis || leadMedia?.description || meta.breakthrough}
+        </p>
+      )}
 
       {/* Live Open-Meteo Telemetry Strip for Wings II & III */}
       {activeKnowledge?.telemetry && (

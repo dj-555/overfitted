@@ -3,6 +3,7 @@ import rawGlitches from '@/data/glitches.json';
 import rawCards from '@/data/casino-cards.json';
 import rawAnomalies from '@/data/detective-anomalies.json';
 import rawVerifiedMedia from '@/data/verified-media.json';
+import { getHistoryEventsForYear, toEnrichedMedia } from '@/lib/history';
 import type { EnrichedMedia, KnowledgePayload } from '@/types/knowledge';
 import type {
   CasinoCard,
@@ -32,6 +33,10 @@ export function getVerifiedMediaForRoom(year: number, wing: WingType = 'main'): 
   const safeYear = Math.min(2046, Math.max(2006, Math.round(year)));
   if (wing === 'explorer') return VERIFIED_MEDIA.wings.explorer ?? [];
   if (wing === 'ocean') return VERIFIED_MEDIA.wings.ocean ?? [];
+  const historyEvents = getHistoryEventsForYear(safeYear);
+  if (historyEvents.length >= 3) {
+    return historyEvents.map(toEnrichedMedia);
+  }
   return VERIFIED_MEDIA.years[String(safeYear)] ?? VERIFIED_MEDIA.years['2026'] ?? [];
 }
 
@@ -192,29 +197,56 @@ export function getChamberMeta(year: number): YearChamberMeta {
  * from YEAR_TOPICS so every single Earth (2006-2046) is a full walkable museum.
  */
 export function getExhibitsForYear(year: number, allExhibits: ExhibitArtifact[]): ExhibitArtifact[] {
-  const roomMedia = getVerifiedMediaForRoom(year, 'main');
-  const direct = allExhibits
-    .filter((e) => e.year === year && e.wing === 'main')
-    .map((ex, idx) => {
-      const m = roomMedia[idx % Math.max(1, roomMedia.length)];
+  const eraInfo = getEraForYear(year);
+  const direct = allExhibits.filter((e) => e.year === year && e.wing === 'main');
+  const historyEvents = getHistoryEventsForYear(year);
+
+  if (historyEvents.length >= 3) {
+    const shapes: ExhibitArtifact['shape'][] = ['icosahedron', 'torusKnot', 'octahedron'];
+    return historyEvents.map((ev, idx) => {
+      const legacy = direct[idx];
       return {
-        ...ex,
-        imageUrl: ex.imageUrl || m?.imageUrl,
-        sourceName: ex.sourceName || m?.sourceName,
-        sourceUrl: ex.sourceUrl || m?.sourceUrl,
+        id: legacy?.glitchId ? legacy.id : ev.id,
+        year: ev.year,
+        wing: 'main',
+        era: eraInfo.era,
+        title: ev.title,
+        subtitle: ev.hook,
+        summary: ev.story,
+        impactScore: legacy?.impactScore ?? ev.impactScore,
+        eraMultiplier: eraInfo.multiplier,
+        shape: legacy?.shape ?? shapes[idx % shapes.length],
+        accentColor: ev.accentColor,
+        vipLocked: legacy?.vipLocked ?? (year === 2046 && idx === 0),
+        tags: ev.tags,
+        glitchId: legacy?.glitchId,
+        imageUrl: ev.image?.url,
+        sourceName: ev.image?.credit ?? ev.sources[0]?.name,
+        sourceUrl: ev.image?.sourceUrl ?? ev.sources[0]?.url,
       };
     });
+  }
+
+  const roomMedia = getVerifiedMediaForRoom(year, 'main');
+  const mappedDirect = direct.map((ex, idx) => {
+    const m = roomMedia[idx % Math.max(1, roomMedia.length)];
+    return {
+      ...ex,
+      imageUrl: ex.imageUrl || m?.imageUrl,
+      sourceName: ex.sourceName || m?.sourceName,
+      sourceUrl: ex.sourceUrl || m?.sourceUrl,
+    };
+  });
   const meta = getChamberMeta(year);
-  const eraInfo = getEraForYear(year);
 
-  if (direct.length >= 3) return direct;
+  if (mappedDirect.length >= 3) return mappedDirect;
 
-  const m0 = roomMedia[direct.length % Math.max(1, roomMedia.length)] ?? roomMedia[0];
-  const m1 = roomMedia[(direct.length + 1) % Math.max(1, roomMedia.length)] ?? roomMedia[1] ?? m0;
-  const m2 = roomMedia[(direct.length + 2) % Math.max(1, roomMedia.length)] ?? roomMedia[2] ?? m0;
+  const m0 = roomMedia[mappedDirect.length % Math.max(1, roomMedia.length)] ?? roomMedia[0];
+  const m1 = roomMedia[(mappedDirect.length + 1) % Math.max(1, roomMedia.length)] ?? roomMedia[1] ?? m0;
+  const m2 = roomMedia[(mappedDirect.length + 2) % Math.max(1, roomMedia.length)] ?? roomMedia[2] ?? m0;
 
   const generated: ExhibitArtifact[] = [
-    ...direct,
+    ...mappedDirect,
     {
       id: `proc-${year}- archive`,
       year,

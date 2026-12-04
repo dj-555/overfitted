@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2023-osiris-rex",
+    "year": 2023,
+    "slot": 1,
+    "category": "space",
+    "kind": "real",
+    "title": "OSIRIS-REx ramène un morceau de l'astéroïde Bennu",
+    "hook": "Après sept ans et six milliards de kilomètres, une capsule dépose dans le désert de l'Utah 121 grammes de poussière primitive.",
+    "story": "Les astéroïdes carbonés comme Bennu sont des capsules temporelles intactes de la formation du Système solaire, il y a 4,5 milliards d'années. Lancée en septembre 2016 par la NASA, la sonde OSIRIS-REx atteint Bennu en 2018 et prélève des roches à sa surface en octobre 2020.\n\nLe 24 septembre 2023, la sonde largue sa capsule de retour qui traverse l'atmosphère et se pose sous parachute dans le désert de l'Utah. L'ouverture du collecteur révèle 121,6 grammes de roches et de poussières sombres, soit plus du double de l'objectif minimal de 60 grammes.\n\nLes premières analyses montrent des minéraux argileux riches en eau et des composés organiques carbonés, éclairant l'origine des ingrédients qui ont rendu la Terre habitable.",
+    "keyFacts": [
+      { "label": "Retour sur Terre", "value": "24 septembre 2023 (Utah)" },
+      { "label": "Masse rapportée", "value": "121,6 grammes (record astéroïdal)" },
+      { "label": "Cible", "value": "Astéroïde (101955) Bennu" },
+      { "label": "Responsable scientifique", "value": "Dante Lauretta (Univ. Arizona / NASA)" }
+    ],
+    "whoWhere": {
+      "people": ["Dante Lauretta", "Équipes NASA Goddard & Lockheed Martin"],
+      "place": "Désert de l'Utah, États-Unis / Astéroïde Bennu",
+      "date": "24 septembre 2023"
+    },
+    "didYouKnow": "Après avoir largué sa capsule vers la Terre, la sonde OSIRIS-REx a poursuivi sa route sous le nom d'OSIRIS-APEX pour étudier l'astéroïde Apophis en 2029.",
+    "legacy": "En 2046, les échantillons de Bennu, conservés en partie pour les générations futures, servent encore de référence sur les origines de l'eau terrestre.",
+    "impactScore": 8000,
+    "accentColor": "#78716C",
+    "sources": [
+      { "name": "NASA — OSIRIS-REx", "url": "https://science.nasa.gov/mission/osiris-rex/" },
+      { "name": "Wikipedia — OSIRIS-REx", "url": "https://en.wikipedia.org/wiki/OSIRIS-REx" }
+    ],
+    "narration": "Sept ans de voyage et six milliards de kilomètres parcourus pour cent vingt et un grammes de poussière noire. En septembre 2023, OSIRIS-REx dépose dans l'Utah des fragments intacts de la naissance du Système solaire.",
+    "tags": ["osiris-rex", "bennu", "astéroïde", "nasa"]
+  },
+  {
+    "id": "2023-casgevy",
+    "year": 2023,
+    "slot": 2,
+    "category": "health",
+    "kind": "real",
+    "title": "Casgevy : première thérapie CRISPR approuvée",
+    "hook": "Onze ans après la découverte des ciseaux moléculaires CRISPR-Cas9, un premier traitement génétique reçoit le feu vert médical.",
+    "story": "Découverts en 2012 par Emmanuelle Charpentier et Jennifer Doudna, les ciseaux génétiques CRISPR-Cas9 permettaient déjà de modifier l'ADN en laboratoire, mais leur passage à un médicament approuvé chez l'humain exigeait des années de validation clinique.\n\nEn novembre 2023 au Royaume-Uni (MHRA), puis le 8 décembre 2023 aux États-Unis (FDA), Casgevy — développé par Vertex Pharmaceuticals et CRISPR Therapeutics — devient la première thérapie basée sur CRISPR approuvée. Elle traite la drépanocytose sévère et la bêta-thalassémie en réactivant l'hémoglobine fœtale dans les cellules souches du patient.\n\nBien que son coût et sa lourdeur logistique limitent encore l'accès mondial, cette autorisation ouvre concrètement l'ère de la médecine d'édition génétique.",
+    "keyFacts": [
+      { "label": "Approbation Royaume-Uni", "value": "16 novembre 2023 (MHRA)" },
+      { "label": "Approbation États-Unis", "value": "8 décembre 2023 (FDA)" },
+      { "label": "Maladies ciblées", "value": "Drépanocytose et bêta-thalassémie" },
+      { "label": "Développeurs", "value": "Vertex Pharmaceuticals et CRISPR Therapeutics" }
+    ],
+    "whoWhere": {
+      "people": ["Emmanuelle Charpentier", "Jennifer Doudna", "Victoria Gray (première patiente traitée)"],
+      "place": "Royaume-Uni et États-Unis",
+      "date": "Novembre – décembre 2023"
+    },
+    "didYouKnow": "Victoria Gray, première patiente américaine traitée par cette thérapie lors de l'essai clinique en 2019, a vu disparaître les crises douloureuses qui rythmaient sa vie.",
+    "legacy": "En 2046, Casgevy est célébré comme le passage décisif de l'édition génétique du laboratoire au chevet des patients.",
+    "impactScore": 8900,
+    "accentColor": "#E11D48",
+    "sources": [
+      { "name": "FDA — Approves First Gene Therapies to Treat Patients with Sickle Cell Disease", "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease" },
+      { "name": "Wikipedia — Exagamglogene autotemcel", "url": "https://en.wikipedia.org/wiki/Exagamglogene_autotemcel" }
+    ],
+    "narration": "Fin 2023, les ciseaux génétiques CRISPR deviennent enfin un médicament officiel. Avec l'approbation de Casgevy, des patients atteints de drépanocytose voient leurs propres cellules corrigées pour produire une hémoglobine saine.",
+    "tags": ["crispr", "casgevy", "génétique", "santé"]
+  },
+  {
+    "id": "2023-cop28",
+    "year": 2023,
+    "slot": 3,
+    "category": "planet",
+    "kind": "real",
+    "title": "COP28 : la sortie des énergies fossiles actée",
+    "hook": "À Dubaï, près de deux cents pays signent un texte appelant à entamer la transition hors des combustibles fossiles.",
+    "story": "Depuis le premier sommet climat de 1995, aucune décision finale de COP n'avait réussi à mentionner ensemble le pétrole, le gaz et le charbon comme cause première du réchauffement. En décembre 2023, la COP28 de Dubaï réalise le premier bilan mondial de l'Accord de Paris.\n\nLe 13 décembre 2023, après des prolongations nocturnes, les 198 parties adoptent le Consensus des Émirats arabes unis. Le texte appelle les États à « opérer une transition hors des combustibles fossiles dans les systèmes énergétiques » d'ici 2050, tout en visant le triplement des capacités renouvelables d'ici 2030.\n\nSi les financements d'adaptation et les nuances du texte restent critiqués, cette reconnaissance unanime trace la feuille de route énergétique des décennies suivantes.",
+    "keyFacts": [
+      { "label": "Adoption", "value": "13 décembre 2023 (Dubaï)" },
+      { "label": "Engagement clé", "value": "Transition hors des combustibles fossiles" },
+      { "label": "Objectif 2030", "value": "Tripler les énergies renouvelables" },
+      { "label": "Fonds activé", "value": "Fonds pertes et dommages" }
+    ],
+    "whoWhere": {
+      "people": ["Sultan Al Jaber", "Simon Stiell", "Délégations de 198 parties"],
+      "place": "Dubaï, Émirats arabes unis",
+      "date": "30 novembre – 13 décembre 2023"
+    },
+    "didYouKnow": "La COP28 a aussi marqué dès son premier jour l'opérationnalisation du fonds « pertes et dommages » destiné aux pays les plus vulnérables aux catastrophes climatiques.",
+    "legacy": "En 2046, le Consensus de 2023 marque le moment où la transition hors des énergies fossiles est devenue un engagement diplomatique universel.",
+    "impactScore": 7800,
+    "accentColor": "#0F766E",
+    "sources": [
+      { "name": "UNFCCC — COP28 Agreement Signals Beginning of the End of the Fossil Fuel Era", "url": "https://unfccc.int/news/cop28-agreement-signals-beginning-of-the-end-of-the-fossil-fuel-era" },
+      { "name": "Wikipedia — 2023 United Nations Climate Change Conference", "url": "https://en.wikipedia.org/wiki/2023_United_Nations_Climate_Change_Conference" }
+    ],
+    "narration": "Décembre 2023 à Dubaï. Après près de trente ans de négociations climatiques, les nations s'accordent enfin sur les mots : il faut engager la transition hors de toutes les énergies fossiles et tripler les renouvelables.",
+    "tags": ["cop28", "climat", "énergies-fossiles", "transition"]
+  }
+]

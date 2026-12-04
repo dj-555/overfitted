@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2036-continental-maglev",
+    "year": 2036,
+    "slot": 1,
+    "category": "tech",
+    "kind": "projection",
+    "title": "Les corridors maglev continentaux",
+    "hook": "Sustentés par des aimants supraconducteurs à plus de 500 km/h, des trains silencieux remplacent les vols court et moyen-courriers entre grandes métropoles.",
+    "story": "Dans la chronologie de 2046 du ChronoMusée, ces liaisons à très grande vitesse extrapolent les développements réels du Chuo Shinkansen (SCMaglev) au Japon et les prototypes chinois et européens de sustentation magnétique supraconductrice. L'objectif est d'offrir une alternative électrique rapide à l'avion continental.\n\nEn 2036, selon cette projection, les premiers tronçons interurbains à sustentation magnétique circulent à plus de 500 km/h sans contact mécanique ni usure de rail. Alimentés par des énergies renouvelables locales, ils relient les capitales en deux heures.\n\nLe report massif des passagers aériens sur ces corridors réduit drastiquement les émissions du transport continental à l'approche de 2046.",
+    "keyFacts": [
+      { "label": "Programmes réels extrapolés", "value": "Chuo Shinkansen SCMaglev (Japon)" },
+      { "label": "Vitesse commerciale visée", "value": "500 – 550 km/h" },
+      { "label": "Principe", "value": "Lévitation magnétique supraconductrice" },
+      { "label": "Impact projeté", "value": "Substitut aux vols < 1 200 km" }
+    ],
+    "whoWhere": {
+      "people": ["Ingénieurs ferroviaires", "Opérateurs de réseaux à grande vitesse"],
+      "place": "Corridors interurbains d'Asie et d'Europe",
+      "date": "2036 (projection)"
+    },
+    "didYouKnow": "En 2015, un train expérimental japonais SCMaglev de la série L0 a déjà atteint 603 km/h sur la ligne d'essai de Yamanashi, record mondial pour un véhicule sur rail ou guideway.",
+    "legacy": "Ces artères magnétiques sans kérosène redessinent la géographie des déplacements continentaux en 2046.",
+    "impactScore": 8200,
+    "accentColor": "#06b6d4",
+    "sources": [
+      { "name": "Wikipedia — Maglev", "url": "https://en.wikipedia.org/wiki/Maglev" },
+      { "name": "Wikipedia — Chūō Shinkansen", "url": "https://en.wikipedia.org/wiki/Ch%C5%AB%C5%8D_Shinkansen" }
+    ],
+    "narration": "Plus besoin de prendre l'avion pour traverser un continent : dans notre projection de 2036, héritière du SCMaglev japonais, les trains à sustentation magnétique glissent à cinq cents kilomètres à l'heure sur un coussin électromagnétique.",
+    "tags": ["maglev", "transport", "rail", "projection"]
+  },
+  {
+    "id": "2036-sponge-cities",
+    "year": 2036,
+    "slot": 2,
+    "category": "planet",
+    "kind": "projection",
+    "title": "Les villes-éponges absorbent les déluges",
+    "hook": "Chaussées perméables, parcs inondables et zones humides urbaines remplacent le tout-béton pour transformer les pluies diluviennes en réserves d'eau douce.",
+    "story": "Cette projection de la chronologie 2046 du ChronoMusée s'appuie sur le concept réel de « ville-éponge » formulé par l'architecte paysagiste Kongjian Yu et promu par ONU-Habitat face à l'intensification des crues urbaines. Pendant des décennies, l'imperméabilisation des sols a aggravé les inondations.\n\nEn 2036, selon ce scénario, des dizaines de métropoles vulnérables ont désimperméabilisé au moins 40 % de leurs surfaces. Les eaux pluviales s'infiltrent dans des noues végétalisées, des bassins paysagers et des citernes souterraines, puis sont restituées lors des sécheresses estivales.\n\nEn travaillant avec le cycle de l'eau plutôt que contre lui, ces aménagements protègent les quartiers et rafraîchissent l'air urbain.",
+    "keyFacts": [
+      { "label": "Modèle réel extrapolé", "value": "Concept Sponge City (Kongjian Yu / ONU-Habitat)" },
+      { "label": "Surface perméable visée", "value": "40 %+ des zones urbaines denses" },
+      { "label": "Capacité de rétention", "value": "70 %+ des pluies extrêmes infiltrées" },
+      { "label": "Double bénéfice", "value": "Anti-inondation et stockage contre les sécheresses" }
+    ],
+    "whoWhere": {
+      "people": ["Architectes paysagistes", "Hydrologues urbains et municipalités"],
+      "place": "Métropoles côtières et fluviales mondiales",
+      "date": "2036 (projection)"
+    },
+    "didYouKnow": "Contrairement aux tuyaux en béton qui évacuent l'eau le plus vite possible vers l'aval, une ville-éponge ralentit, filtre et stocke la pluie sur place grâce aux sols vivants et aux plantes.",
+    "legacy": "La ville-éponge devient la norme de résilience hydrologique et climatique des cités de 2046.",
+    "impactScore": 8500,
+    "accentColor": "#14b8a6",
+    "sources": [
+      { "name": "Wikipedia — Sponge city", "url": "https://en.wikipedia.org/wiki/Sponge_city" },
+      { "name": "UN-Habitat — Urban Resilience", "url": "https://unhabitat.org/topic/resilience" }
+    ],
+    "narration": "Au lieu de chasser la pluie dans des égouts saturés, la ville-éponge l'accueille et la garde en réserve. Notre projection de 2036 prolonge les travaux réels de Kongjian Yu et d'ONU-Habitat pour transformer nos rues en sols vivants.",
+    "tags": ["ville-eponge", "eau", "climat", "projection"]
+  },
+  {
+    "id": "2036-habitable-worlds",
+    "year": 2036,
+    "slot": 3,
+    "category": "space",
+    "kind": "projection",
+    "title": "Le télescope Habitable Worlds cherche d'autres Terres",
+    "hook": "Équipé d'un coronographe ultra-précis, le grand successeur du James Webb isole la faible lueur d'exoplanètes rocheuses pour y chercher oxygène et vapeur d'eau.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, cette mission extrapole le projet réel Habitable Worlds Observatory (HWO) recommandé par le rapport décennal Astro2020 de la NASA et des Académies nationales américaines. Alors que le James Webb étudie surtout de grandes planètes proches de leur étoile, HWO vise des jumelles de la Terre.\n\nEn 2036, selon cette projection, les premiers miroirs segmentés et le coronographe capable d'éteindre la lumière d'une étoile à un facteur de dix milliards entrent en phase d'assemblage et d'essais optiques. L'objectif est de photographier directement des exoplanètes tempérées.\n\nEn préparant la spectroscopie de leurs atmosphères, HWO pose la question la plus ancienne de l'humanité : sommes-nous seuls dans l'Univers ?",
+    "keyFacts": [
+      { "label": "Programme réel extrapolé", "value": "NASA Habitable Worlds Observatory (Astro2020)" },
+      { "label": "Contraste optique visé", "value": "10 milliards pour 1 (coronographe)" },
+      { "label": "Cible scientifique", "value": "25+ exoplanètes rocheuses en zone habitable" },
+      { "label": "Biosignatures recherchées", "value": "O2, O3, H2O et méthane" }
+    ],
+    "whoWhere": {
+      "people": ["Astrophysiciens de la NASA et partenaires internationaux"],
+      "place": "Point de Lagrange L2 (phase d'assemblage et préparation)",
+      "date": "2036 (projection)"
+    },
+    "didYouKnow": "Observer une exoplanète semblable à la Terre près d'une étoile comme le Soleil revient à tenter de distinguer une luciole posée à côté d'un phare maritime à plusieurs milliers de kilomètres.",
+    "legacy": "La quête des biosignatures exoplanétaires prépare les grandes annonces astrophysiques et les sondes interstellaires de 2046.",
+    "impactScore": 9100,
+    "accentColor": "#8b5cf6",
+    "sources": [
+      { "name": "NASA — Habitable Worlds Observatory", "url": "https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/" },
+      { "name": "Wikipedia — Habitable Worlds Observatory", "url": "https://en.wikipedia.org/wiki/Habitable_Worlds_Observatory" }
+    ],
+    "narration": "Comment voir une petite planète bleue noyée dans l'éclat de son étoile ? Dans notre projection de 2036, inspirée du futur télescope Habitable Worlds de la NASA, un coronographe éteint l'étoile pour traquer l'oxygène et l'eau sur d'autres Terres.",
+    "tags": ["exoplanetes", "telescope", "astrophysique", "projection"]
+  }
+]

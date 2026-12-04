@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { ChevronDown, Compass, Cpu, Eye, Map, Volume2, VolumeX, Waves } from 'lucide-react';
 import { DETECTIVE_ANOMALIES, MATRIX_GLITCHES } from '@/lib/catalog';
 import { computeGlobalImpact } from '@/lib/metrics';
@@ -186,6 +187,13 @@ export function TopTelemetryBar() {
           >
             Casino 3D
           </button>
+
+          <Link
+            href="/chronique"
+            className="hidden uppercase text-amber-200 transition hover:text-amber-300 md:inline"
+          >
+            Chronique
+          </Link>
         </div>
 
         {/* Center Delta-Style Geometric Crest Emblem */}

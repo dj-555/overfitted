@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2034-dragonfly-titan",
+    "year": 2034,
+    "slot": 1,
+    "category": "space",
+    "kind": "real",
+    "title": "Dragonfly vole au-dessus des dunes de Titan",
+    "hook": "Un octocoptère nucléaire de la NASA se pose dans les dunes organiques de Titan pour voler de cratère en cratère sous un ciel d'azote orange.",
+    "story": "Sélectionnée par la NASA dans le cadre du programme New Frontiers, la mission Dragonfly a pour objectif d'explorer Titan, la plus grande lune de Saturne. Prévue pour un lancement en juillet 2028 à bord d'une fusée Falcon Heavy, la sonde doit atteindre Titan fin 2034.\n\nSon atterrissage est programmé dans les dunes équatoriales d'Ahmakiq Undae, près du cratère Selk, un ancien bassin d'impact où de l'eau liquide a pu coexister jadis avec des molécules organiques complexes. Grâce à une atmosphère d'azote quatre fois plus dense que sur Terre et à une faible gravité, Dragonfly vole comme un grand drone.\n\nAlimenté par un générateur thermoélectrique à radio-isotopes, l'octocoptère doit effectuer des sauts de plusieurs kilomètres pendant plus de trois ans pour étudier la chimie prébiotique.",
+    "keyFacts": [
+      { "label": "Arrivée prévue", "value": "Fin 2034" },
+      { "label": "Lancement prévu", "value": "Juillet 2028 (Falcon Heavy)" },
+      { "label": "Site cible", "value": "Dunes d'Ahmakiq Undae, près du cratère Selk" },
+      { "label": "Durée mission primaire", "value": "3,3 ans (octocoptère RTG)" }
+    ],
+    "whoWhere": {
+      "people": ["NASA", "Johns Hopkins Applied Physics Laboratory"],
+      "place": "Titan (lune de Saturne)",
+      "date": "2034"
+    },
+    "didYouKnow": "Sur Titan, l'atmosphère est si dense et la gravité si faible qu'un humain muni d'ailes attachées aux bras pourrait littéralement voler en battant des ailes.",
+    "legacy": "Dragonfly révèle les secrets de la chimie prébiotique sur un autre monde, enrichissant la compréhension des origines de la vie en 2046.",
+    "impactScore": 9600,
+    "accentColor": "#f97316",
+    "sources": [
+      { "name": "NASA — Dragonfly Mission", "url": "https://science.nasa.gov/mission/dragonfly/" },
+      { "name": "Wikipedia — Dragonfly (spacecraft)", "url": "https://en.wikipedia.org/wiki/Dragonfly_(spacecraft)" }
+    ],
+    "narration": "Fin 2034, un drone de la NASA déploie ses huit rotors dans le ciel orangé de Titan, la plus grande lune de Saturne. Dragonfly va bondir d'une dune organique à l'autre pour explorer le cratère Selk et les briques chimiques de la vie.",
+    "tags": ["titan", "saturne", "dragonfly", "espace"]
+  },
+  {
+    "id": "2034-car-free-cities",
+    "year": 2034,
+    "slot": 2,
+    "category": "society",
+    "kind": "projection",
+    "title": "Les centres-villes sans voiture deviennent la norme",
+    "hook": "Remplacée par des trams légers, des pistes ombragées et des micro-navettes silencieuses, la voiture individuelle cède le cœur des métropoles aux piétons.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, cette transformation urbaine extrapole les dynamiques réelles portées par le réseau C40 Cities, les « superblocks » de Barcelone et les zones à faibles émissions européennes. Pendant un siècle, l'espace public avait été dessiné pour l'automobile.\n\nEn 2034, selon cette projection, plus de deux cents grandes métropoles ferment leurs cœurs historiques au trafic individuel motorisé, hors urgences et livraisons électriques nocturnes. L'asphalte cède la place à des sols perméables, des arbres rafraîchissants et des transports collectifs fréquents.\n\nLa qualité de l'air s'améliore nettement et les îlots de chaleur reculent, préfigurant les villes-éponges apaisées de la décennie 2040.",
+    "keyFacts": [
+      { "label": "Tendances réelles extrapolées", "value": "Réseau C40 Cities & Superilles de Barcelone" },
+      { "label": "Objectif urbain", "value": "200+ cœurs de métropoles piétonnisés" },
+      { "label": "Gain climatique visé", "value": "-3 °C en îlot de chaleur estival" },
+      { "label": "Alternative", "value": "Mobilité active + transports en commun 100 % électriques" }
+    ],
+    "whoWhere": {
+      "people": ["Maires du réseau C40", "Urbanistes et collectifs citoyens"],
+      "place": "Centres urbains mondiaux",
+      "date": "2034 (projection)"
+    },
+    "didYouKnow": "Dans les grandes villes européennes, une voiture particulière reste stationnée en moyenne près de 95 % de son temps, occupant une part majeure de la voirie publique.",
+    "legacy": "Rendre la rue aux habitants et au végétal devient l'un des marqueurs les plus visibles de la qualité de vie en 2046.",
+    "impactScore": 8000,
+    "accentColor": "#10b981",
+    "sources": [
+      { "name": "C40 Cities — Green & Healthy Streets", "url": "https://www.c40.org/" },
+      { "name": "Wikipedia — Car-free movement", "url": "https://en.wikipedia.org/wiki/Car-free_movement" }
+    ],
+    "narration": "Écoutez le silence de ces avenues : plus de klaxons ni de gaz d'échappement. Dans notre projection de 2034, inspirée du réseau C40 et des superblocks de Barcelone, les cœurs de ville redeviennent des jardins marchables et rafraîchis.",
+    "tags": ["ville", "mobilite", "urbanisme", "projection"]
+  },
+  {
+    "id": "2034-brain-interfaces",
+    "year": 2034,
+    "slot": 3,
+    "category": "health",
+    "kind": "projection",
+    "title": "Les interfaces cerveau-machine rendent la parole aux paralysés",
+    "hook": "En décodant directement les signaux du cortex moteur en mots prononcés en temps réel, des implants peu invasifs brisent l'isolement de l'aphasie sévère.",
+    "story": "Cette projection de la chronologie 2046 du ChronoMusée prolonge les avancées cliniques réelles publiées depuis 2023 par Stanford, l'UC Davis et l'EPFL (pont numérique cerveau-moelle), ainsi que les essais d'implants endovasculaires peu invasifs. Jusqu'alors, la synthèse vocale neuronale restait lente et réservée à de rares essais.\n\nEn 2034, selon ce scénario, des micro-électrodes souples et des décodeurs neuronaux atteignent le rythme d'une conversation naturelle avec un taux d'erreur inférieur à 3 %. Des patients atteints de sclérose latérale amyotrophique ou victimes d'AVC retrouvent leur propre timbre de voix.\n\nEncadrée par des chartes strictes de neuro-droits, cette technologie réparatrice reste dédiée à l'autonomie des personnes en situation de handicap.",
+    "keyFacts": [
+      { "label": "Essais réels extrapolés", "value": "UC Davis / Stanford BCI & EPFL NeuroRestore" },
+      { "label": "Débit vocal projeté", "value": "120–150 mots par minute en temps réel" },
+      { "label": "Précision visée", "value": "> 97 % sur vocabulaire étendu" },
+      { "label": "Garde-fou", "value": "Charte stricte de confidentialité neuronale" }
+    ],
+    "whoWhere": {
+      "people": ["Neurochirurgiens", "Équipes de neuro-ingénierie clinique"],
+      "place": "Centres hospitaliers universitaires",
+      "date": "2034 (projection)"
+    },
+    "didYouKnow": "Dès 2023–2024, des chercheurs de Stanford et de l'UC Davis ont permis à des patients paralysés de communiquer à plus de 60 mots par minute grâce à des implants corticaux couplés à des modèles de langage.",
+    "legacy": "La restauration de la parole et du mouvement par neuroprothèse illustre la médecine réparatrice éthique de 2046.",
+    "impactScore": 8900,
+    "accentColor": "#ec4899",
+    "sources": [
+      { "name": "UC Davis Health — Brain-computer interface translates brain signals into speech", "url": "https://health.ucdavis.edu/news/headlines/new-brain-computer-interface-allows-man-with-als-to-speak-again/2024/08" },
+      { "name": "Wikipedia — Brain–computer interface", "url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface" }
+    ],
+    "narration": "Rendre la voix à ceux qui l'ont perdue : notre projection de 2034 prolonge les essais cliniques réels de Stanford et de l'UC Davis. Grâce à des implants souples, la pensée motrice se transforme en parole fluide au rythme d'une conversation.",
+    "tags": ["neurosciences", "sante", "bci", "projection"]
+  }
+]

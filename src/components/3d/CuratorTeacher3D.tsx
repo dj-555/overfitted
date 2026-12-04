@@ -21,6 +21,7 @@ export function CuratorTeacher3D() {
   const viewMode = useMuseumStore((s) => s.viewMode);
   const exhibits = useMuseumStore((s) => s.exhibits);
   const activeHologram = useMuseumStore((s) => s.activeHologram);
+  const activeHistorySlot = useMuseumStore((s) => s.activeHistorySlot);
   const activeKnowledge = useMuseumStore((s) => s.activeKnowledge);
   const activeModal = useMuseumStore((s) => s.activeModal);
   const selectedWallMedia = useMuseumStore((s) => s.selectedWallMedia);
@@ -98,19 +99,20 @@ export function CuratorTeacher3D() {
     const isTeaching = Boolean(activeHologram || speech.speaking);
     const isSpeakingNow = speech.speaking;
 
-    // Smoothly walk/glide Prof. Chronos beside the 3D Projection Board when teaching
+    // Smoothly walk Prof. Chronos beside the selected Wall Frame or 3D Projection Board when teaching
     if (rootRef.current) {
-      const targetX = activeHologram ? -3.45 : -2.65;
-      const targetZ = activeHologram ? -3.65 : -5.6;
+      const slotZ = activeHistorySlot ? ([6.4, 0.0, -6.4][activeHistorySlot - 1] ?? -3.65) : -3.65;
+      const targetX = activeHistorySlot ? -6.6 : activeHologram ? -3.45 : -2.65;
+      const targetZ = activeHistorySlot ? slotZ - 1.25 : activeHologram ? -3.65 : -5.6;
       rootRef.current.position.x = THREE.MathUtils.lerp(
         rootRef.current.position.x,
         targetX,
-        Math.min(1, delta * 4.5)
+        Math.min(1, delta * 3.8)
       );
       rootRef.current.position.z = THREE.MathUtils.lerp(
         rootRef.current.position.z,
         targetZ,
-        Math.min(1, delta * 4.5)
+        Math.min(1, delta * 3.8)
       );
 
       const dx = camera.position.x - rootRef.current.position.x;

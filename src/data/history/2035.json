@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2035-zero-brine-desalination",
+    "year": 2035,
+    "slot": 1,
+    "category": "planet",
+    "kind": "projection",
+    "title": "Dessalement biomimétique zéro rejet",
+    "hook": "Inspirées des protéines cellulaires d'aquaporine, des membranes filtrent l'eau de mer à basse pression tout en valorisant chaque gramme de sel marin.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, cette installation s'appuie sur les recherches réelles autour des membranes biomimétiques à aquaporines et des procédés de rejet liquide nul (Zero Liquid Discharge). Longtemps, le dessalement classique a consommé énormément d'énergie tout en rejetant une saumure hyperconcentrée nocive pour les fonds marins.\n\nEn 2035, selon cette projection, des usines côtières alimentées par énergie marine déploient des filtres protéiques inspirés des mangroves et des reins biologiques. L'eau douce est extraite à faible pression, tandis que les minéraux résiduels — magnésium, lithium marin et sel — sont cristallisés et récupérés conformément aux traités océaniques ratifiés en 2041.\n\nEn supprimant totalement le rejet de saumure toxique en mer, ce procédé sécurise l'eau potable de millions d'habitants côtiers sans asphyxier les écosystèmes littoraux.",
+    "keyFacts": [
+      { "label": "Technologie réelle extrapolée", "value": "Membranes à aquaporines & ZLD" },
+      { "label": "Rejet de saumure visé", "value": "0 % (valorisation minérale complète)" },
+      { "label": "Gain énergétique projeté", "value": "-45 % vs osmose inverse classique" },
+      { "label": "Coproduits récupérés", "value": "Sel alimentaire, magnésium, minéraux marins" }
+    ],
+    "whoWhere": {
+      "people": ["Ingénieurs en génie membranaire", "Stations côtières méditerranéennes et arides"],
+      "place": "Littoraux méditerranéens et zones côtières arides",
+      "date": "2035 (projection)"
+    },
+    "didYouKnow": "Les aquaporines, découvertes par Peter Agre (prix Nobel de chimie 2003), sont des canaux protéiques présents dans nos cellules capables de laisser passer des milliards de molécules d'eau par seconde tout en bloquant le sel.",
+    "legacy": "Le dessalement sans saumure devient un pilier de la sécurité hydrique des métropoles côtières vers 2046.",
+    "impactScore": 8400,
+    "accentColor": "#0ea5e9",
+    "sources": [
+      { "name": "Wikipedia — Desalination", "url": "https://en.wikipedia.org/wiki/Desalination" },
+      { "name": "Nobel Prize — Peter Agre (Aquaporins)", "url": "https://www.nobelprize.org/prizes/chemistry/2003/agre/facts/" }
+    ],
+    "narration": "Regardez ces membranes inspirées des mangroves et des cellules vivantes : elles séparent le sel de l'eau sans rejeter de saumure toxique en mer. En 2035, chaque litre dessalé laisse aussi des minéraux utiles pour l'industrie.",
+    "tags": ["eau", "dessalement", "biomimetisme", "projection"]
+  },
+  {
+    "id": "2035-eu-combustion-ban",
+    "year": 2035,
+    "slot": 2,
+    "category": "society",
+    "kind": "real",
+    "title": "2035 : fin de la vente de voitures thermiques neuves en UE",
+    "hook": "Le règlement européen adopté dans le paquet « Ajustement à l'objectif 55 » fixe l'objectif de zéro émission à l'échappement pour les voitures neuves en 2035.",
+    "story": "Adopté en 2023 dans le cadre du paquet climatique européen « Fit for 55 » (règlement UE 2023/851), le calendrier communautaire impose une réduction de 100 % des émissions de CO2 à l'échappement pour les voitures particulières et utilitaires légers neufs immatriculés à partir de 2035.\n\nConcrètement, cette échéance met fin à la commercialisation de véhicules neufs à moteur thermique essence, diesel ou hybride classique dans les 27 États membres, après une étape intermédiaire fixée à -55 % pour les voitures en 2030. Les véhicules thermiques déjà en circulation restent toutefois autorisés sur les routes et sur le marché de l'occasion.\n\nMalgré des débats industriels et des propositions d'assouplissement autour des carburants de synthèse ou de flexibilités à 90 %, le jalon de 2035 reste le pivot de la décarbonation routière européenne.",
+    "keyFacts": [
+      { "label": "Texte officiel", "value": "Règlement (UE) 2023/851 (Fit for 55)" },
+      { "label": "Cible 2035", "value": "-100 % de CO2 à l'échappement (véhicules neufs)" },
+      { "label": "Étape intermédiaire 2030", "value": "-55 % voitures / -50 % utilitaires vs 2021" },
+      { "label": "Parc existant", "value": "Véhicules d'occasion non interdits" }
+    ],
+    "whoWhere": {
+      "people": ["Parlement européen", "Conseil de l'Union européenne", "Commission européenne"],
+      "place": "Union européenne (27 États membres)",
+      "date": "2035"
+    },
+    "didYouKnow": "Le transport routier représente environ un cinquième des émissions totales de gaz à effet de serre de l'Union européenne, dont plus de 60 % proviennent des voitures particulières.",
+    "legacy": "Ce basculement réglementaire accélère l'électrification des flottes et l'essor des mobilités partagées vers 2046.",
+    "impactScore": 8700,
+    "accentColor": "#2563eb",
+    "sources": [
+      { "name": "European Commission — CO2 emission performance standards for cars and vans", "url": "https://climate.ec.europa.eu/eu-action/transport/road-transport-reducing-co2-emissions-vehicles/co2-emission-performance-standards-cars-and-vans_en" },
+      { "name": "Wikipedia — 2035 European Union combustion engine ban", "url": "https://en.wikipedia.org/wiki/2035_European_Union_combustion_engine_ban" }
+    ],
+    "narration": "2035 marque l'échéance européenne votée en 2023 dans le cadre du paquet climat : les voitures et camionnettes neuves vendues dans l'Union doivent afficher zéro émission à l'échappement, tout en laissant rouler les anciens véhicules.",
+    "tags": ["europe", "transport", "climat", "reglementation"]
+  },
+  {
+    "id": "2035-hypersonic-civil",
+    "year": 2035,
+    "slot": 3,
+    "category": "tech",
+    "kind": "projection",
+    "title": "Les premiers vols hypersoniques civils",
+    "hook": "Propulsés à l'hydrogène liquide à plus de Mach 5 dans la haute stratosphère, des appareils expérimentaux relient Europe et Asie en trois heures.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, ces liaisons pionnières extrapolent les études aéronautiques réelles menées en Europe (projets LAPCAT / STRATOFLY soutenus par l'UE), au Japon (JAXA) et chez plusieurs constructeurs spécialisés sur le vol à hydrogène à grande vitesse. Après la retraite du Concorde en 2003, l'aviation rapide cherchait une voie décarbonée.\n\nEn 2035, selon cette projection, des démonstrateurs commerciaux à statoréacteur alimentés à l'hydrogène liquide croisent à Mach 5 vers 30 kilomètres d'altitude, ne rejetant que de la vapeur d'eau en croisière — sous strict contrôle de son impact stratosphérique.\n\nRéservés à de petites cabines longue distance sur couloirs océaniques pour éviter le bang sonique sur les terres, ces vols montrent comment l'ingénierie concilie vitesse et sortie du kérosène.",
+    "keyFacts": [
+      { "label": "Programmes réels extrapolés", "value": "Projets UE STRATOFLY / LAPCAT & JAXA" },
+      { "label": "Vitesse visée", "value": "Mach 5 (environ 5 500 km/h)" },
+      { "label": "Altitude de croisière", "value": "28 – 32 km (haute stratosphère)" },
+      { "label": "Carburant projeté", "value": "Hydrogène liquide bas carbone" }
+    ],
+    "whoWhere": {
+      "people": ["Ingénieurs aéronautiques", "Consortiums européens et japonais"],
+      "place": "Couloirs aériens transocéaniques",
+      "date": "2035 (projection)"
+    },
+    "didYouKnow": "L'hydrogène liquide offre près de trois fois plus d'énergie par kilogramme que le kérosène, mais occupe environ quatre fois plus de volume, imposant des fuselages aérodynamiques allongés.",
+    "legacy": "Ces appareils à hydrogène ouvrent la voie à une aviation longue distance sans fossiles à l'horizon 2046.",
+    "impactScore": 7600,
+    "accentColor": "#6366f1",
+    "sources": [
+      { "name": "CORDIS EU — STRATOFLY High-Speed Aircraft", "url": "https://cordis.europa.eu/project/id/769246" },
+      { "name": "Wikipedia — Hypersonic flight", "url": "https://en.wikipedia.org/wiki/Hypersonic_flight" }
+    ],
+    "narration": "Trois heures entre l'Europe et le Japon sans une goutte de kérosène : notre projection de 2035 prolonge les études européennes STRATOFLY vers des vols hypersoniques à hydrogène, cantonnés aux couloirs océaniques.",
+    "tags": ["aviation", "hypersonique", "hydrogene", "projection"]
+  }
+]

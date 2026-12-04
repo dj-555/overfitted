@@ -5,6 +5,7 @@ import {
   getExhibitsForYear,
   getInstantKnowledge,
 } from '@/lib/catalog';
+import { getHistoryEventById, getHistoryEventsForYear } from '@/lib/history';
 import { loadPersistedState, savePersistedKey } from '@/lib/idb';
 import { p2pManager, type BluffChallengePayload } from '@/lib/p2p';
 import { soundEngine } from '@/lib/audio';
@@ -50,9 +51,12 @@ interface MuseumState {
   unlocked2046: boolean;
   exhibits: ExhibitArtifact[];
 
-  // Passeport Temporel
+  // Passeport Temporel & Favoris Chronique
   visitedYears: number[];
   collectedExhibitIds: string[];
+  favoriteEventIds: string[];
+  readEventIds: string[];
+  activeHistorySlot: 1 | 2 | 3 | null;
 
   // Live Multi-API Knowledge & Audio Guide
   activeKnowledge: KnowledgePayload | null;
@@ -105,6 +109,9 @@ interface MuseumState {
   setNearbyExhibitId: (id: string | null) => void;
   teleportToSpot: (spot: [number, number, number] | null) => void;
   collectExhibit: (id: string) => boolean;
+  toggleFavoriteEvent: (id: string) => void;
+  markEventRead: (id: string) => void;
+  inspectHistorySlot: (slot: 1 | 2 | 3) => void;
   fetchKnowledge: (year: number, wing: WingType) => Promise<void>;
   toggleAutoNarrate: () => void;
   setActiveModal: (modal: MuseumState['activeModal']) => void;
@@ -150,6 +157,9 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
 
   visitedYears: [2026],
   collectedExhibitIds: [],
+  favoriteEventIds: [],
+  readEventIds: [],
+  activeHistorySlot: null,
 
   activeKnowledge: getInstantKnowledge(2026, 'main'),
   loadingKnowledge: false,
@@ -187,6 +197,8 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       fallback2D: saved.fallback2D ?? s.fallback2D,
       visitedYears: saved.visitedYears ?? s.visitedYears,
       collectedExhibitIds: saved.collectedExhibitIds ?? s.collectedExhibitIds,
+      favoriteEventIds: saved.favoriteEventIds ?? s.favoriteEventIds,
+      readEventIds: saved.readEventIds ?? s.readEventIds,
     }));
 
     // Merge live MongoDB Atlas MCP-proposed exhibits if any exist
@@ -378,22 +390,26 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
 
     // If inside the 3D Museum (and not VIP-locked), project MCU/DC 3D Hologram + auto-speak narrator voice!
     if (isWalkable3D && ex && !(ex.vipLocked && !unlocked2046)) {
+      const hist = getHistoryEventById(ex.id) ?? getHistoryEventsForYear(ex.year)[0];
       const leadImg = activeKnowledge?.media?.[0];
       const holo: HologramProjectionData = {
         id: ex.id,
         year: ex.year,
         title: ex.title,
         subtitle: ex.subtitle,
-        description: ex.summary,
-        imageUrl: ex.imageUrl ?? leadImg?.imageUrl,
-        sourceName: ex.sourceName ?? leadImg?.sourceName ?? 'NASA',
-        sourceUrl: ex.sourceUrl ?? leadImg?.sourceUrl,
+        description: hist ? hist.narration : ex.summary,
+        imageUrl: ex.imageUrl ?? hist?.image?.url ?? leadImg?.imageUrl,
+        sourceName: ex.sourceName ?? hist?.image?.credit ?? leadImg?.sourceName ?? 'NASA',
+        sourceUrl: ex.sourceUrl ?? hist?.image?.sourceUrl ?? leadImg?.sourceUrl,
         exhibitId: ex.id,
       };
+      get().markEventRead(ex.id);
+      set({ activeHistorySlot: hist?.slot ?? null });
       get().projectHologram(holo);
       return;
     }
 
+    get().markEventRead(id);
     set({ selectedExhibitId: id, selectedWallMedia: null, activeModal: 'exhibit' });
   },
 
@@ -417,15 +433,19 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       (viewMode === 'chamber' || viewMode === 'wing-explorer' || viewMode === 'wing-ocean');
 
     if (isWalkable3D) {
+      const hist = getHistoryEventById(media.id);
+      get().markEventRead(media.id);
+      set({ activeHistorySlot: hist?.slot ?? null });
       get().projectHologram({
         id: media.id,
         year: media.year,
         title: media.title,
-        subtitle: `Archive Murale · ${media.sourceName}`,
-        description: media.description,
+        subtitle: hist ? hist.hook : `Archive Murale · ${media.sourceName}`,
+        description: hist ? hist.narration : media.description,
         imageUrl: media.imageUrl,
-        sourceName: media.sourceName,
-        sourceUrl: media.sourceUrl,
+        sourceName: hist?.image?.credit ?? media.sourceName,
+        sourceUrl: hist?.image?.sourceUrl ?? media.sourceUrl,
+        exhibitId: hist?.id,
       });
       return;
     }
@@ -484,6 +504,44 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
     return true;
   },
 
+  toggleFavoriteEvent: (id) => {
+    const { favoriteEventIds } = get();
+    const next = favoriteEventIds.includes(id)
+      ? favoriteEventIds.filter((x) => x !== id)
+      : [...favoriteEventIds, id];
+    set({ favoriteEventIds: next });
+    void savePersistedKey('FAVORITE_EVENTS', next);
+  },
+
+  markEventRead: (id) => {
+    const { readEventIds } = get();
+    if (readEventIds.includes(id)) return;
+    const next = [...readEventIds, id];
+    set({ readEventIds: next });
+    void savePersistedKey('READ_EVENTS', next);
+  },
+
+  inspectHistorySlot: (slot) => {
+    const { activeYear } = get();
+    const events = getHistoryEventsForYear(activeYear);
+    const ev = events.find((e) => e.slot === slot) ?? events[0];
+    if (!ev) return;
+    const wallZ = [6.4, 0.0, -6.4][slot - 1] ?? 0;
+    get().markEventRead(ev.id);
+    set({ activeHistorySlot: slot, teleportSpot: [-5.2, 0, wallZ] });
+    get().projectHologram({
+      id: ev.id,
+      year: ev.year,
+      title: ev.title,
+      subtitle: ev.hook,
+      description: ev.narration,
+      imageUrl: ev.image?.url,
+      sourceName: ev.image?.credit ?? ev.sources[0]?.name ?? 'Archive',
+      sourceUrl: ev.image?.sourceUrl ?? ev.sources[0]?.url,
+      exhibitId: ev.id,
+    });
+  },
+
   fetchKnowledge: async (year, wing) => {
     const key = `v7-${wing}-${year}`;
     const cached = clientKnowledgeCache.get(key);
@@ -491,9 +549,23 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
       set({ activeKnowledge: cached, loadingKnowledge: false });
       return;
     }
-    // Pre-populate 4 HTTP-200 verified referenced web photos immediately in 0ms!
+    // Pre-populate verified referenced web photos immediately in 0ms!
     const instant = getInstantKnowledge(year, wing);
     set({ activeKnowledge: instant, loadingKnowledge: true });
+    // Prefetch adjacent years' 3 hero images on idle
+    if (typeof window !== 'undefined') {
+      const adjacent = [year - 1, year + 1].filter((y) => y >= 2006 && y <= 2046);
+      setTimeout(() => {
+        for (const y of adjacent) {
+          for (const ev of getHistoryEventsForYear(y)) {
+            if (ev.image?.url) {
+              const img = new Image();
+              img.src = ev.image.url;
+            }
+          }
+        }
+      }, 300);
+    }
     try {
       const res = await fetch(`/api/knowledge?year=${year}&wing=${wing}`);
       if (!res.ok) throw new Error('Failed');

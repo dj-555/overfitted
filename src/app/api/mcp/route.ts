@@ -3,8 +3,10 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { z } from 'zod';
 import { ALL_YEAR_CHAMBERS, getEraForYear, SEED_EXHIBITS } from '@/lib/catalog';
+import { getHistoryEventsForYear, searchHistoryEvents } from '@/lib/history';
 import { getMongoClient } from '@/lib/mongodb';
 import { sanitizeUserText } from '@/lib/sanitize';
+import { HistoryCategorySchema } from '@/types/history';
 import { ProposeExhibitSchema, type ExhibitArtifact, type WingType } from '@/types/museum';
 
 async function loadUnifiedCatalog(): Promise<ExhibitArtifact[]> {
@@ -249,6 +251,84 @@ function createMuseumMcpServer() {
     }
   );
 
+  server.tool(
+    'get_year_events',
+    'Récupérer les 3 Grands Événements documentés pour une année donnée (2006-2046) avec faits clés et sources.',
+    {
+      year: z.number().int().min(2006).max(2046),
+    },
+    async ({ year }) => {
+      const events = getHistoryEventsForYear(year).map((ev) => ({
+        id: ev.id,
+        year: ev.year,
+        slot: ev.slot,
+        category: ev.category,
+        kind: ev.kind,
+        title: ev.title,
+        hook: ev.hook,
+        keyFacts: ev.keyFacts,
+        sources: ev.sources,
+      }));
+      return {
+        content: [{ type: 'text', text: JSON.stringify({ year, events }, null, 2) }],
+      };
+    }
+  );
+
+  server.tool(
+    'search_events',
+    'Rechercher parmi les 123 événements historiques du ChronoMusée 2046 par mot-clé ou catégorie.',
+    {
+      query: z.string().optional(),
+      category: HistoryCategorySchema.optional(),
+    },
+    async ({ query, category }) => {
+      const matches = searchHistoryEvents(query, category)
+        .slice(0, 15)
+        .map((ev) => ({
+          id: ev.id,
+          year: ev.year,
+          category: ev.category,
+          kind: ev.kind,
+          title: ev.title,
+          hook: ev.hook,
+          sources: ev.sources,
+        }));
+      return {
+        content: [
+          { type: 'text', text: JSON.stringify({ count: matches.length, events: matches }, null, 2) },
+        ],
+      };
+    }
+  );
+
+  server.tool(
+    'compare_years',
+    'Comparer les 3 Grands Événements de deux années (2006-2046) pour analyser les évolutions.',
+    {
+      a: z.number().int().min(2006).max(2046),
+      b: z.number().int().min(2006).max(2046),
+    },
+    async ({ a, b }) => {
+      const format = (yr: number) =>
+        getHistoryEventsForYear(yr).map((ev) => ({
+          id: ev.id,
+          category: ev.category,
+          kind: ev.kind,
+          title: ev.title,
+          hook: ev.hook,
+        }));
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({ yearA: { year: a, events: format(a) }, yearB: { year: b, events: format(b) } }, null, 2),
+          },
+        ],
+      };
+    }
+  );
+
   return server;
 }
 
@@ -272,6 +352,13 @@ export async function GET() {
     sujetPrincipal: "Le Musée des Réussites de l'Humanité (2006-2046)",
     transport: 'streamable-http',
     endpoint: '/api/mcp',
-    tools: ['search_exhibits', 'generate_guided_tour', 'propose_exhibit'],
+    tools: [
+      'search_exhibits',
+      'generate_guided_tour',
+      'propose_exhibit',
+      'get_year_events',
+      'search_events',
+      'compare_years',
+    ],
   });
 }

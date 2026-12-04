@@ -1,0 +1,96 @@
+[
+  {
+    "id": "2020-covid-mrna",
+    "year": 2020,
+    "slot": 1,
+    "category": "health",
+    "kind": "real",
+    "title": "Covid-19 : science ouverte et vaccins à ARN en onze mois",
+    "hook": "Face à une pandémie mondiale, le partage libre du génome du virus et les soignants en première ligne ouvrent la voie aux vaccins à ARN.",
+    "story": "En janvier 2020, alors qu'un nouveau coronavirus se propage à partir de Wuhan, le virologue Zhang Yongzhen et son équipe de l'université Fudan publient librement le génome complet du SARS-CoV-2 en ligne dès le 10 janvier 2020. Tandis que la pandémie met les hôpitaux sous tension et que les personnels soignants tiennent la première ligne, ce partage ouvert permet aux laboratoires du monde entier de travailler immédiatement.\n\nS'appuyant sur des décennies de recherche sur l'ARN messager, notamment les travaux de Katalin Karikó et Drew Weissman, les équipes de BioNTech-Pfizer et de Moderna conçoivent leurs candidats vaccins en quelques jours. En décembre 2020, moins de onze mois après le séquençage, les premiers vaccins à ARN messager reçoivent les autorisations d'urgence.\n\nCet effort démontre la puissance de la science ouverte et de la coopération internationale face aux crises sanitaires, tout en inaugurant une nouvelle génération de thérapies à ARN.",
+    "keyFacts": [
+      { "label": "Partage du génome", "value": "10–11 janvier 2020 (open access)" },
+      { "label": "Délai vaccinal", "value": "Moins de 11 mois (décembre 2020)" },
+      { "label": "Vaccins à ARNm", "value": "Pfizer-BioNTech et Moderna" },
+      { "label": "Pionniers ARNm", "value": "Katalin Karikó et Drew Weissman (Nobel 2023)" },
+      { "label": "Mobilisation", "value": "Soignants et hôpitaux du monde entier" }
+    ],
+    "whoWhere": {
+      "people": ["Zhang Yongzhen", "Katalin Karikó", "Drew Weissman", "Uğur Şahin", "Özlem Türeci", "Personnels soignants"],
+      "place": "Monde entier (Shanghai, Mayence, Cambridge, hôpitaux)",
+      "date": "Janvier – décembre 2020"
+    },
+    "didYouKnow": "Moderna a finalisé la séquence de son vaccin candidat ARNm-1273 en seulement deux jours après la publication du génome du virus en janvier 2020.",
+    "legacy": "En 2046, la réponse de 2020 reste le modèle de la médecine ouverte, où le partage immédiat des données et la solidarité des soignants sauvent des millions de vies.",
+    "impactScore": 9600,
+    "accentColor": "#DC2626",
+    "sources": [
+      { "name": "WHO — COVID-19 pandemic", "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019" },
+      { "name": "Wikipedia — COVID-19 pandemic", "url": "https://en.wikipedia.org/wiki/COVID-19_pandemic" }
+    ],
+    "narration": "En 2020, le monde s'arrête, mais la science s'accélère. Grâce au partage libre du génome dès janvier et au dévouement des soignants, les premiers vaccins à ARN messager voient le jour en moins d'un an.",
+    "tags": ["covid-19", "arnm", "science-ouverte", "santé", "soignants"]
+  },
+  {
+    "id": "2020-surfrider-ocean",
+    "year": 2020,
+    "slot": 2,
+    "category": "planet",
+    "kind": "real",
+    "title": "Surfrider : les surfeurs, sentinelles de l'océan",
+    "hook": "Au contact quotidien des vagues, des citoyens transformés en vigies mesurent la pollution marine et défendent le littoral.",
+    "story": "Née en 1984 à Malibu puis implantée en Europe à Biarritz en 1990 sous l'impulsion de Tom Curren, Surfrider Foundation mobilise les pratiquants de sports nautiques pour surveiller la qualité des eaux, les déchets plastiques et l'érosion côtière.\n\nEn décembre 2020, l'association porte le sujet national de la Nuit de l'Info : « Suivre l'activité des surfeurs et l'exposition à leur milieu ». Des centaines d'équipes étudiantes conçoivent des outils numériques pour relier les observations de terrain des surfeurs aux données environnementales et alerter sur les pollutions littorales.\n\nCette alliance entre science participative, données ouvertes et usagers de la mer fait des citoyens de véritables sentinelles capables de documenter l'état réel des océans.",
+    "keyFacts": [
+      { "label": "Fondation (USA / Europe)", "value": "1984 (Malibu) / 1990 (Biarritz)" },
+      { "label": "Nuit de l'Info", "value": "Sujet national 2020 (3–4 décembre 2020)" },
+      { "label": "Thème 2020", "value": "Exposition des surfeurs au milieu marin" },
+      { "label": "Action clé", "value": "Initiatives Océanes et science participative" }
+    ],
+    "whoWhere": {
+      "people": ["Surfrider Foundation", "Tom Curren", "Bénévoles et surfeurs citoyens"],
+      "place": "Littoraux mondiaux / Biarritz, France",
+      "date": "2020 (Nuit de l'Info 3–4 décembre 2020)"
+    },
+    "didYouKnow": "Chaque année, les campagnes Initiatives Océanes de Surfrider rassemblent des dizaines de milliers de bénévoles pour collecter et inventorier les déchets sur les plages et rivières.",
+    "legacy": "En 2046, le réseau des sentinelles côtières inauguré par Surfrider alimente en continu les observatoires océaniques citoyens.",
+    "impactScore": 7300,
+    "accentColor": "#0284C7",
+    "sources": [
+      { "name": "Surfrider Foundation Europe", "url": "https://surfrider.eu/" },
+      { "name": "Wikipedia — Surfrider Foundation", "url": "https://en.wikipedia.org/wiki/Surfrider_Foundation" }
+    ],
+    "narration": "Bienvenue dans l'aile océanique. Ici, avec Surfrider Foundation, les surfeurs ne font pas que glisser sur les vagues : ils deviennent des sentinelles citoyennes qui mesurent la santé de nos littoraux.",
+    "tags": ["surfrider", "océan", "nuit-de-l-info", "écologie"]
+  },
+  {
+    "id": "2020-crew-dragon",
+    "year": 2020,
+    "slot": 3,
+    "category": "space",
+    "kind": "real",
+    "title": "Crew Dragon : le retour des vols habités américains",
+    "hook": "Neuf ans après la dernière navette spatiale, deux astronautes décollent de Floride à bord d'une capsule privée réutilisable.",
+    "story": "Depuis le dernier vol de la navette Atlantis en juillet 2011, les États-Unis dépendaient exclusivement des vaisseaux russes Soyouz pour envoyer leurs astronautes vers la Station spatiale internationale. La NASA décide alors de confier le transport en orbite basse à des partenaires privés.\n\nLe 30 mai 2020, une fusée Falcon 9 de SpaceX décolle du pas de tir 39A de Cap Canaveral avec la capsule Crew Dragon Endeavour. À bord, les astronautes Doug Hurley et Bob Behnken atteignent l'ISS dix-neuf heures plus tard, avant de revenir amerrir dans le golfe du Mexique le 2 août.\n\nCe vol Demo-2 inaugure l'ère des vaisseaux commerciaux à pilotage tactile et premiers étages réutilisables, réduisant durablement le coût d'accès à l'orbite terrestre.",
+    "keyFacts": [
+      { "label": "Lancement", "value": "30 mai 2020 (Cap Canaveral, LC-39A)" },
+      { "label": "Équipage", "value": "Doug Hurley et Bob Behnken" },
+      { "label": "Capsule", "value": "Crew Dragon Endeavour (SpaceX)" },
+      { "label": "Retour sur Terre", "value": "2 août 2020 (golfe du Mexique)" }
+    ],
+    "whoWhere": {
+      "people": ["Doug Hurley", "Bob Behnken", "Équipes NASA et SpaceX"],
+      "place": "Centre spatial Kennedy, Floride / ISS",
+      "date": "30 mai – 2 août 2020"
+    },
+    "didYouKnow": "Doug Hurley avait déjà piloté le tout dernier vol de la navette spatiale américaine en 2011, avant de commander ce premier vol habité de Crew Dragon neuf ans plus tard.",
+    "legacy": "En 2046, l'accès commercial et réutilisable à l'orbite basse ouvert par Demo-2 soutient les laboratoires et stations orbitales.",
+    "impactScore": 7600,
+    "accentColor": "#1D4ED8",
+    "sources": [
+      { "name": "NASA — Crew Dragon Demo-2", "url": "https://www.nasa.gov/mission/nasas-spacex-demo-2/" },
+      { "name": "Wikipedia — Crew Dragon Demo-2", "url": "https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2" }
+    ],
+    "narration": "Mai 2020, pas de tir trente-neuf A en Floride. Après neuf ans d'attente, deux astronautes retrouvent le chemin de l'orbite depuis le sol américain à bord d'une capsule réutilisable.",
+    "tags": ["spacex", "crew-dragon", "nasa", "iss", "spatial"]
+  }
+]

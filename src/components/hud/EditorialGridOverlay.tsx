@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, Globe2, Volume2 } from 'lucide-react';
 import { getChamberMeta } from '@/lib/catalog';
 import { narratorEngine } from '@/lib/narrator';
@@ -217,9 +218,12 @@ export function EditorialGridOverlay() {
               className="h-14 w-16 shrink-0 rounded-xl object-cover"
             />
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold text-white">
-                L&apos;Histoire de {activeYear}
-              </div>
+              <Link
+                href="/chronique"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-amber-300"
+              >
+                Chronique 2006–2046 →
+              </Link>
               <p className="line-clamp-2 text-[11px] text-slate-300">
                 {activeKnowledge?.aiSynthesis || meta.breakthrough}
               </p>

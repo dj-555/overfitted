@@ -1,0 +1,105 @@
+[
+  {
+    "id": "2038-tokamak-ix",
+    "year": 2038,
+    "slot": 1,
+    "category": "tech",
+    "kind": "projection",
+    "title": "Tokamak-IX : la fusion compacte alimente les villes",
+    "hook": "Grâce aux aimants supraconducteurs haute température, un réacteur compact franchit le seuil Q > 15.",
+    "story": "Pendant soixante ans, la fusion nucléaire contrôlée a exigé des machines colossales comme ITER pour espérer confiner un plasma plus chaud que le cœur du Soleil. En extrapolant les programmes réels de fusion compacte tels que SPARC (Commonwealth Fusion Systems) et les aimants en rubans supraconducteurs REBCO, cette projection de la chronologie 2046 du musée raconte le raccordement du Tokamak-IX.\n\nEn 2038, selon ce scénario, le réacteur atteint un gain énergétique net Q supérieur à 15 dans un volume dix fois inférieur aux tokamaks classiques. Les bobines supraconductrices haute température génèrent un champ magnétique dépassant 20 teslas, stabilisant la réaction deutérium-tritium.\n\nPour le ChronoMusée, Tokamak-IX est le pivot énergétique du XXIe siècle : une électricité pilotable, sans carbone ni déchets à vie longue, qui alimente enfin les réseaux métropolitains.",
+    "keyFacts": [
+      { "label": "Projection gain", "value": "Facteur d'amplification Q > 15" },
+      { "label": "Objectif champ", "value": "Aimants HTS > 20 teslas" },
+      { "label": "Base réelle", "value": "ITER & réacteur compact SPARC" },
+      { "label": "Puissance estimée", "value": "500 MW électriques continus" }
+    ],
+    "whoWhere": {
+      "people": ["Physiciens des plasmas", "Consortiums de fusion supraconductrice"],
+      "place": "Réseaux métropolitains décarbonés",
+      "date": "2038 (projection)"
+    },
+    "didYouKnow": "En 2021, le MIT et Commonwealth Fusion Systems ont testé avec succès un aimant supraconducteur haute température REBCO atteignant un champ magnétique record de 20 teslas.",
+    "legacy": "L'énergie abondante issue de la fusion compacte rend possibles la sortie totale du charbon en 2040 et la capture massive du carbone.",
+    "impactScore": 9700,
+    "accentColor": "#10B981",
+    "sources": [
+      {
+        "name": "Wikipedia — Fusion power",
+        "url": "https://en.wikipedia.org/wiki/Fusion_power"
+      },
+      {
+        "name": "ITER — Le projet de fusion",
+        "url": "https://www.iter.org/"
+      }
+    ],
+    "narration": "Observez l'anneau magnétique du Tokamak-IX. Dans notre projection pour 2038, les aimants supraconducteurs haute température permettent enfin à la fusion compacte d'éclairer des villes entières.",
+    "tags": ["fusion", "énergie", "tokamak", "projection"]
+  },
+  {
+    "id": "2038-commercial-stations",
+    "year": 2038,
+    "slot": 2,
+    "category": "space",
+    "kind": "projection",
+    "title": "Les stations orbitales commerciales prennent le relais",
+    "hook": "Après la Station spatiale internationale, des laboratoires privés et publics ouvrent l'orbite basse à tous.",
+    "story": "Pendant plus de trois décennies, la Station spatiale internationale a incarné la présence humaine continue en orbite basse, avant d'approcher la fin de sa durée de vie structurelle. En prolongeant le programme réel Commercial Low Earth Orbit Destinations (CLD) de la NASA, cette projection de la chronologie 2046 du musée décrit la transition vers des stations modulaires multi-usages.\n\nEn 2038, selon ce scénario prospectif, trois plateformes orbitales opérées en partenariat public-privé accueillent chercheurs, fabricants de fibres optiques en microgravité et équipages internationaux. La standardisation des sas et des modules réduit drastiquement le coût d'accès à l'espace.\n\nCe tournant explique comment l'orbite terrestre devient un laboratoire industriel et climatique permanent au service de la Terre.",
+    "keyFacts": [
+      { "label": "Projection capacité", "value": "3 stations modulaires actives" },
+      { "label": "Base réelle", "value": "Programme CLD de la NASA" },
+      { "label": "Objectif coût", "value": "Séjour orbital divisé par 5" },
+      { "label": "Activité clé", "value": "Cristallographie et biomédecine" }
+    ],
+    "whoWhere": {
+      "people": ["Agences spatiales partenaires", "Opérateurs orbitaux commerciaux"],
+      "place": "Orbite basse terrestre (400 km)",
+      "date": "2038 (projection)"
+    },
+    "didYouKnow": "L'ISS a été maintenue en orbite grâce à une coopération de cinq agences spatiales (NASA, Roscosmos, ESA, JAXA, CSA) et a accueilli des astronautes sans interruption depuis novembre 2000.",
+    "legacy": "Ces avant-postes commerciaux servent de tremplin logistique aux fermes solaires orbitales de 2040 et aux bases lunaires de 2042.",
+    "impactScore": 7800,
+    "accentColor": "#3B82F6",
+    "sources": [
+      {
+        "name": "Wikipedia — Commercial Space Station",
+        "url": "https://en.wikipedia.org/wiki/Commercial_Space_Station"
+      }
+    ],
+    "narration": "Levez les yeux vers l'orbite basse. En 2038, selon notre scénario prospectif, de nouvelles stations modulaires prennent le relais de l'ISS et ouvrent l'espace à la recherche ouverte.",
+    "tags": ["orbite", "stations", "espace", "projection"]
+  },
+  {
+    "id": "2038-p2p-citizenship",
+    "year": 2038,
+    "slot": 3,
+    "category": "society",
+    "kind": "projection",
+    "title": "La citoyenneté numérique pair à pair",
+    "hook": "Des identités souveraines chiffrées et des réseaux locaux redonnent aux citoyens le contrôle de leurs données.",
+    "story": "Au fil des années 2020, la centralisation des identités numériques sur quelques plateformes privées a exposé des milliards d'usagers aux fuites de données et au profilage algorithmique. En extrapolant les protocoles réels d'identité décentralisée (DID), le règlement européen eIDAS 2.0 et les réseaux pair-à-pair chiffrés, cette projection de la chronologie 2046 du musée retrace l'essor d'une citoyenneté numérique distribuée.\n\nEn 2038, selon ce modèle, chaque habitant conserve ses justificatifs, diplômes et votes vérifiables dans un coffre local synchronisé en pair-à-pair, sans serveur central ni intermédiaire commercial. Les preuves à divulgation nulle de connaissance valident un droit sans révéler la vie privée.\n\nDans l'esprit du ChronoMusée, cette architecture protège la démocratie numérique à l'heure des synthèses automatisées.",
+    "keyFacts": [
+      { "label": "Projection protocole", "value": "Identité souveraine (DID / ZKP)" },
+      { "label": "Base réelle", "value": "Standards W3C DID & eIDAS 2.0" },
+      { "label": "Objectif résilience", "value": "Fonctionnement hors ligne local" },
+      { "label": "Protection", "value": "Zéro monétisation des données" }
+    ],
+    "whoWhere": {
+      "people": ["Collectifs de logiciels libres", "Architectes cryptographiques"],
+      "place": "Réseaux civiques distribués",
+      "date": "2038 (projection)"
+    },
+    "didYouKnow": "Le principe des preuves à divulgation nulle de connaissance (Zero-Knowledge Proofs), inventé en 1985 par Goldwasser, Micali et Rackoff, permet de prouver qu'une information est vraie sans la révéler.",
+    "legacy": "Cette souveraineté numérique inspire les mécanismes de transparence de la gouvernance mondiale de l'IA en 2044.",
+    "impactScore": 7600,
+    "accentColor": "#F59E0B",
+    "sources": [
+      {
+        "name": "Wikipedia — Peer-to-peer",
+        "url": "https://en.wikipedia.org/wiki/Peer-to-peer"
+      }
+    ],
+    "narration": "Ici, pas de serveur géant ni de surveillance invisible. Dans cette projection de 2038, la citoyenneté numérique repose sur des échanges pair à pair où chacun reste gardien de sa propre mémoire.",
+    "tags": ["société", "cryptographie", "p2p", "projection"]
+  }
+]

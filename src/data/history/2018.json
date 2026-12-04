@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2018-parker-probe",
+    "year": 2018,
+    "slot": 1,
+    "category": "space",
+    "kind": "real",
+    "title": "Parker Solar Probe part toucher le Soleil",
+    "hook": "Protégée par un bouclier de carbone de 11 centimètres, une sonde s'élance pour plonger dans la couronne solaire.",
+    "story": "Pendant soixante ans, la couronne solaire est restée un paradoxe : cette atmosphère externe du Soleil atteint plus d'un million de degrés, bien plus chaude que la surface visible à 5 500 °C. Pour comprendre comment naît le vent solaire, il fallait s'y aventurer.\n\nLe 12 août 2018, la NASA lance Parker Solar Probe depuis Cap Canaveral. Nommée en hommage à l'astrophysicien Eugene Parker — premier scientifique vivant à donner son nom à une mission de la NASA —, elle utilise sept survols de Vénus pour resserrer son orbite autour du Soleil.\n\nEn traversant la couronne solaire protégée par son bouclier thermique en composite carbone, la sonde fournit des mesures directes qui améliorent la prévision des tempêtes solaires menaçant nos satellites et réseaux électriques.",
+    "keyFacts": [
+      { "label": "Lancement", "value": "12 août 2018 (Delta IV Heavy)" },
+      { "label": "Bouclier thermique", "value": "11,4 cm de composite carbone" },
+      { "label": "Hommage", "value": "Eugene Parker (1927–2022)" },
+      { "label": "Objectif", "value": "Incursion directe dans la couronne solaire" }
+    ],
+    "whoWhere": {
+      "people": ["Eugene Parker", "Nicola Fox", "Équipe APL / NASA"],
+      "place": "Cap Canaveral, Floride, États-Unis",
+      "date": "12 août 2018"
+    },
+    "didYouKnow": "Si le bouclier frontal de Parker affronte plus de 1 300 °C face au Soleil, les instruments scientifiques juste derrière restent à température ambiante.",
+    "legacy": "En 2046, la météorologie spatiale née des données de Parker protège les équipages lunaires et les réseaux énergétiques orbitaux.",
+    "impactScore": 8200,
+    "accentColor": "#EA580C",
+    "sources": [
+      { "name": "NASA — Parker Solar Probe", "url": "https://science.nasa.gov/mission/parker-solar-probe/" },
+      { "name": "Wikipedia — Parker Solar Probe", "url": "https://en.wikipedia.org/wiki/Parker_Solar_Probe" }
+    ],
+    "narration": "Approchez-vous sans crainte de notre étoile. En août 2018, la sonde Parker s'élance avec son bouclier de carbone pour plonger directement dans la couronne du Soleil et percer les secrets du vent solaire.",
+    "tags": ["soleil", "parker", "nasa", "météo-spatiale"]
+  },
+  {
+    "id": "2018-namib-levin",
+    "year": 2018,
+    "slot": 2,
+    "category": "planet",
+    "kind": "real",
+    "title": "Stéphane Lévin, seul dans le désert du Namib",
+    "hook": "Sous 50 °C à l'ombre, un explorateur traverse l'un des plus vieux déserts du monde avec un robot porteur pour tester l'autonomie humaine.",
+    "story": "Après son hivernage solitaire de 2002-2003 dans l'Arctique canadien, l'explorateur et chercheur français Stéphane Lévin prépare son pendant thermique : une expédition de survie en autonomie dans le désert du Namib, autour de 23°27' S de latitude.\n\nEn 2018, l'aventure inspire directement le sujet national de la Nuit de l'Info : les étudiants conçoivent des interfaces d'assistance numérique pour accompagner l'explorateur et sa mule robotisée 4x4, baptisée QrX16, capable de transporter matériel et capteurs solaires dans des dunes où le sol dépasse 60 °C.\n\nL'expédition éclaire les limites physiologiques et psychologiques de l'isolement sous chaleur extrême tout en testant des systèmes sobres en eau et en énergie, utiles à l'adaptation climatique.",
+    "keyFacts": [
+      { "label": "Coordonnées du Namib", "value": "23°27' S (littoral namibien)" },
+      { "label": "Robot d'assistance", "value": "Mule robotisée 4x4 QrX16" },
+      { "label": "Température au sol", "value": "Jusqu'à 60–70 °C dans les dunes" },
+      { "label": "Lien Nuit de l'Info", "value": "Sujet national de l'édition 2018" }
+    ],
+    "whoWhere": {
+      "people": ["Stéphane Lévin"],
+      "place": "Désert du Namib, Namibie (23°27' S)",
+      "date": "2018"
+    },
+    "didYouKnow": "Le désert du Namib est considéré comme l'un des plus anciens déserts côtiers de la planète, où certaines espèces survivent uniquement grâce au brouillard matinal de l'Atlantique.",
+    "legacy": "En 2046, les protocoles de sobriété hydrique et d'assistance robotique éprouvés dans le Namib servent aussi aux habitats fermés sur Terre et sur la Lune.",
+    "impactScore": 7400,
+    "accentColor": "#CA8A04",
+    "sources": [
+      { "name": "Stéphane Lévin — Expéditions scientifiques", "url": "https://www.stephanelevin.com/" },
+      { "name": "Wikipedia — Namib Desert", "url": "https://en.wikipedia.org/wiki/Namib" }
+    ],
+    "narration": "Bienvenue dans l'aile du Namib, par vingt-trois degrés vingt-sept minutes de latitude sud. Ici, Stéphane Lévin et sa mule robotisée QrX16 ont testé ce que l'humain et la machine peuvent endurer ensemble sous une chaleur extrême.",
+    "tags": ["namib", "stéphane-lévin", "nuit-de-l-info", "robotique", "climat"]
+  },
+  {
+    "id": "2018-gdpr",
+    "year": 2018,
+    "slot": 3,
+    "category": "society",
+    "kind": "real",
+    "title": "Le RGPD redonne le pouvoir sur les données",
+    "hook": "Le 25 mai 2018, l'Europe impose un socle juridique inédit qui oblige les géants du numérique à demander un consentement clair.",
+    "story": "Pendant les années 2010, la collecte massive de données personnelles se déploie sans véritable contre-pouvoir juridique unifié, alimentant profilage publicitaire et fuites silencieuses. L'Union européenne décide d'harmoniser et de durcir les règles.\n\nEntré en application le 25 mai 2018, le Règlement général sur la protection des données (RGPD) consacre le consentement explicite, le droit à l'effacement, la portabilité des données et la notification obligatoire des failles en 72 heures, sous peine d'amendes pouvant atteindre 4 % du chiffre d'affaires mondial.\n\nDevenu une référence internationale, le texte pousse de nombreux pays et entreprises hors d'Europe à aligner leurs pratiques sur le respect de la vie privée numérique.",
+    "keyFacts": [
+      { "label": "Entrée en application", "value": "25 mai 2018" },
+      { "label": "Territoire", "value": "Union européenne et EEE" },
+      { "label": "Sanction maximale", "value": "4 % du chiffre d'affaires mondial" },
+      { "label": "Droits clés", "value": "Accès, effacement, portabilité, consentement" }
+    ],
+    "whoWhere": {
+      "people": ["Parlement européen", "Conseil de l'Union européenne", "Jan Philipp Albrecht"],
+      "place": "Bruxelles et Strasbourg, Union européenne",
+      "date": "25 mai 2018"
+    },
+    "didYouKnow": "Le texte du RGPD a été adopté en avril 2016 avec une période de transition de deux ans avant son application obligatoire le 25 mai 2018.",
+    "legacy": "En 2046, le RGPD figure parmi les actes fondateurs qui ont préparé la souveraineté numérique citoyenne et le chiffrement par défaut.",
+    "impactScore": 7800,
+    "accentColor": "#0D9488",
+    "sources": [
+      { "name": "EUR-Lex — Règlement (UE) 2016/679 (RGPD)", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj" },
+      { "name": "Wikipedia — General Data Protection Regulation", "url": "https://en.wikipedia.org/wiki/General_Data_Protection_Regulation" }
+    ],
+    "narration": "Le 25 mai 2018, nos boîtes mail se sont remplies d'avis de confidentialité. Derrière ces messages se cachait un tournant juridique majeur : le RGPD donnait enfin aux citoyens des droits concrets sur leurs données personnelles.",
+    "tags": ["rgpd", "vie-privée", "europe", "droit-numérique"]
+  }
+]

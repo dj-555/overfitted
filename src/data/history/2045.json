@@ -1,0 +1,105 @@
+[
+  {
+    "id": "2045-net-negative-carbon",
+    "year": 2045,
+    "slot": 1,
+    "category": "planet",
+    "kind": "projection",
+    "title": "La Terre devient négative en carbone",
+    "hook": "Pour la première fois depuis 1750, l'humanité retire plus de CO₂ de l'atmosphère qu'elle n'en émet.",
+    "story": "Pendant près de trois siècles, la courbe de concentration du dioxyde de carbone atmosphérique n'a cessé de grimper. En extrapolant les trajectoires de neutralité puis d'émissions nettes négatives modélisées par le GIEC, cette projection de la chronologie 2046 du musée marque le point d'inflexion planétaire tant attendu.\n\nEn 2045, selon ce scénario solarpunk, la convergence entre la sortie du charbon, la fusion compacte, la régénération des forêts et la capture minérale directe inverse enfin le bilan net global. La concentration atmosphérique amorce sa lente décrue.\n\nPour le ChronoMusée, ce basculement prouve que les limites planétaires peuvent être respectées par la coopération scientifique.",
+    "keyFacts": [
+      { "label": "Projection bilan", "value": "Émissions nettes < 0 Gt CO₂/an" },
+      { "label": "Base réelle", "value": "Scénarios GIEC & neutralité carbone" },
+      { "label": "Leviers combinés", "value": "Forêts, océans, fusion et DAC" },
+      { "label": "Objectif climat", "value": "Amorcer la baisse du CO₂ atmosphérique" }
+    ],
+    "whoWhere": {
+      "people": ["Climatologues du GIEC", "Collectivités et réseaux énergétiques"],
+      "place": "Atmosphère et biosphère terrestres",
+      "date": "2045 (projection)"
+    },
+    "didYouKnow": "Dans ses rapports d'évaluation, le GIEC souligne que pour limiter le réchauffement à 1,5 °C après un dépassement temporaire, l'humanité doit atteindre puis maintenir des émissions nettes négatives.",
+    "legacy": "La stabilisation du climat en 2045 offre à l'Archive de 2046 l'image d'une Terre réconciliée avec sa biosphère.",
+    "impactScore": 9800,
+    "accentColor": "#10B981",
+    "sources": [
+      {
+        "name": "Wikipedia — Carbon neutrality",
+        "url": "https://en.wikipedia.org/wiki/Carbon_neutrality"
+      }
+    ],
+    "narration": "Voici le moment que les climatologues attendaient depuis un demi-siècle. En 2045, dans notre projection, la planète retire enfin plus de carbone qu'elle n'en rejette : la courbe s'inverse.",
+    "tags": ["climat", "carbone-négatif", "giec", "projection"]
+  },
+  {
+    "id": "2045-alpha-centauri-probe",
+    "year": 2045,
+    "slot": 2,
+    "category": "space",
+    "kind": "projection",
+    "title": "Une sonde cap sur Alpha du Centaure",
+    "hook": "Huit ans après les premiers tirs laser, l'éclaireur interstellaire quitte le Système solaire vers Proxima b.",
+    "story": "Situé à 4,37 années-lumière, le système triple d'Alpha du Centaure — et sa planète rocheuse Proxima Centauri b découverte en 2016 — représente notre plus proche voisin stellaire. En extrapolant les études réelles de Breakthrough Starshot et les relais optiques spatiaux, cette projection de la chronologie 2046 du musée relate le départ de la première sonde interstellaire dédiée.\n\nEn 2045, selon ce scénario, propulsée par le réseau laser terrestre perfectionné depuis 2037, la micro-sonde franchit l'orbite de Pluton en quelques jours seulement, emportant caméras spectrales et balise laser de retour.\n\nCe départ incarne l'élan d'une civilisation qui regarde au-delà de son propre berceau solaire.",
+    "keyFacts": [
+      { "label": "Projection cible", "value": "Alpha du Centaure & Proxima b" },
+      { "label": "Distance réelle", "value": "4,37 années-lumière" },
+      { "label": "Objectif transit", "value": "Survol prévu vers 2065" },
+      { "label": "Base réelle", "value": "Breakthrough Starshot & ESO (2016)" }
+    ],
+    "whoWhere": {
+      "people": ["Astrophysiciens interstellaires", "Équipes de propulsion photonique"],
+      "place": "Système solaire externe → Alpha du Centaure",
+      "date": "2045 (projection)"
+    },
+    "didYouKnow": "En août 2016, l'Observatoire européen austral (ESO) a confirmé la découverte de Proxima Centauri b, une exoplanète de masse terrestre située dans la zone habitable de l'étoile la plus proche du Soleil.",
+    "legacy": "Le voyage vers Alpha du Centaure accompagne l'ouverture de l'Archive quantique de Gargantua en 2046.",
+    "impactScore": 9100,
+    "accentColor": "#6366F1",
+    "sources": [
+      {
+        "name": "Wikipedia — Alpha Centauri",
+        "url": "https://en.wikipedia.org/wiki/Alpha_Centauri"
+      }
+    ],
+    "narration": "Bon voyage, petite éclaireuse. En 2045, notre chronologie fait décoller la première sonde vers Alpha du Centaure, filant à travers le vide vers notre plus proche voisine stellaire.",
+    "tags": ["alpha-centaure", "interstellaire", "espace", "projection"]
+  },
+  {
+    "id": "2045-un-centenary",
+    "year": 2045,
+    "slot": 3,
+    "category": "society",
+    "kind": "real",
+    "title": "Les 100 ans de l'ONU",
+    "hook": "Le 24 octobre 2045 marque le centenaire exact de l'entrée en vigueur de la Charte des Nations unies.",
+    "story": "Signée le 26 juin 1945 à San Francisco au sortir de la Seconde Guerre mondiale, la Charte des Nations unies est entrée en vigueur le 24 octobre 1945, donnant naissance à l'Organisation des Nations unies. Cet événement constitue un jalon calendaire réel et documenté de l'histoire contemporaine : le centenaire officiel de l'institution fondée par 51 États membres.\n\nTout au long du siècle écoulé, l'ONU a étendu son action du maintien de la paix aux droits humains, à la santé mondiale avec l'OMS et aux traités climatiques et océaniques. Des initiatives académiques préparent déjà la réflexion sur son second siècle d'existence.\n\nDans le parcours du ChronoMusée, ce centenaire rappelle que la coopération multilatérale reste la clé de voûte des grandes réussites collectives.",
+    "keyFacts": [
+      { "label": "Signature Charte", "value": "26 juin 1945 à San Francisco" },
+      { "label": "Entrée en vigueur", "value": "24 octobre 1945 (centenaire 2045)" },
+      { "label": "Membres fondateurs", "value": "51 États en 1945" },
+      { "label": "Siège principal", "value": "New York (États-Unis)" }
+    ],
+    "whoWhere": {
+      "people": ["51 États fondateurs (1945)", "Assemblée générale des Nations unies"],
+      "place": "San Francisco / New York",
+      "date": "24 octobre 2045 (centenaire)"
+    },
+    "didYouKnow": "La Charte des Nations unies a été signée le 26 juin 1945 au Herbst Theatre de San Francisco, mais la Pologne, absente à la conférence, a signé plus tard tout en étant reconnue comme 51e État fondateur.",
+    "legacy": "Le centenaire de 1945–2045 inspire directement la rédaction de la Charte des Réussites de l'Humanité exposée en 2046.",
+    "impactScore": 9300,
+    "accentColor": "#0EA5E9",
+    "sources": [
+      {
+        "name": "Wikipedia — United Nations",
+        "url": "https://en.wikipedia.org/wiki/United_Nations"
+      },
+      {
+        "name": "Nations unies — La Charte de l'ONU",
+        "url": "https://www.un.org/en/about-us/un-charter"
+      }
+    ],
+    "narration": "Voici une date gravée dans le marbre de l'histoire réelle : le 24 octobre 2045 marque les cent ans exacts de l'entrée en vigueur de la Charte des Nations unies, née des cendres de 1945.",
+    "tags": ["onu", "multilatéralisme", "centenaire", "histoire"]
+  }
+]

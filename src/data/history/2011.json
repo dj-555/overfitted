@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2011-watson-jeopardy",
+    "year": 2011,
+    "slot": 1,
+    "category": "tech",
+    "kind": "real",
+    "title": "Watson d'IBM bat les champions de Jeopardy!",
+    "hook": "Comment un supercalculateur déconnecté d'Internet a-t-il compris les jeux de mots humains pour vaincre les meilleurs candidats de télévision ?",
+    "story": "En 1997, Deep Blue avait battu Garry Kasparov aux échecs par la force de calcul brute. Mais comprendre le langage naturel, les sous-entendus et l'ironie du jeu télévisé Jeopardy! représentait un défi d'une tout autre nature pour l'intelligence artificielle.\n\nDu 14 au 16 février 2011, le système Watson conçu par IBM Research (dirigé par David Ferrucci) affronte Ken Jennings et Brad Rutter, les deux plus grands champions de l'histoire du jeu. Sans connexion à Internet, s'appuyant sur 2 880 cœurs POWER7 et 15 téraoctets de mémoire vive contenant encyclopédies et ouvrages de référence, Watson analyse les indices en moins de trois secondes et remporte le tournoi avec 77 147 dollars.\n\nCette victoire a démontré la maturité du traitement automatique du langage naturel, ouvrant la voie aux moteurs de questions-réponses et à l'aide à la décision médicale.",
+    "keyFacts": [
+      { "label": "Dates du match", "value": "14–16 février 2011" },
+      { "label": "Adversaires", "value": "Ken Jennings et Brad Rutter" },
+      { "label": "Puissance de calcul", "value": "2 880 cœurs POWER7, 15 To de RAM" },
+      { "label": "Score final de Watson", "value": "77 147 $" }
+    ],
+    "whoWhere": {
+      "people": ["David Ferrucci", "Ken Jennings", "Brad Rutter"],
+      "place": "Yorktown Heights (New York), États-Unis",
+      "date": "16 février 2011"
+    },
+    "didYouKnow": "Watson a reversé l'intégralité de son prix d'un million de dollars à deux associations caritatives : World Vision et World Community Grid.",
+    "legacy": "En 2046, les conservateurs numériques comme votre guide doivent à Watson la preuve qu'une machine peut saisir les nuances du langage humain.",
+    "impactScore": 7100,
+    "accentColor": "#818CF8",
+    "sources": [
+      { "name": "Wikipedia — Watson (computer)", "url": "https://en.wikipedia.org/wiki/Watson_(computer)" },
+      { "name": "Wikipedia FR — Watson (intelligence artificielle)", "url": "https://fr.wikipedia.org/wiki/Watson_(intelligence_artificielle)" }
+    ],
+    "narration": "Février 2011 : sur le plateau de Jeopardy!, un ordinateur nommé Watson affronte les plus grands champions humains. Sans accès à Internet, il déchiffre les jeux de mots en moins de trois secondes et remporte la partie.",
+    "tags": ["ia", "ibm", "watson", "langage-naturel"]
+  },
+  {
+    "id": "2011-arab-spring",
+    "year": 2011,
+    "slot": 2,
+    "category": "society",
+    "kind": "real",
+    "title": "Le Printemps arabe, soulèvement connecté",
+    "hook": "Comment des mobilisations citoyennes amplifiées par les réseaux sociaux ont-elles bouleversé le monde arabe dès 2011 ?",
+    "story": "Fin décembre 2010, l'immolation du jeune vendeur ambulant Mohamed Bouazizi à Sidi Bouzid, en Tunisie, déclenche une vague de colère contre la cherté de la vie, le chômage et l'autoritarisme. En janvier 2011, la chute du régime tunisien provoque un effet domino dans toute la région.\n\nEn Égypte, des centaines de milliers de manifestants convergent vers la place Tahrir au Caire, conduisant à la démission d'Hosni Moubarak le 11 février 2011. Partout, les téléphones portables, les vidéos citoyennes et les plateformes numériques servent à contourner la censure, documenter les rassemblements et coordonner la solidarité.\n\nSi les trajectoires politiques ultérieures ont été contrastées — entre transition démocratique fragile en Tunisie et conflits tragiques ailleurs —, 2011 reste un tournant historique dans l'usage civique des réseaux numériques.",
+    "keyFacts": [
+      { "label": "Départ en Tunisie", "value": "Décembre 2010 – 14 janvier 2011" },
+      { "label": "Place Tahrir (Égypte)", "value": "25 janvier – 11 février 2011" },
+      { "label": "Outils de mobilisation", "value": "Téléphones mobiles et réseaux sociaux" },
+      { "label": "Portée géographique", "value": "Afrique du Nord et Moyen-Orient" }
+    ],
+    "whoWhere": {
+      "people": ["Mohamed Bouazizi", "Sociétés civiles tunisienne et égyptienne"],
+      "place": "Tunis, Le Caire et monde arabe",
+      "date": "Janvier – Février 2011"
+    },
+    "didYouKnow": "Lorsque les autorités égyptiennes ont coupé presque tout accès à Internet le 28 janvier 2011, des ingénieurs et activistes ont utilisé des lignes téléphoniques fixes et des modems analogiques pour continuer à diffuser les témoignages.",
+    "legacy": "En 2046, l'histoire du Printemps arabe éclaire l'importance vitale de réseaux de communication décentralisés, ouverts et résistants à la censure.",
+    "impactScore": 7500,
+    "accentColor": "#F59E0B",
+    "sources": [
+      { "name": "Wikipedia — Printemps arabe", "url": "https://fr.wikipedia.org/wiki/Printemps_arabe" },
+      { "name": "Wikipedia EN — Arab Spring", "url": "https://en.wikipedia.org/wiki/Arab_Spring" }
+    ],
+    "narration": "En 2011, de Tunis au Caire, des citoyennes et citoyens ont pris la parole avec leurs téléphones portables pour exiger dignité et liberté. Le Printemps arabe a montré au monde que les réseaux numériques peuvent amplifier l'aspiration démocratique.",
+    "tags": ["société", "printemps-arabe", "citoyenneté", "réseaux"]
+  },
+  {
+    "id": "2011-foldit-protease",
+    "year": 2011,
+    "slot": 3,
+    "category": "health",
+    "kind": "real",
+    "title": "Les joueurs de Foldit résolvent une enzyme du sida",
+    "hook": "Comment des joueurs de puzzle vidéo ont-ils résolu en trois semaines une structure biologique qui résistait aux chercheurs depuis quinze ans ?",
+    "story": "Comprendre la forme tridimensionnelle d'une protéine est indispensable pour concevoir des médicaments capables de la bloquer. Pendant plus de dix ans, la structure cristalline d'une protéase rétrovirale du virus M-PMV — proche du VIH — échappait aux biologistes comme aux algorithmes informatiques.\n\nEn septembre 2011, une étude publiée dans Nature Structural & Molecular Biology révèle qu'une communauté de joueurs du jeu scientifique en ligne Foldit, conçu à l'université de Washington, a modélisé la structure exacte de l'enzyme en seulement trois semaines. Leur intuition spatiale humaine, guidée par le score du jeu, a surpassé les méthodes automatisées.\n\nCette réussite spectaculaire a consacré la science citoyenne participative et préparé le terrain aux grands défis de repliement protéique résolus plus tard par l'intelligence artificielle.",
+    "keyFacts": [
+      { "label": "Publication", "value": "Septembre 2011 (Nature Structural & Molecular Biology)" },
+      { "label": "Temps de résolution", "value": "3 semaines par les joueurs" },
+      { "label": "Impasse précédente", "value": "Plus de 10 ans de recherche" },
+      { "label": "Créateurs de Foldit", "value": "Université de Washington (David Baker, Seth Cooper)" }
+    ],
+    "whoWhere": {
+      "people": ["Joueurs de Foldit (équipe Contenders)", "David Baker", "Firas Khatib"],
+      "place": "Seattle, États-Unis (et joueurs du monde entier)",
+      "date": "Septembre 2011"
+    },
+    "didYouKnow": "Les joueurs de l'équipe « Foldit Contenders » et « Foldit Void Crushers » ont été officiellement crédités comme co-auteurs de l'article scientifique.",
+    "legacy": "Dans le musée de 2046, Foldit incarne la rencontre féconde entre jeu collectif, curiosité citoyenne et recherche biomédicale de pointe.",
+    "impactScore": 6400,
+    "accentColor": "#34D399",
+    "sources": [
+      { "name": "Wikipedia — Foldit", "url": "https://fr.wikipedia.org/wiki/Foldit" },
+      { "name": "Wikipedia EN — Foldit", "url": "https://en.wikipedia.org/wiki/Foldit" }
+    ],
+    "narration": "Qui a dit que les jeux vidéo ne faisaient pas avancer la médecine ? En 2011, des joueurs du jeu Foldit ont plié virtuellement une enzyme liée aux rétrovirus du sida et trouvé en trois semaines la solution qui échappait aux laboratoires.",
+    "tags": ["biologie", "science-citoyenne", "foldit", "protéines"]
+  }
+]

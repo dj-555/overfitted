@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { EnrichedMedia } from '@/types/knowledge';
 import { getDisplayImageUrl, getProxyImageUrl } from '@/lib/media-url';
@@ -67,6 +68,8 @@ export function HolographicWallScreen({
   isGlitched = false,
 }: HolographicWallScreenProps) {
   const selectWallMedia = useMuseumStore((s) => s.selectWallMedia);
+  const { gl } = useThree();
+  const maxAnisotropy = useMemo(() => Math.min(16, gl.capabilities.getMaxAnisotropy()), [gl]);
   const [hovered, setHovered] = useState(false);
   const [photoTex, setPhotoTex] = useState<THREE.CanvasTexture | null>(null);
   const [wallTextTex, setWallTextTex] = useState<THREE.CanvasTexture | null>(null);
@@ -74,16 +77,16 @@ export function HolographicWallScreen({
   const photoCanvas = useMemo(() => {
     if (typeof document === 'undefined') return null;
     const c = document.createElement('canvas');
-    c.width = 768;
-    c.height = 576;
+    c.width = 1024;
+    c.height = 768;
     return c;
   }, []);
 
   const textCanvas = useMemo(() => {
     if (typeof document === 'undefined') return null;
     const c = document.createElement('canvas');
-    c.width = 768;
-    c.height = 250;
+    c.width = 1024;
+    c.height = 320;
     return c;
   }, []);
 
@@ -92,50 +95,53 @@ export function HolographicWallScreen({
     const ctx = textCanvas.getContext('2d');
     if (!ctx) return;
 
-    ctx.clearRect(0, 0, 768, 250);
+    ctx.clearRect(0, 0, 1024, 320);
 
     // Subtle brass museum plaque card with crisp dark typography
-    ctx.fillStyle = 'rgba(252, 249, 244, 0.96)';
-    ctx.fillRect(0, 0, 768, 244);
-    ctx.strokeStyle = '#d4af37';
-    ctx.lineWidth = 5;
-    ctx.strokeRect(4, 4, 760, 236);
+    ctx.fillStyle = 'rgba(252, 249, 244, 0.98)';
+    ctx.fillRect(0, 0, 1024, 314);
+    ctx.strokeStyle = '#c59b45';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(5, 5, 1014, 304);
 
     ctx.fillStyle = isGlitched ? '#be123c' : '#18181b';
-    ctx.font = '700 29px Poppins, sans-serif';
-    ctx.fillText(media.title.slice(0, 36), 24, 48);
+    ctx.font = '700 36px Poppins, sans-serif';
+    ctx.fillText(media.title.slice(0, 42), 32, 62);
 
     ctx.fillStyle = '#92400e';
-    ctx.font = '700 17px monospace';
+    ctx.font = '700 22px monospace';
     ctx.fillText(
-      `${media.sourceName.toUpperCase()}  ·  ARCHIVE ${media.year}  ·  CLIQUER POUR PROJETER EN 3D`,
-      24,
-      80
+      `${media.sourceName.toUpperCase()}  ·  ARCHIVE ${media.year}  ·  CLIQUER POUR INSPECTER`,
+      32,
+      104
     );
 
     ctx.fillStyle = '#3f3f46';
-    ctx.font = '400 20px Poppins, sans-serif';
+    ctx.font = '400 25px Poppins, sans-serif';
     const words = media.description.split(' ');
     let line = '';
-    let y = 122;
+    let y = 156;
     for (const w of words) {
       const test = line + w + ' ';
-      if (ctx.measureText(test).width > 716 && line) {
-        ctx.fillText(line.trim(), 24, y);
+      if (ctx.measureText(test).width > 955 && line) {
+        ctx.fillText(line.trim(), 32, y);
         line = w + ' ';
-        y += 29;
-        if (y > 215) break;
+        y += 36;
+        if (y > 280) break;
       } else {
         line = test;
       }
     }
-    if (line && y <= 222) ctx.fillText(line.trim(), 24, y);
+    if (line && y <= 286) ctx.fillText(line.trim(), 32, y);
 
     const tex = new THREE.CanvasTexture(textCanvas);
     tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = maxAnisotropy;
+    tex.generateMipmaps = true;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
     tex.needsUpdate = true;
     setWallTextTex(tex);
-  }, [textCanvas, media, isGlitched]);
+  }, [textCanvas, media, isGlitched, maxAnisotropy]);
 
   useEffect(() => {
     if (!photoCanvas) return;
@@ -144,24 +150,30 @@ export function HolographicWallScreen({
 
     const drawPhoto = (img: HTMLImageElement | null) => {
       if (img) {
-        const scale = Math.max(768 / img.width, 576 / img.height);
+        // Aspect-correct contain on dark museum mat so no photograph is distorted or stretched
+        ctx.fillStyle = '#14110f';
+        ctx.fillRect(0, 0, 1024, 768);
+        const scale = Math.min(1024 / img.width, 768 / img.height);
         const w = img.width * scale;
         const h = img.height * scale;
-        const ox = (768 - w) / 2;
-        const oy = (576 - h) / 2;
+        const ox = (1024 - w) / 2;
+        const oy = (768 - h) / 2;
         ctx.save();
         if (isGlitched) {
-          ctx.translate(768, 576);
+          ctx.translate(1024, 768);
           ctx.scale(-1, -1);
         }
         ctx.drawImage(img, ox, oy, w, h);
         ctx.restore();
       } else {
-        drawProceduralMasterpiece(ctx, 768, 576, media.year, accentColor);
+        drawProceduralMasterpiece(ctx, 1024, 768, media.year, accentColor);
       }
 
       const tex = new THREE.CanvasTexture(photoCanvas);
       tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = maxAnisotropy;
+      tex.generateMipmaps = true;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
       tex.needsUpdate = true;
       setPhotoTex(tex);
     };

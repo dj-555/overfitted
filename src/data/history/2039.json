@@ -1,0 +1,105 @@
+[
+  {
+    "id": "2039-optical-computing",
+    "year": 2039,
+    "slot": 1,
+    "category": "tech",
+    "kind": "projection",
+    "title": "Les processeurs photoniques à consommation infime",
+    "hook": "Remplacer les électrons par des photons divise par cent l'empreinte énergétique des centres de calcul.",
+    "story": "L'essor de l'intelligence artificielle et de la simulation climatique a confronté les puces au silicium à un mur thermique et énergétique critique. En prolongeant les recherches réelles en photonique sur silicium et en calcul optique, cette projection de la chronologie 2046 du musée imagine le basculement vers les processeurs tout-optiques.\n\nEn 2039, selon ce scénario, les calculs matriciels s'effectuent par interférence de faisceaux laser guidés dans des puces nanométriques. Sans résistance électrique ni effet Joule majeur, la latence s'effondre et la consommation électrique des centres de données chute de deux ordres de grandeur.\n\nCette rupture technique réconcilie puissance de calcul et sobriété climatique au cœur de la décennie 2040.",
+    "keyFacts": [
+      { "label": "Projection gain", "value": "Énergie divisée par 50 à 100" },
+      { "label": "Base réelle", "value": "Photonique sur silicium & calcul optique" },
+      { "label": "Objectif vitesse", "value": "Fréquences térahertz sans surchauffe" },
+      { "label": "Usage clé", "value": "Modèles climatiques haute résolution" }
+    ],
+    "whoWhere": {
+      "people": ["Physiciens de la photonique", "Laboratoires de microélectronique"],
+      "place": "Pôles de calcul bas-carbone",
+      "date": "2039 (projection)"
+    },
+    "didYouKnow": "Contrairement aux électrons qui chauffent les conducteurs par effet Joule, les photons ne portent pas de charge électrique et peuvent traverser des guides d'ondes avec une perte thermique quasi nulle.",
+    "legacy": "La sobriété des puces photoniques permet d'alimenter l'internet quantique de 2041 et l'archivage massif de 2046.",
+    "impactScore": 8500,
+    "accentColor": "#8B5CF6",
+    "sources": [
+      {
+        "name": "Wikipedia — Optical computing",
+        "url": "https://en.wikipedia.org/wiki/Optical_computing"
+      }
+    ],
+    "narration": "Écoutez le silence de ces salles de calcul. En 2039, selon notre projection, les processeurs utilisent la lumière plutôt que l'électricité, divisant l'appétit énergétique du numérique.",
+    "tags": ["photonique", "calcul", "sobriété", "projection"]
+  },
+  {
+    "id": "2039-mars-sample-return",
+    "year": 2039,
+    "slot": 2,
+    "category": "space",
+    "kind": "projection",
+    "title": "Les échantillons martiens arrivent sur Terre",
+    "hook": "Les tubes scellés par Perseverance dans le cratère Jezero livrent enfin leurs secrets dans nos laboratoires.",
+    "story": "Depuis 2021, le rover Perseverance a prélevé et scellé des carottes de roches sédimentaires dans l'ancien delta du cratère Jezero, en attente d'un rapatriement sur Terre. En extrapolant le programme réel Mars Sample Return (NASA-ESA) et les architectures de retour robotisées, cette projection de la chronologie 2046 du musée raconte l'atterrissage de la capsule de retour.\n\nEn 2039, selon ce scénario, les échantillons sont récupérés dans le désert de l'Utah puis transférés vers des laboratoires de confinement de niveau maximal. Pour la première fois, des microscopes à résolution atomique analysent la chimie organique d'un autre monde.\n\nCet événement prépare directement la venue des premiers équipages humains sur Mars attendus l'année suivante.",
+    "keyFacts": [
+      { "label": "Projection cargaison", "value": "30 tubes de roches et régolithe" },
+      { "label": "Base réelle", "value": "Programme Mars Sample Return (NASA/ESA)" },
+      { "label": "Site d'origine", "value": "Cratère Jezero, Mars" },
+      { "label": "Objectif science", "value": "Recherche de biosignatures anciennes" }
+    ],
+    "whoWhere": {
+      "people": ["Équipes NASA et ESA", "Planétologues et astrobiologistes"],
+      "place": "Laboratoires de confinement (Terre)",
+      "date": "2039 (projection)"
+    },
+    "didYouKnow": "Le rover Perseverance a déposé dix tubes témoins directement sur le sol martien dans le secteur de Three Forks, comme réserve de secours si le transfert direct vers l'atterrisseur échouait.",
+    "legacy": "L'analyse des poussières martiennes sécurise les protocoles sanitaires des premiers pas humains sur Mars en 2040.",
+    "impactScore": 8700,
+    "accentColor": "#EF4444",
+    "sources": [
+      {
+        "name": "Wikipedia — Mars sample-return mission",
+        "url": "https://en.wikipedia.org/wiki/Mars_sample-return_mission"
+      }
+    ],
+    "narration": "Ces quelques grammes de poussière rouge ont traversé des millions de kilomètres. Dans cette projection de 2039, les carottes prélevées par Perseverance ouvrent un nouveau chapitre de l'astrobiologie.",
+    "tags": ["mars", "échantillons", "astrobiologie", "projection"]
+  },
+  {
+    "id": "2039-malaria-eradication",
+    "year": 2039,
+    "slot": 3,
+    "category": "health",
+    "kind": "projection",
+    "title": "Le paludisme recule vers l'éradication",
+    "hook": "Vaccins de nouvelle génération et biologie vectorielle brisent le cycle millénaire du parasite Plasmodium.",
+    "story": "Responsable de centaines de milliers de décès chaque année, surtout chez les enfants d'Afrique subsaharienne, le paludisme a longtemps défié les campagnes d'éradication. En prolongeant les déploiements réels des vaccins antipaludiques RTS,S et R21/Matrix-M soutenus par l'OMS, cette projection de la chronologie 2046 du musée suit le basculement vers l'élimination globale.\n\nEn 2039, selon ce scénario prospectif, l'association de vaccins multi-stades à haute efficacité, de moustiquaires imprégnées de nouvelle génération et d'une surveillance génomique en temps réel réduit la transmission de plus de 90 % dans les zones endémiques.\n\nDans l'histoire du ChronoMusée, cette victoire sanitaire libère des millions de vies et d'années d'espérance scolaire.",
+    "keyFacts": [
+      { "label": "Projection baisse", "value": "-90 % de mortalité palustre" },
+      { "label": "Base réelle", "value": "Vaccins OMS RTS,S et R21/Matrix-M" },
+      { "label": "Objectif mondial", "value": "Certification d'élimination régionale" },
+      { "label": "Bénéficiaires", "value": "Jeunes enfants des zones tropicales" }
+    ],
+    "whoWhere": {
+      "people": ["Organisation mondiale de la santé", "Instituts de santé publique africains"],
+      "place": "Zones tropicales et Afrique subsaharienne",
+      "date": "2039 (projection)"
+    },
+    "didYouKnow": "En octobre 2021, l'OMS a recommandé pour la première fois de l'histoire un vaccin contre un parasite humain : le vaccin antipaludique RTS,S/AS01.",
+    "legacy": "La maîtrise des maladies vectorielles annonce la médecine ARN personnalisée et universelle de 2043.",
+    "impactScore": 8900,
+    "accentColor": "#14B8A6",
+    "sources": [
+      {
+        "name": "Wikipedia — Malaria",
+        "url": "https://en.wikipedia.org/wiki/Malaria"
+      },
+      {
+        "name": "OMS — Paludisme",
+        "url": "https://www.who.int/health-topics/malaria"
+      }
+    ],
+    "narration": "Voici une victoire silencieuse mais immense. En prolongeant les campagnes réelles des premiers vaccins antipaludiques, notre chronologie montre en 2039 un monde presque libéré de ce fléau millénaire.",
+    "tags": ["santé", "paludisme", "vaccins", "projection"]
+  }
+]

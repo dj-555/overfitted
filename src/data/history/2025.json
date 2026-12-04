@@ -1,0 +1,96 @@
+[
+  {
+    "id": "2025-rubin-first-light",
+    "year": 2025,
+    "slot": 1,
+    "category": "space",
+    "kind": "real",
+    "title": "L'observatoire Vera Rubin ouvre l'œil sur le ciel",
+    "hook": "Perchée dans les Andes chiliennes, la plus grande caméra numérique d'astronomie capture ses premières images du ciel austral.",
+    "story": "La plupart des grands télescopes observent une minuscule parcelle du ciel à la fois. Nommé en hommage à l'astronome Vera Rubin, qui a mis en évidence la matière noire, le nouvel observatoire installé au Cerro Pachón au Chili adopte la stratégie inverse : tout photographier, sans relâche.\n\nEn avril 2025, son miroir de 8,4 mètres et sa caméra LSST de 3,2 milliards de pixels captent leur première lumière, suivis de la présentation publique de ses premières images en juin 2025. Chaque cliché couvre une surface équivalente à environ quarante pleines lunes.\n\nEn réalisant un film dynamique du ciel austral sur dix ans, Vera Rubin doit détecter des millions d'astéroïdes, de supernovas et cartographier l'influence de la matière et de l'énergie noires.",
+    "keyFacts": [
+      { "label": "Première lumière", "value": "Avril 2025 (images publiques juin 2025)" },
+      { "label": "Caméra LSST", "value": "3,2 gigapixels (≈ 3 tonnes)" },
+      { "label": "Miroir principal", "value": "8,4 mètres (Cerro Pachón, Chili)" },
+      { "label": "Mission", "value": "Relevé du ciel austral sur 10 ans" }
+    ],
+    "whoWhere": {
+      "people": ["Vera Rubin (hommage)", "Équipes NSF, DOE et SLAC"],
+      "place": "Cerro Pachón, Chili",
+      "date": "Avril – juin 2025"
+    },
+    "didYouKnow": "Chaque nuit claire, l'observatoire Vera Rubin génère environ 20 téraoctets de données et déclenche des millions d'alertes publiques en temps réel sur tout objet qui bouge ou change d'éclat.",
+    "legacy": "En 2046, le catalogue décennal de Vera Rubin constitue l'atlas de référence pour la défense planétaire contre les astéroïdes et la cosmologie.",
+    "impactScore": 8600,
+    "accentColor": "#4338CA",
+    "sources": [
+      { "name": "NSF–DOE Vera C. Rubin Observatory", "url": "https://rubinobservatory.org/" },
+      { "name": "Wikipedia — Vera C. Rubin Observatory", "url": "https://en.wikipedia.org/wiki/Vera_C._Rubin_Observatory" }
+    ],
+    "narration": "En 2025, au sommet des Andes chiliennes, une caméra de trois milliards de pixels ouvre l'œil. L'observatoire Vera Rubin commence à filmer l'ensemble du ciel austral pour traquer astéroïdes et matière noire.",
+    "tags": ["vera-rubin", "astronomie", "chili", "matière-noire"]
+  },
+  {
+    "id": "2025-west-fusion",
+    "year": 2025,
+    "slot": 2,
+    "category": "planet",
+    "kind": "real",
+    "title": "WEST bat le record de plasma de fusion",
+    "hook": "À Cadarache, le tokamak français maintient un plasma à 50 millions de degrés pendant plus de vingt-deux minutes.",
+    "story": "Pour qu'une future centrale à fusion comme ITER produise de l'électricité en continu, ses parois en tungstène doivent supporter des flux de chaleur intenses pendant de longues durées sans se dégrader ni polluer le plasma. C'est précisément le banc d'essai mené sur le tokamak WEST au CEA de Cadarache.\n\nLe 12 février 2025, les équipes du CEA maintiennent un plasma d'hydrogène à environ 50 millions de degrés pendant 1 337 secondes, soit plus de 22 minutes, dépassant de 25 % le précédent record établi quelques semaines plus tôt par le tokamak chinois EAST.\n\nCe palier valide la tenue thermique des composants refroidis activement et rapproche la fusion magnétique du fonctionnement en régime stationnaire.",
+    "keyFacts": [
+      { "label": "Date du record", "value": "12 février 2025" },
+      { "label": "Durée du plasma", "value": "1 337 secondes (≈ 22 min 17 s)" },
+      { "label": "Température", "value": "≈ 50 millions de °C" },
+      { "label": "Énergie injectée", "value": "2,6 gigajoules" },
+      { "label": "Installation", "value": "Tokamak WEST (CEA Cadarache, France)" }
+    ],
+    "whoWhere": {
+      "people": ["Équipes de l'IRFM / CEA"],
+      "place": "Cadarache, Bouches-du-Rhône, France",
+      "date": "12 février 2025"
+    },
+    "didYouKnow": "WEST est l'évolution de l'ancien tokamak français Tore Supra, transformé pour tester les composants en tungstène du divertor d'ITER.",
+    "legacy": "En 2046, les enseignements de WEST sur le tungstène et les plasmas longs nourrissent directement l'exploitation des réacteurs de fusion de nouvelle génération.",
+    "impactScore": 8200,
+    "accentColor": "#EA580C",
+    "sources": [
+      { "name": "CEA — Fusion nucléaire : le tokamak WEST bat le record du monde de durée de plasma", "url": "https://www.cea.fr/presse/Pages/actualites-communiques/sciences-de-la-matiere/fusion-nucleaire-west-bat-record-du-monde-duree-plasma.aspx" },
+      { "name": "Wikipedia — WEST (tokamak)", "url": "https://en.wikipedia.org/wiki/WEST_(tokamak)" }
+    ],
+    "narration": "Février 2025, en Provence. Dans l'anneau du tokamak WEST à Cadarache, un plasma chauffé à cinquante millions de degrés tient bon pendant vingt-deux minutes : un essai crucial pour préparer ITER.",
+    "tags": ["fusion", "west", "cea", "énergie", "iter"]
+  },
+  {
+    "id": "2025-deepseek-r1",
+    "year": 2025,
+    "slot": 3,
+    "category": "tech",
+    "kind": "real",
+    "title": "DeepSeek-R1 bouscule la course à l'IA",
+    "hook": "En janvier 2025, un modèle de raisonnement publié en licence ouverte MIT égale les leaders propriétaires à moindre coût.",
+    "story": "Début 2025, le consensus industriel veut que seuls quelques géants américains dotés de budgets colossaux puissent entraîner des modèles d'IA capables de raisonner étape par étape sur des problèmes complexes de mathématiques et de programmation.\n\nLe 20 janvier 2025, la jeune entreprise chinoise DeepSeek publie DeepSeek-R1 et ses variantes distillées sous licence open source MIT. En combinant apprentissage par renforcement et architectures efficaces de type mélange d'experts, le modèle atteint des performances comparables aux meilleurs systèmes propriétaires de l'époque, pour une fraction du coût d'entraînement annoncé.\n\nCette sortie provoque une onde de choc sur les marchés technologiques et relance le dynamisme de l'écosystème ouvert et de l'exécution locale des modèles.",
+    "keyFacts": [
+      { "label": "Date de sortie", "value": "20 janvier 2025" },
+      { "label": "Licence", "value": "Open source MIT (poids ouverts)" },
+      { "label": "Capacité clé", "value": "Raisonnement par chaîne de pensée (RL)" },
+      { "label": "Modèles distillés", "value": "De 1,5 à 70 milliards de paramètres" }
+    ],
+    "whoWhere": {
+      "people": ["Liang Wenfeng", "Équipe DeepSeek"],
+      "place": "Hangzhou, Chine (diffusion mondiale)",
+      "date": "20 janvier 2025"
+    },
+    "didYouKnow": "La publication des poids de DeepSeek-R1 sous licence MIT a permis à des universités et développeurs du monde entier d'exécuter des versions allégées directement sur des ordinateurs personnels.",
+    "legacy": "En 2046, janvier 2025 reste le rappel que l'efficacité algorithmique et le partage ouvert peuvent rivaliser avec la course à la puissance brute.",
+    "impactScore": 8400,
+    "accentColor": "#2563EB",
+    "sources": [
+      { "name": "Wikipedia — DeepSeek", "url": "https://en.wikipedia.org/wiki/DeepSeek" },
+      { "name": "Hugging Face — DeepSeek-R1", "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1" }
+    ],
+    "narration": "Janvier 2025 : un modèle de raisonnement publié sous licence ouverte bouleverse l'industrie mondiale de l'intelligence artificielle. DeepSeek-R1 prouve que l'ingéniosité logicielle et l'open source restent des forces majeures.",
+    "tags": ["deepseek", "ia", "open-source", "raisonnement"]
+  }
+]

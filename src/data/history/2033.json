@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2033-robotic-agroforestry",
+    "year": 2033,
+    "slot": 1,
+    "category": "planet",
+    "kind": "projection",
+    "title": "L'agroforesterie robotisée reboise les terres arides",
+    "hook": "Des robots solaires légers plantent des essences locales en micro-bassins de rétention d'eau pour recréer des sols vivants sans tasser la terre.",
+    "story": "Dans la chronologie de 2046 du ChronoMusée, cette pratique prolonge les programmes réels de restauration des sols secs étudiés par la FAO et l'initiative de la Grande Muraille Verte, combinés à la robotique agricole légère. Les engins lourds endommagent les sols fragiles ; les robots légers les préservent.\n\nEn 2033, selon cette projection, des flottilles autonomes alimentées par panneaux solaires creusent des demi-lunes de rétention de pluie, inoculent des champignons mycorhiziens et associent arbres fixateurs d'azote et cultures vivrières. Des capteurs suivent l'humidité racinaire à l'échelle de chaque plant.\n\nLe taux de survie des jeunes pousses en zone semi-aride grimpe nettement, transformant des terres érodées en îlots de fertilité qui annoncent le reverdissement du Sahel en 2042.",
+    "keyFacts": [
+      { "label": "Tendances réelles extrapolées", "value": "FAO Agroforestry & Grande Muraille Verte" },
+      { "label": "Survie projetée des plants", "value": "75 % (contre ~30 % en semis brut)" },
+      { "label": "Énergie", "value": "100 % solaire autonome" },
+      { "label": "Technique clé", "value": "Demi-lunes d'eau + mycorhizes locales" }
+    ],
+    "whoWhere": {
+      "people": ["Agronomes", "Coopératives rurales des zones semi-arides"],
+      "place": "Sahel, bassin méditerranéen et zones arides",
+      "date": "2033 (projection)"
+    },
+    "didYouKnow": "Les réseaux de champignons mycorhiziens symbiotiques peuvent multiplier par dix la surface d'absorption d'eau et de minéraux des racines d'un jeune arbre en milieu sec.",
+    "legacy": "Cette alliance entre savoirs agronomiques ancestraux et robotique sobre soutient la sécurité alimentaire et climatique de 2046.",
+    "impactScore": 8100,
+    "accentColor": "#22c55e",
+    "sources": [
+      { "name": "FAO — Agroforestry", "url": "https://www.fao.org/forestry/agroforestry/en/" },
+      { "name": "Wikipedia — Agroforestry", "url": "https://en.wikipedia.org/wiki/Agroforestry" }
+    ],
+    "narration": "Ici, la technologie se met au service de l'humus. Dans notre projection de 2033, inspirée des programmes de la FAO, de petits robots solaires associent arbres locaux et cultures pour retenir chaque goutte de pluie dans les terres arides.",
+    "tags": ["agroforesterie", "robotique", "sols", "projection"]
+  },
+  {
+    "id": "2033-mars-window",
+    "year": 2033,
+    "slot": 2,
+    "category": "space",
+    "kind": "projection",
+    "title": "La fenêtre de tir de 2033 vers Mars",
+    "hook": "Tous les vingt-six mois, Terre et Mars s'alignent pour un transfert économe en énergie : la fenêtre de 2033 lance les cargos d'infrastructure préalable.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, cette campagne s'appuie sur l'architecture réelle « Moon to Mars » de la NASA et la mécanique orbitale des transferts de Hohmann, qui n'ouvrent une fenêtre optimale que tous les 26 mois. Envoyer des humains exige d'abord d'acheminer du matériel.\n\nEn 2033, selon cette projection, une vague de vaisseaux cargos automatisés quitte l'orbite terrestre pour déposer sur Mars des réacteurs solaires déployables, des unités de production d'oxygène par électrolyse du CO2 atmosphérique et des habitats gonflables.\n\nCes éclaireurs robotiques préparent le terrain pendant plusieurs années, vérifiant les réserves d'énergie et d'ergols avant l'arrivée des premiers équipages humains projetée pour 2040.",
+    "keyFacts": [
+      { "label": "Programme réel extrapolé", "value": "NASA Moon to Mars Architecture" },
+      { "label": "Périodicité orbitale", "value": "Fenêtre tous les 26 mois (synodique)" },
+      { "label": "Durée de transit visée", "value": "6 à 8 mois vers Mars" },
+      { "label": "Charge utile projetée", "value": "Unités ISRU (oxygène et énergie)" }
+    ],
+    "whoWhere": {
+      "people": ["Agences spatiales internationales", "Ingénieurs de vol interplanétaire"],
+      "place": "Trajectoire Terre–Mars",
+      "date": "2033 (projection)"
+    },
+    "didYouKnow": "L'instrument MOXIE à bord du rover Perseverance a déjà démontré en conditions réelles, entre 2021 et 2023, qu'il est possible de produire de l'oxygène pur à partir de l'atmosphère de Mars.",
+    "legacy": "La logistique automatisée de 2033 rend possible l'atterrissage sûr des premiers équipages sur Mars à l'horizon 2040.",
+    "impactScore": 8800,
+    "accentColor": "#ef4444",
+    "sources": [
+      { "name": "NASA — Moon to Mars Architecture", "url": "https://www.nasa.gov/moontomarsarchitecture/" },
+      { "name": "Wikipedia — Human mission to Mars", "url": "https://en.wikipedia.org/wiki/Human_mission_to_Mars" }
+    ],
+    "narration": "Vers Mars, on ne part pas sur un coup de tête : il faut attendre l'alignement des planètes tous les vingt-six mois. Notre projection de 2033 prolonge les plans réels de la NASA en envoyant d'abord les cargos qui fabriqueront oxygène et énergie sur place.",
+    "tags": ["mars", "espace", "logistique", "projection"]
+  },
+  {
+    "id": "2033-ai-tutors",
+    "year": 2033,
+    "slot": 3,
+    "category": "society",
+    "kind": "projection",
+    "title": "Un tuteur IA pour chaque élève du monde",
+    "hook": "Fonctionnant hors ligne dans des dizaines de langues locales, des tuteurs pédagogiques ouverts accompagnent les enseignants sans jamais les remplacer.",
+    "story": "Cette projection de la chronologie 2046 du ChronoMusée extrapole les orientations réelles de l'UNESCO sur l'IA générative dans l'éducation et le développement des petits modèles de langage ouverts capables de tourner sur du matériel modeste. L'enjeu est d'éviter une fracture scolaire mondiale.\n\nEn 2033, selon ce scénario, des tablettes sobres embarquent des tuteurs socratiques multilingues qui s'adaptent au rythme de chaque élève, même sans connexion internet permanente. Loin d'automatiser l'école, ces outils libèrent les enseignants des tâches répétitives.\n\nEn soutenant l'apprentissage personnalisé dans les régions en manque de professeurs, cette approche réduit l'abandon scolaire et nourrit la citoyenneté éclairée de 2046.",
+    "keyFacts": [
+      { "label": "Cadre réel extrapolé", "value": "UNESCO — Guidance for generative AI in education" },
+      { "label": "Architecture visée", "value": "Modèles ouverts locaux (hors ligne)" },
+      { "label": "Langues ciblées", "value": "100+ langues et dialectes régionaux" },
+      { "label": "Principe", "value": "Méthode socratique en appui aux enseignants" }
+    ],
+    "whoWhere": {
+      "people": ["Enseignants", "Réseaux éducatifs ouverts et UNESCO"],
+      "place": "Écoles et centres communautaires mondiaux",
+      "date": "2033 (projection)"
+    },
+    "didYouKnow": "L'effet « deux sigmas » décrit par le pédagogue Benjamin Bloom en 1984 montre qu'un élève bénéficiant d'un tutorat individualisé progresse en moyenne beaucoup plus vite qu'en cours magistral seul.",
+    "legacy": "L'accès universel à un accompagnement éducatif adapté renforce l'égalité des chances au cœur du projet de 2046.",
+    "impactScore": 8300,
+    "accentColor": "#8b5cf6",
+    "sources": [
+      { "name": "UNESCO — AI in Education", "url": "https://www.unesco.org/en/digital-education/artificial-intelligence" },
+      { "name": "Wikipedia — Educational technology", "url": "https://en.wikipedia.org/wiki/Educational_technology" }
+    ],
+    "narration": "Voici une projection de 2033 ancrée dans les recommandations réelles de l'UNESCO : des tuteurs numériques sobres, capables de fonctionner sans internet et dans les langues locales, pour épauler les professeurs auprès de chaque élève.",
+    "tags": ["education", "ia", "unesco", "projection"]
+  }
+]

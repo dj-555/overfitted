@@ -1,0 +1,96 @@
+[
+  {
+    "id": "2021-alphafold-db",
+    "year": 2021,
+    "slot": 1,
+    "category": "health",
+    "kind": "real",
+    "title": "AlphaFold prédit la forme des protéines du vivant",
+    "hook": "Une IA résout en quelques heures un casse-tête vieux de cinquante ans et publie gratuitement la structure 3D des protéines humaines.",
+    "story": "Depuis un demi-siècle, déterminer la forme tridimensionnelle d'une protéine à partir de sa séquence d'acides aminés demandait des mois ou des années d'expériences en laboratoire. Or la forme d'une protéine dicte sa fonction biologique et la manière dont les médicaments s'y fixent.\n\nEn juillet 2021, DeepMind et l'Institut européen de bioinformatique (EMBL-EBI) publient le code source d'AlphaFold 2 ainsi que la base AlphaFold Protein Structure Database, couvrant d'emblée plus de 350 000 structures dont l'ensemble du protéome humain (étendue ensuite à plus de 200 millions de protéines).\n\nMise en accès libre, cette carte atomique du vivant accélère la recherche contre les maladies infectieuses, la résistance aux antibiotiques et la dégradation des plastiques.",
+    "keyFacts": [
+      { "label": "Ouverture de la base", "value": "22 juillet 2021" },
+      { "label": "Partenaires", "value": "DeepMind et EMBL-EBI" },
+      { "label": "Structures au lancement", "value": "Plus de 350 000 (dont protéome humain)" },
+      { "label": "Extension 2022", "value": "Plus de 200 millions de protéines" },
+      { "label": "Reconnaissance", "value": "Prix Nobel de chimie 2024 (Hassabis & Jumper)" }
+    ],
+    "whoWhere": {
+      "people": ["Demis Hassabis", "John Jumper", "Équipes DeepMind et EMBL-EBI"],
+      "place": "Londres et Hinxton, Royaume-Uni",
+      "date": "Juillet 2021"
+    },
+    "didYouKnow": "Avant AlphaFold, les biologistes avaient mis plus de soixante ans à résoudre expérimentalement environ 180 000 structures de protéines.",
+    "legacy": "En 2046, la biologie numérique inaugurée par AlphaFold permet de concevoir des traitements ciblés avant même de synthétiser la moindre molécule.",
+    "impactScore": 9400,
+    "accentColor": "#059669",
+    "sources": [
+      { "name": "EMBL-EBI — AlphaFold Protein Structure Database", "url": "https://alphafold.ebi.ac.uk/" },
+      { "name": "Wikipedia — AlphaFold", "url": "https://en.wikipedia.org/wiki/AlphaFold" }
+    ],
+    "narration": "Voici l'un des plus beaux cadeaux faits à la biologie. En juillet 2021, AlphaFold dévoile en libre accès la forme en trois dimensions des protéines humaines, résolvant un mystère vieux d'un demi-siècle.",
+    "tags": ["alphafold", "protéines", "biologie", "ia", "open-science"]
+  },
+  {
+    "id": "2021-ingenuity",
+    "year": 2021,
+    "slot": 2,
+    "category": "space",
+    "kind": "real",
+    "title": "Ingenuity réalise le premier vol motorisé sur Mars",
+    "hook": "Dans une atmosphère cent fois plus ténue que celle de la Terre, un petit hélicoptère de 1,8 kg décolle sur une autre planète.",
+    "story": "Voler sur Mars relevait du défi aérodynamique : la pression atmosphérique y représente environ 1 % de celle de la Terre, ce qui réduit drastiquement la portance. Arrivé en février 2021 sous le ventre du rover Perseverance, le drone Ingenuity ne pèse que 1,8 kilogramme.\n\nLe 19 avril 2021, dans le cratère Jezero, ses deux rotors contrarotatifs en fibre de carbone tournent à plus de 2 500 tours par minute. Ingenuity s'élève à 3 mètres, reste en vol stationnaire et se pose après 39,1 secondes : c'est le premier vol motorisé et contrôlé sur une autre planète.\n\nPrévu pour cinq vols d'essai, il en accomplit finalement 72 en près de trois ans, devenant l'éclaireur aérien de Perseverance et ouvrant la voie aux futurs drones d'exploration planétaire.",
+    "keyFacts": [
+      { "label": "Premier vol", "value": "19 avril 2021 (39,1 secondes)" },
+      { "label": "Altitude initiale", "value": "3 mètres (cratère Jezero)" },
+      { "label": "Masse", "value": "1,8 kilogramme" },
+      { "label": "Total accompli", "value": "72 vols sur Mars (2021–2024)" }
+    ],
+    "whoWhere": {
+      "people": ["MiMi Aung", "Équipe Ingenuity / NASA JPL"],
+      "place": "Cratère Jezero, Mars",
+      "date": "19 avril 2021"
+    },
+    "didYouKnow": "Ingenuity emportait sous son panneau solaire un minuscule morceau de tissu provenant de l'aile du Flyer des frères Wright, qui avait volé en 1903.",
+    "legacy": "En 2046, les essaims de drones martiens et le vaisseau Dragonfly sur Titan prolongent l'héritage direct de ce vol de trente-neuf secondes.",
+    "impactScore": 8500,
+    "accentColor": "#B91C1C",
+    "sources": [
+      { "name": "NASA — Ingenuity Mars Helicopter", "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/" },
+      { "name": "Wikipedia — Ingenuity (helicopter)", "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)" }
+    ],
+    "narration": "Regardez ce minuscule hélicoptère de moins de deux kilos sur la poussière rouge de Mars. Le 19 avril 2021, pendant trente-neuf secondes, Ingenuity réalise le premier vol motorisé de l'histoire sur une autre planète.",
+    "tags": ["mars", "ingenuity", "nasa", "aviation", "robotique"]
+  },
+  {
+    "id": "2021-cop26",
+    "year": 2021,
+    "slot": 3,
+    "category": "planet",
+    "kind": "real",
+    "title": "COP26 de Glasgow : le charbon dans le viseur",
+    "hook": "Pour la première fois dans un texte climatique de l'ONU, près de deux cents pays citent explicitement la réduction du charbon.",
+    "story": "Six ans après l'Accord de Paris, les engagements nationaux de 2021 placent encore la planète sur une trajectoire de réchauffement supérieure à 2 °C. Du 31 octobre au 13 novembre 2021, la COP26 réunit les représentants de 197 parties à Glasgow pour réviser les ambitions à la hausse.\n\nAprès d'âpres négociations de dernière minute sur la formulation finale, le Pacte de Glasgow pour le climat est adopté. Pour la première fois dans l'histoire des conférences climatiques de l'ONU, le texte mentionne explicitement les énergies fossiles en appelant à réduire progressivement (« phase down ») le charbon sans captage de carbone.\n\nMalgré ses compromis jugés insuffisants par les pays insulaires, Glasgow achève aussi les règles d'application de l'Accord de Paris et lance des engagements sur le méthane et la déforestation.",
+    "keyFacts": [
+      { "label": "Dates", "value": "31 octobre – 13 novembre 2021" },
+      { "label": "Lieu", "value": "Glasgow, Écosse, Royaume-Uni" },
+      { "label": "Participants", "value": "197 parties de la CCNUCC" },
+      { "label": "Avancée du texte", "value": "Première mention du charbon et des subventions fossiles" }
+    ],
+    "whoWhere": {
+      "people": ["Alok Sharma", "António Guterres", "Délégations de 197 parties"],
+      "place": "Glasgow, Royaume-Uni",
+      "date": "31 octobre – 13 novembre 2021"
+    },
+    "didYouKnow": "L'expression finale est passée de « phase out » (sortie) à « phase down » (réduction progressive) du charbon dans les dernières heures du sommet, suscitant l'émotion visible du président de la COP26.",
+    "legacy": "En 2046, Glasgow reste l'étape où le tabou diplomatique sur les combustibles fossiles a commencé à céder dans les traités internationaux.",
+    "impactScore": 7500,
+    "accentColor": "#15803D",
+    "sources": [
+      { "name": "UNFCCC — COP26 Glasgow Climate Pact", "url": "https://unfccc.int/process-and-meetings/the-paris-agreement/the-glasgow-climate-pact-key-outcomes-from-cop26" },
+      { "name": "Wikipedia — 2021 United Nations Climate Change Conference", "url": "https://en.wikipedia.org/wiki/2021_United_Nations_Climate_Change_Conference" }
+    ],
+    "narration": "Novembre 2021, Glasgow. Pour la première fois depuis le début des sommets climatiques de l'ONU, le charbon est nommé noir sur blanc dans un accord mondial : un pas timide mais décisif vers la sortie des fossiles.",
+    "tags": ["cop26", "climat", "charbon", "onu", "diplomatie"]
+  }
+]

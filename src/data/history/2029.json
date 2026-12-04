@@ -1,0 +1,96 @@
+[
+  {
+    "id": "2029-apophis-flyby",
+    "year": 2029,
+    "slot": 1,
+    "category": "space",
+    "kind": "real",
+    "title": "Apophis frôle la Terre à 32 000 km",
+    "hook": "Un astéroïde de 340 mètres passe plus près de la Terre que nos satellites géostationnaires et devient visible à l'œil nu pour deux milliards d'humains.",
+    "story": "Découvert en 2004, l'astéroïde géocroiseur (99942) Apophis avait brièvement fait craindre une collision en 2029 avant que des mesures radar précises de la NASA et de l'ESA n'écartent tout risque d'impact pour au moins un siècle. Le 13 avril 2029 devient ainsi un laboratoire naturel sans précédent.\n\nÀ cette date, Apophis croise la Terre à environ 31 600 à 32 000 kilomètres de la surface, soit en deçà de l'anneau des satellites géostationnaires qui orbitent à 35 786 kilomètres. Visible comme une étoile mouvante depuis l'Europe, l'Afrique et l'Asie, il subit l'attraction gravitationnelle terrestre.\n\nPour les planétologues, ce passage rapproché est une aubaine : les forces de marée terrestres modifient légèrement la rotation et la surface du rocher, offrant une occasion unique de tester les modèles de défense planétaire.",
+    "keyFacts": [
+      { "label": "Date du survol", "value": "13 avril 2029" },
+      { "label": "Distance à la surface", "value": "Environ 32 000 km" },
+      { "label": "Diamètre estimé", "value": "Environ 340 – 375 mètres" },
+      { "label": "Risque d'impact", "value": "0 % (exclu sur 100+ ans)" }
+    ],
+    "whoWhere": {
+      "people": ["Astronomes de la NASA et de l'ESA"],
+      "place": "Orbite terrestre proche (visible d'Europe, Afrique, Asie)",
+      "date": "13 avril 2029"
+    },
+    "didYouKnow": "Apophis passe à environ un dixième de la distance Terre-Lune, soit plus bas que les satellites météo et de télécommunication géostationnaires situés à 35 786 km d'altitude.",
+    "legacy": "Ce rendez-vous céleste consolide la coopération mondiale en défense planétaire, pilier de la sécurité spatiale en 2046.",
+    "impactScore": 9300,
+    "accentColor": "#8b5cf6",
+    "sources": [
+      { "name": "Wikipedia — 99942 Apophis", "url": "https://en.wikipedia.org/wiki/99942_Apophis" },
+      { "name": "ESA — Apophis", "url": "https://www.esa.int/Space_Safety/Planetary_Defence/Apophis" },
+      { "name": "NASA — Apophis", "url": "https://science.nasa.gov/solar-system/asteroids/apophis/" }
+    ],
+    "narration": "Le vendredi 13 avril 2029, l'astéroïde Apophis frôle la Terre à trente-deux mille kilomètres, sous l'orbite de nos satellites géostationnaires. Aucun danger, mais un spectacle visible à l'œil nu et une occasion en or pour la défense planétaire.",
+    "tags": ["asteroide", "apophis", "defense-planetaire", "espace"]
+  },
+  {
+    "id": "2029-fault-tolerant-quantum",
+    "year": 2029,
+    "slot": 2,
+    "category": "tech",
+    "kind": "projection",
+    "title": "L'ordinateur quantique tolérant aux pannes",
+    "hook": "En corrigeant ses propres erreurs en temps réel, le calcul quantique sort des laboratoires bruités pour résoudre des problèmes de chimie complexes.",
+    "story": "Dans la chronologie de 2046 du ChronoMusée, ce cap extrapole les feuilles de route réelles publiées par IBM, Google Quantum AI, Quantinuum et les consortiums européens sur la correction d'erreurs quantiques. Jusqu'au milieu des années 2020, la décohérence limitait sévèrement la profondeur des calculs.\n\nEn 2029, selon cette projection, l'assemblage de centaines de qubits logiques protégés par des codes correcteurs permet d'exécuter des algorithmes longs sans que le bruit thermique ne détruise l'information. Le processeur corrige ses défauts plus vite qu'ils n'apparaissent.\n\nCette fiabilité rend accessibles des simulations moléculaires précises pour la catalyse verte, le stockage d'énergie et la conception de médicaments. Elle pose aussi la première pierre de l'infrastructure quantique de 2046.",
+    "keyFacts": [
+      { "label": "Tendances réelles extrapolées", "value": "Feuilles de route IBM, Google Quantum AI, Quantinuum" },
+      { "label": "Objectif qubits logiques", "value": "100+ qubits logiques corrigés" },
+      { "label": "Application cible", "value": "Simulation de catalyseurs et matériaux" },
+      { "label": "Verrou levé", "value": "Seuil de correction d'erreurs dépassé" }
+    ],
+    "whoWhere": {
+      "people": ["Chercheurs en physique quantique", "Équipes de correction d'erreurs"],
+      "place": "Centres de calcul quantique (Amérique du Nord, Europe, Asie)",
+      "date": "2029 (projection)"
+    },
+    "didYouKnow": "Pour former un seul qubit logique fiable avec les premiers codes correcteurs de surface, il faut souvent regrouper plusieurs dizaines voire centaines de qubits physiques.",
+    "legacy": "La maîtrise de la correction d'erreurs ouvre la voie aux réseaux et mémoires quantiques sur lesquels s'appuie la science de 2046.",
+    "impactScore": 8900,
+    "accentColor": "#6366f1",
+    "sources": [
+      { "name": "IBM Quantum Roadmap", "url": "https://www.ibm.com/roadmaps/quantum/" },
+      { "name": "Wikipedia — Quantum computing", "url": "https://en.wikipedia.org/wiki/Quantum_computing" }
+    ],
+    "narration": "Voici le moment où le calcul quantique cesse d'être fragile. Dans notre projection de 2029, prolongement des travaux réels sur les codes correcteurs, les processeurs réparent leurs propres erreurs et simulent enfin des molécules complexes.",
+    "tags": ["quantique", "informatique", "chimie", "projection"]
+  },
+  {
+    "id": "2029-plastics-treaty",
+    "year": 2029,
+    "slot": 3,
+    "category": "planet",
+    "kind": "projection",
+    "title": "Le traité mondial contre la pollution plastique entre en vigueur",
+    "hook": "Après des années de négociations sous l'égide de l'ONU, un cadre contraignant s'attaque à l'ensemble du cycle de vie des plastiques.",
+    "story": "Cette projection de la chronologie 2046 du ChronoMusée s'inscrit dans le prolongement direct des négociations réelles du Comité intergouvernemental de négociation (INC) mandaté par l'Assemblée des Nations Unies pour l'environnement en 2022. L'objectif initial visait un instrument juridiquement contraignant contre la pollution plastique.\n\nEn 2029, selon ce scénario, les ratifications nécessaires sont réunies pour l'entrée en vigueur du traité. Le texte impose la suppression progressive des plastiques à usage unique non essentiels, des standards mondiaux d'écoconception et la traçabilité des polymères.\n\nEn tarissant les fuites de déchets à la source et en finançant la collecte dans les pays côtiers, cet accord devient un levier décisif pour restaurer les écosystèmes marins vers 2046.",
+    "keyFacts": [
+      { "label": "Processus réel extrapolé", "value": "ONU — Comité INC (résolution UNEA 5/14)" },
+      { "label": "Objectif du traité", "value": "Encadrer tout le cycle de vie du plastique" },
+      { "label": "Cible projetée", "value": "-60 % de fuites marines d'ici 2035" },
+      { "label": "Mesure clé", "value": "Écoconception et responsabilité élargie" }
+    ],
+    "whoWhere": {
+      "people": ["États membres de l'ONU", "Programme des Nations Unies pour l'environnement"],
+      "place": "Siège du PNUE, Nairobi et capitales signataires",
+      "date": "2029 (projection)"
+    },
+    "didYouKnow": "En mars 2022 à Nairobi, 175 pays ont adopté la résolution historique de l'UNEA lançant l'élaboration du premier traité mondial juridiquement contraignant sur les plastiques.",
+    "legacy": "En régulant la production en amont, cet accord complète le nettoyage des océans et prépare les pactes bleus des années 2040.",
+    "impactScore": 8600,
+    "accentColor": "#10b981",
+    "sources": [
+      { "name": "UNEP — Intergovernmental Negotiating Committee on Plastic Pollution", "url": "https://www.unep.org/inc-plastic-pollution" },
+      { "name": "Wikipedia — Global plastic pollution treaty", "url": "https://en.wikipedia.org/wiki/Global_plastic_pollution_treaty" }
+    ],
+    "narration": "Pour stopper la marée de plastique, il fallait agir avant même qu'elle ne touche l'océan. Notre projection de 2029 prolonge les négociations réelles de l'ONU vers un traité contraignant qui repense les matériaux dès leur conception.",
+    "tags": ["plastique", "traite", "onu", "projection"]
+  }
+]

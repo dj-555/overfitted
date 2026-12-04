@@ -29,6 +29,8 @@ export function ChamberOverlay() {
   const returnToHub = useMuseumStore((s) => s.returnToHub);
   const jumpToYear = useMuseumStore((s) => s.jumpToYear);
   const selectExhibit = useMuseumStore((s) => s.selectExhibit);
+  const inspectHistorySlot = useMuseumStore((s) => s.inspectHistorySlot);
+  const activeHistorySlot = useMuseumStore((s) => s.activeHistorySlot);
   const addRoomNote = useMuseumStore((s) => s.addRoomNote);
   const enterCasino3D = useMuseumStore((s) => s.enterCasino3D);
 
@@ -261,6 +263,23 @@ export function ChamberOverlay() {
 
           {viewMode === 'chamber' && (
             <>
+              <div className="flex items-center gap-1 rounded-full bg-slate-950/80 p-1 backdrop-blur-md">
+                {([1, 2, 3] as const).map((slot) => (
+                  <button
+                    key={slot}
+                    type="button"
+                    onClick={() => inspectHistorySlot(slot)}
+                    className={`rounded-full px-2.5 py-1 font-mono-tech text-[11px] font-bold transition ${
+                      activeHistorySlot === slot
+                        ? 'bg-amber-400 text-slate-950'
+                        : 'text-slate-200 hover:bg-white/15'
+                    }`}
+                    title={`Aller à l'événement 0${slot}`}
+                  >
+                    0{slot}
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
                 disabled={activeYear <= 2006}

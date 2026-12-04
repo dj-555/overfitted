@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2009-kepler-launch",
+    "year": 2009,
+    "slot": 1,
+    "category": "space",
+    "kind": "real",
+    "title": "Kepler part chasser les exoplanètes",
+    "hook": "Comment un télescope spatial observant 150 000 étoiles d'un seul regard a-t-il prouvé que notre galaxie regorge de planètes ?",
+    "story": "Avant 2009, les astronomes n'avaient découvert que quelques centaines d'exoplanètes, principalement des géantes gazeuses très proches de leur étoile. Nul ne savait si les planètes de taille terrestre étaient rares ou banales dans la Voie lactée.\n\nLancé le 7 mars 2009 UTC (6 mars au soir en Floride) à bord d'une fusée Delta II, le télescope spatial Kepler de la NASA fixe sans relâche une région du ciel entre les constellations du Cygne et de la Lyre. En mesurant d'infimes baisses de luminosité lors du passage d'une planète devant son étoile (la méthode des transits), il détecte des milliers de mondes.\n\nAu terme de ses missions primaire et K2, Kepler est crédité de plus de 2 700 exoplanètes confirmées. Il a démontré statistiquement qu'il existe plus de planètes que d'étoiles dans notre galaxie.",
+    "keyFacts": [
+      { "label": "Lancement", "value": "7 mars 2009 UTC (Cap Canaveral)" },
+      { "label": "Étoiles surveillées", "value": "Plus de 150 000 simultanément" },
+      { "label": "Exoplanètes confirmées", "value": "Plus de 2 700 (données Kepler)" },
+      { "label": "Méthode", "value": "Photométrie de transit" }
+    ],
+    "whoWhere": {
+      "people": ["William Borucki", "Équipe NASA Kepler"],
+      "place": "Cap Canaveral, États-Unis / Orbite héliocentrique",
+      "date": "7 mars 2009"
+    },
+    "didYouKnow": "Le capteur photographique de Kepler comptait 95 mégapixels, ce qui en faisait à son lancement la plus grande caméra jamais envoyée dans l'espace.",
+    "legacy": "Les grands observatoires d'exoplanètes de 2046, comme l'Habitable Worlds Observatory, doivent à Kepler la certitude que les cibles rocheuses abondent.",
+    "impactScore": 7700,
+    "accentColor": "#60A5FA",
+    "sources": [
+      { "name": "NASA — Kepler / K2", "url": "https://science.nasa.gov/mission/kepler/" },
+      { "name": "Wikipedia — Kepler (télescope spatial)", "url": "https://fr.wikipedia.org/wiki/Kepler_(t%C3%A9lescope_spatial)" }
+    ],
+    "narration": "Levez les yeux vers le Cygne et la Lyre ! En mars 2009, le télescope Kepler a décollé pour guetter le minuscule clignement des étoiles lorsqu'une planète passe devant elles. Grâce à lui, nous savons que les mondes se comptent par milliards.",
+    "tags": ["exoplanètes", "kepler", "nasa", "astronomie"]
+  },
+  {
+    "id": "2009-ardi",
+    "year": 2009,
+    "slot": 2,
+    "category": "science",
+    "kind": "real",
+    "title": "Ardi, l'ancêtre qui bouscule l'évolution humaine",
+    "hook": "Que nous révèle un squelette âgé de 4,4 millions d'années sur les tout premiers pas de notre lignée ?",
+    "story": "Pendant longtemps, les paléoanthropologues pensaient que le dernier ancêtre commun aux humains et aux chimpanzés ressemblait fortement à un chimpanzé moderne marchant sur ses phalanges, et que la bipédie était apparue dans la savane ouverte.\n\nLe 2 octobre 2009, une équipe internationale dirigée par Tim White publie dans la revue Science une série de onze articles détaillant « Ardi » (Ardipithecus ramidus), un squelette remarquablement complet daté de 4,4 millions d'années découvert dans la dépression de l'Afar en Éthiopie. Ardi possédait à la fois un gros orteil opposable pour grimper aux arbres et un bassin adapté à la marche debout en milieu boisé.\n\nCette découverte a montré que les chimpanzés modernes ont eux aussi beaucoup évolué depuis notre ancêtre commun, obligeant à réécrire l'histoire des origines de la bipédie humaine.",
+    "keyFacts": [
+      { "label": "Publication dans Science", "value": "2 octobre 2009" },
+      { "label": "Âge du fossile", "value": "4,4 millions d'années" },
+      { "label": "Espèce", "value": "Ardipithecus ramidus (ARA-VP-6/500)" },
+      { "label": "Site de découverte", "value": "Aramis, région de l'Afar (Éthiopie)" }
+    ],
+    "whoWhere": {
+      "people": ["Tim White", "Gen Suwa", "Berhane Asfaw", "Yohannes Haile-Selassie"],
+      "place": "Afar, Éthiopie",
+      "date": "2 octobre 2009"
+    },
+    "didYouKnow": "Il a fallu quinze années de fouilles minutieuses et d'analyses de laboratoire entre la découverte des premiers fragments en 1994 et la publication finale en 2009.",
+    "legacy": "Pour les visiteurs de 2046, Ardi rappelle que l'arbre de l'évolution humaine est buissonnant, fragile et façonné par les forêts anciennes autant que par les savanes.",
+    "impactScore": 6500,
+    "accentColor": "#38BDF8",
+    "sources": [
+      { "name": "Wikipedia — Ardipithecus ramidus", "url": "https://fr.wikipedia.org/wiki/Ardipithecus_ramidus" },
+      { "name": "Wikipedia EN — Ardi", "url": "https://en.wikipedia.org/wiki/Ardi" }
+    ],
+    "narration": "Voici Ardi, notre lointaine parente vieille de quatre virgule quatre millions d'années ! En 2009, son squelette a montré aux chercheurs qu'on pouvait déjà marcher debout tout en grimpant aisément dans les arbres.",
+    "tags": ["paléoanthropologie", "évolution", "fossile", "éthiopie"]
+  },
+  {
+    "id": "2009-avatar-3d",
+    "year": 2009,
+    "slot": 3,
+    "category": "culture",
+    "kind": "real",
+    "title": "Avatar ouvre l'ère du cinéma 3D",
+    "hook": "Comment un tournage en capture de mouvement virtuelle a-t-il transformé la façon de fabriquer les images de cinéma ?",
+    "story": "Au milieu des années 2000, les effets spéciaux numériques restaient souvent confinés à des scènes isolées, tandis que la stéréoscopie 3D semblait réservée aux parcs d'attractions. James Cameron attendait depuis plus de dix ans que la technologie rattrape son scénario.\n\nSorti en décembre 2009, Avatar combine des caméras stéréoscopiques Fusion 3D sur mesure et un plateau de capture de performance : des mini-caméras fixées devant le visage des acteurs enregistrent leurs moindres micro-expressions pour animer les Na'vis en temps réel sur les écrans du réalisateur. Le film dépasse 2,7 milliards de dollars de recettes lors de son exploitation initiale.\n\nCe succès planétaire a accéléré l'équipement numérique des salles de cinéma du monde entier et posé les bases de la production virtuelle utilisée aujourd'hui dans les films et les jeux vidéo.",
+    "keyFacts": [
+      { "label": "Sortie en salles", "value": "Décembre 2009" },
+      { "label": "Réalisateur", "value": "James Cameron" },
+      { "label": "Box-office initial", "value": "Plus de 2,7 milliards de dollars" },
+      { "label": "Innovation clé", "value": "Capture faciale + caméra virtuelle 3D" }
+    ],
+    "whoWhere": {
+      "people": ["James Cameron", "Sam Worthington", "Zoe Saldaña", "Weta Digital"],
+      "place": "Los Angeles, États-Unis / Wellington, Nouvelle-Zélande",
+      "date": "Décembre 2009"
+    },
+    "didYouKnow": "Le linguiste Paul Frommer a créé pour le film une langue na'vi complète comptant plus d'un millier de mots et sa propre grammaire.",
+    "legacy": "Les environnements immersifs et musées holographiques de 2046 prolongent directement ces techniques de caméra virtuelle et d'incarnation numérique.",
+    "impactScore": 5900,
+    "accentColor": "#F472B6",
+    "sources": [
+      { "name": "Wikipedia — Avatar (film, 2009)", "url": "https://fr.wikipedia.org/wiki/Avatar_(film,_2009)" },
+      { "name": "Wikipedia EN — Avatar (2009 film)", "url": "https://en.wikipedia.org/wiki/Avatar_(2009_film)" }
+    ],
+    "narration": "En décembre 2009, les spectateurs enfilaient des lunettes 3D pour découvrir la planète Pandora. Derrière la magie visuelle d'Avatar se cachait une nouvelle manière de filmer : le réalisateur dirigeait ses acteurs directement dans un décor virtuel.",
+    "tags": ["cinéma", "3d", "capture-de-mouvement", "culture"]
+  }
+]

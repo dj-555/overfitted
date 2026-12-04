@@ -160,11 +160,11 @@ export function WalkableGallery() {
     [wing, era.eraIndex, activeYear]
   );
 
-  // 4 Grand Framed Artworks along the Left Gallery Wall + 2 along the Right Wall Alcoves
+  // 3 Grand Framed Artworks along the Left Gallery Wall (Les 3 Grands Événements de l'année)
   const wallExhibits = useMemo(() => {
     const mediaList = activeKnowledge?.media ?? [];
-    const leftZ = [8.2, 2.6, -3.0, -8.4];
-    return mediaList.slice(0, 4).map((m, i) => ({
+    const leftZ = [6.4, 0.0, -6.4];
+    return mediaList.slice(0, 3).map((m, i) => ({
       media: m,
       position: [-9.78, 3.25, leftZ[i]] as [number, number, number],
       rotation: [0, Math.PI / 2, 0] as [number, number, number],

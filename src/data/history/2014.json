@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2014-philae-landing",
+    "year": 2014,
+    "slot": 1,
+    "category": "space",
+    "kind": "real",
+    "title": "Philae atterrit sur une comète",
+    "hook": "Comment l'Agence spatiale européenne a-t-elle posé un petit robot sur un noyau de glace filant à 66 000 km/h ?",
+    "story": "Lancée en 2004, la sonde européenne Rosetta a parcouru plus de six milliards de kilomètres durant dix ans pour rejoindre la comète 67P/Tchourioumov-Guérassimenko, un bloc irrégulier de quatre kilomètres de long dépourvu de gravité notable.\n\nLe 12 novembre 2014, à plus de 500 millions de kilomètres de la Terre, l'atterrisseur Philae se détache de Rosetta et touche la surface de la comète. Ses harpons d'ancrage ne s'étant pas déclenchés, le robot de 100 kilos rebondit deux fois avant de s'immobiliser à l'ombre d'une falaise sur le site d'Abydos, où il parvient à réaliser ses analyses scientifiques pendant une soixantaine d'heures.\n\nCet exploit inédit de mécanique spatiale a permis d'analyser directement des molécules organiques primitives, témoins des origines du Système solaire.",
+    "keyFacts": [
+      { "label": "Atterrissage", "value": "12 novembre 2014 (ESA)" },
+      { "label": "Comète cible", "value": "67P/Tchourioumov-Guérassimenko" },
+      { "label": "Distance de la Terre", "value": "Environ 510 millions de kilomètres" },
+      { "label": "Masse de Philae", "value": "100 kilogrammes" }
+    ],
+    "whoWhere": {
+      "people": ["Équipes ESA / CNES / DLR", "Jean-Pierre Bibring", "Stephan Ulamec"],
+      "place": "Comète 67P (Darmstadt, Allemagne / Toulouse, France)",
+      "date": "12 novembre 2014"
+    },
+    "didYouKnow": "En raison de la gravité minuscule de la comète, le premier rebond de Philae a duré près de deux heures et l'a projeté à environ un kilomètre d'altitude.",
+    "legacy": "En 2046, la déviation d'astéroïdes et l'exploitation de ressources cométaires s'appuient sur la maîtrise de l'approche en microgravité démontrée par Rosetta et Philae.",
+    "impactScore": 7700,
+    "accentColor": "#60A5FA",
+    "sources": [
+      { "name": "ESA — Rosetta & Philae", "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta" },
+      { "name": "Wikipedia — Philae (atterrisseur)", "url": "https://fr.wikipedia.org/wiki/Philae_(atterrisseur)" }
+    ],
+    "narration": "Quel suspense le 12 novembre 2014 ! À cinq cents millions de kilomètres de nous, le petit robot Philae se pose sur une comète, rebondit deux fois dans le vide et parvient tout de même à analyser la poussière primitive de notre Système solaire.",
+    "tags": ["esa", "rosetta", "philae", "comète"]
+  },
+  {
+    "id": "2014-ebola",
+    "year": 2014,
+    "slot": 2,
+    "category": "health",
+    "kind": "real",
+    "title": "Ebola : la riposte mondiale en Afrique de l'Ouest",
+    "hook": "Comment l'épidémie d'Ebola la plus grave de l'histoire a-t-elle forcé la planète à repenser l'alerte sanitaire ?",
+    "story": "Découvert en 1976, le virus Ebola n'avait jusqu'alors provoqué que des flambées localisées en Afrique centrale. Mais entre décembre 2013 et le printemps 2014, une souche frappe la Guinée, le Liberia et la Sierra Leone, atteignant pour la première fois de grandes capitales densément peuplées.\n\nEn août 2014, l'Organisation mondiale de la santé déclare une urgence de santé publique de portée internationale. Soignants locaux, organisations humanitaires comme Médecins Sans Frontières et équipes de recherche unissent leurs efforts pour isoler les cas, retracer les contacts et tester en urgence un vaccin expérimental (rVSV-ZEBOV) en Guinée. L'épidémie fait officiellement plus de 28 600 cas et 11 300 décès.\n\nCette crise douloureuse a montré la nécessité d'investir dans les systèmes de santé locaux et a accéléré le développement rapide de vaccins contre les fièvres hémorragiques.",
+    "keyFacts": [
+      { "label": "Urgence OMS", "value": "8 août 2014" },
+      { "label": "Pays les plus touchés", "value": "Guinée, Liberia, Sierra Leone" },
+      { "label": "Bilan OMS (2014–2016)", "value": "Environ 28 616 cas et 11 310 décès" },
+      { "label": "Avancée médicale", "value": "Validation du vaccin rVSV-ZEBOV" }
+    ],
+    "whoWhere": {
+      "people": ["Soignants ouest-africains", "OMS", "Médecins Sans Frontières"],
+      "place": "Afrique de l'Ouest (Guinée, Liberia, Sierra Leone)",
+      "date": "2014 – 2016"
+    },
+    "didYouKnow": "L'essai clinique en ceinture mené en Guinée en 2015 a démontré une efficacité proche de 100 % pour le vaccin rVSV-ZEBOV chez les personnes vaccinées immédiatement après contact.",
+    "legacy": "Dans la mémoire sanitaire de 2046, la riposte d'Afrique de l'Ouest rappelle que la sécurité sanitaire mondiale dépend de la solidarité et du soutien aux soignants de première ligne.",
+    "impactScore": 7300,
+    "accentColor": "#34D399",
+    "sources": [
+      { "name": "WHO — Ebola Virus Disease", "url": "https://www.who.int/health-topics/ebola" },
+      { "name": "Wikipedia — Épidémie de maladie à virus Ebola en Afrique de l'Ouest", "url": "https://fr.wikipedia.org/wiki/%C3%89pid%C3%A9mie_de_maladie_%C3%A0_virus_Ebola_en_Afrique_de_l%27Ouest" }
+    ],
+    "narration": "En 2014, l'Afrique de l'Ouest affronte la plus grave épidémie d'Ebola de l'histoire. Face à l'urgence, le courage des soignants locaux et une coopération scientifique inédite ont permis d'endiguer le virus et de mettre au point un vaccin efficace.",
+    "tags": ["santé", "ebola", "oms", "vaccin"]
+  },
+  {
+    "id": "2014-ice-bucket",
+    "year": 2014,
+    "slot": 3,
+    "category": "culture",
+    "kind": "real",
+    "title": "Ice Bucket Challenge : un seau d'eau, des millions de dons",
+    "hook": "Comment un défi vidéo estival d'apparence ludique a-t-il financé des découvertes majeures sur la maladie de Charcot ?",
+    "story": "À l'été 2014, la sclérose latérale amyotrophique (SLA, ou maladie de Charcot) reste une pathologie neurodégénérative rare, mortelle et largement sous-financée. À l'initiative de patients comme Pete Frates et Pat Quinn, un défi simple devient viral : se renverser un seau d'eau glacée sur la tête, nominer trois proches sous 24 heures et faire un don.\n\nEn huit semaines, plus de 17 millions de personnes publient leur vidéo sur les réseaux sociaux, des anonymes aux personnalités scientifiques et culturelles. L'ALS Association récolte 115 millions de dollars aux seuls États-Unis, et plus de 220 millions à l'échelle mondiale.\n\nLoin d'être un simple effet de mode, cet afflux de fonds a permis de financer le séquençage génomique massif de patients et d'identifier plusieurs nouveaux gènes impliqués dans la SLA.",
+    "keyFacts": [
+      { "label": "Période virale", "value": "Juillet – Août 2014" },
+      { "label": "Dons aux États-Unis", "value": "115 millions $ (ALS Association)" },
+      { "label": "Participation estimée", "value": "17 millions de vidéos partagées" },
+      { "label": "Initiateurs", "value": "Pete Frates, Pat Quinn, Anthony Senerchia" }
+    ],
+    "whoWhere": {
+      "people": ["Pete Frates", "Pat Quinn", "Anthony Senerchia"],
+      "place": "États-Unis et réseaux sociaux mondiaux",
+      "date": "Été 2014"
+    },
+    "didYouKnow": "Grâce aux dons de l'Ice Bucket Challenge, le consortium Project MinE a pu identifier dès 2016 le gène NEK1, impliqué dans environ 3 % des cas de SLA.",
+    "legacy": "Pour la culture numérique de 2046, l'Ice Bucket Challenge prouve qu'une mobilisation virale bien orientée peut se traduire en progrès scientifiques concrets.",
+    "impactScore": 5800,
+    "accentColor": "#F472B6",
+    "sources": [
+      { "name": "Wikipedia — Ice Bucket Challenge", "url": "https://fr.wikipedia.org/wiki/Ice_Bucket_Challenge" },
+      { "name": "ALS Association — Ice Bucket Challenge", "url": "https://www.als.org/ice-bucket-challenge" }
+    ],
+    "narration": "Un seau d'eau glacée sur la tête et trois amis défiés en vidéo ! À l'été 2014, ce geste simple a généré plus de cent quinze millions de dollars pour la recherche contre la maladie de Charcot, prouvant la force de la solidarité connectée.",
+    "tags": ["solidarité", "culture-web", "sla", "philanthropie"]
+  }
+]

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { CASINO_CARDS, SEED_EXHIBITS } from '@/lib/catalog';
+import { getHistoryEventsForYear } from '@/lib/history';
 
 interface CuratorRequest {
   mode?: 'bluff' | 'tour' | 'qa' | 'narrate';
@@ -28,6 +29,11 @@ function buildLocalFallback(body: CuratorRequest): string {
   }
 
   const yr = body.year ?? 2026;
+  const events = getHistoryEventsForYear(yr);
+  if (events.length > 0) {
+    const summary = events.map((e) => `[${e.id}] ${e.title} (${e.sources[0]?.name ?? 'Archive'})`).join(' · ');
+    return `En ${yr}, trois repères majeurs figurent dans nos archives : ${summary}.`;
+  }
   const ex = SEED_EXHIBITS.find((e) => e.year === yr);
   if (ex) {
     return `En ${yr}, l'humanité franchit un cap avec « ${ex.title} » : ${ex.summary}`;
@@ -48,8 +54,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ reply: buildLocalFallback(body), source: 'local-fallback' });
   }
 
+  const yrContext = getHistoryEventsForYear(body.year ?? 2026)
+    .map((e) => `- [${e.id}] (${e.kind}) ${e.title}: ${e.hook} | Sources: ${e.sources.map((s) => s.name).join(', ')}`)
+    .join('\n');
+
   const systemPrompt =
-    'Tu es le Conservateur IA du ChronoMusée 2046 en orbite autour de Gargantua. Réponds en français, de façon concise (max 3 phrases), immersive et fidèle aux archives 2006-2046.';
+    "Tu es Prof. Chronos, Conservateur du ChronoMusée 2046. Réponds en français (max 3 phrases), uniquement à partir des événements fournis ci-dessous en citant leur id [ex: 2020-covid-mrna] et leur source. Si l'information ne figure pas dans les archives fournies, dis-le clairement sans inventer.";
 
   const userPrompt =
     body.mode === 'bluff'
@@ -57,12 +67,10 @@ export async function POST(request: Request) {
           CASINO_CARDS.find((c) => c.id === body.cardId)?.title ?? 'Invention 2046'
         }`
       : body.mode === 'narrate'
-        ? `Rédige un court script d'audioguide muséal chaleureux (2 phrases max, facile à écouter à voix haute) pour l'année ${
-            body.year ?? 2026
-          } à propos de : ${body.question ?? 'Archive majeure'}.`
+        ? `Rédige un court script d'audioguide muséal chaleureux (2 phrases max) pour ${body.year ?? 2026} : ${body.question ?? 'Archive majeure'}.\nArchives:\n${yrContext}`
         : body.mode === 'tour'
           ? 'Propose un itinéraire guidé rapide reliant 2010, Aile II Namib 2018, Aile III Surfrider 2020 et 2038.'
-          : `Année active: ${body.year ?? 2026}. Question du visiteur: ${body.question ?? 'Que voir ici ?'}`;
+          : `Année active: ${body.year ?? 2026}.\nArchives de l'année:\n${yrContext}\n\nQuestion du visiteur: ${body.question ?? 'Que voir ici ?'}`;
 
   try {
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {

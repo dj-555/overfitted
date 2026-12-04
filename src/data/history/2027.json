@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2027-solar-sail-swarms",
+    "year": 2027,
+    "slot": 1,
+    "category": "space",
+    "kind": "projection",
+    "title": "Les essaims de voiles solaires quittent l'orbite",
+    "hook": "Sans une goutte de carburant chimique, des flottilles de voiles ultrafines utilisent la seule pression de la lumière pour explorer les astéroïdes.",
+    "story": "Dans la chronologie de 2046 du ChronoMusée, cette étape prolonge les démonstrateurs réels comme IKAROS de la JAXA, LightSail 2 de la Planetary Society et le système ACS3 lancé par la NASA en 2024. Jusqu'alors, les voiles solaires restaient des prototypes solitaires testés en orbite basse.\n\nEn 2027, selon cette projection, la miniaturisation des CubeSats et le déploiement de mâts composites ultralégers permettent de lancer des essaims coordonnés vers des géocroiseurs. Chaque sonde de quelques kilogrammes déploie une membrane aluminisée de plusieurs dizaines de mètres carrés, accélérant lentement mais sans interruption sous l'impulsion des photons.\n\nCette propulsion passive ouvre une exploration spatiale sobre en masse et en ergols. En multipliant les capteurs à bas coût, ces essaims préparent la cartographie fine des ressources et des trajectoires d'astéroïdes indispensable à l'architecture spatiale des années 2040.",
+    "keyFacts": [
+      { "label": "Épaisseur projetée", "value": "2,5 micromètres (film polymère)" },
+      { "label": "Objectif d'essaim", "value": "12 CubeSats autonomes" },
+      { "label": "Propulsion", "value": "Pression de radiation solaire (0 ergol)" },
+      { "label": "Héritage réel", "value": "NASA ACS3 (2024) & JAXA IKAROS (2010)" }
+    ],
+    "whoWhere": {
+      "people": ["Équipes propulsion photonique", "Consortiums CubeSat internationaux"],
+      "place": "Orbite héliocentrique (au-delà de l'orbite terrestre)",
+      "date": "2027 (projection)"
+    },
+    "didYouKnow": "Bien que la lumière n'ait pas de masse, ses photons transportent une quantité de mouvement : à la distance de la Terre, le Soleil exerce environ 9 micronewtons de pression par mètre carré de voile réfléchissante.",
+    "legacy": "En supprimant le poids du carburant pour les petites sondes, la voile solaire devient un maillon standard des réseaux de surveillance interplanétaire d'ici 2046.",
+    "impactScore": 7400,
+    "accentColor": "#f59e0b",
+    "sources": [
+      { "name": "NASA — Advanced Composite Solar Sail System (ACS3)", "url": "https://www.nasa.gov/mission/acs3/" },
+      { "name": "Wikipedia — Solar sail", "url": "https://en.wikipedia.org/wiki/Solar_sail" }
+    ],
+    "narration": "Regardez ces voiles dorées capter les photons comme des caravelles célestes. Dans notre projection de 2027, inspirée des essais réels de la NASA et de la JAXA, la lumière seule propulse désormais des essaims entiers sans une goutte de carburant.",
+    "tags": ["espace", "voile-solaire", "cubesat", "projection"]
+  },
+  {
+    "id": "2027-eclipse-europe",
+    "year": 2027,
+    "slot": 2,
+    "category": "culture",
+    "kind": "real",
+    "title": "L'éclipse totale du siècle traverse l'Europe du Sud",
+    "hook": "Pendant six minutes et vingt-trois secondes, l'ombre de la Lune plonge le sud de l'Espagne, le détroit de Gibraltar et l'Égypte dans une nuit en plein midi.",
+    "story": "Le 2 août 2027, la mécanique céleste offre un alignement exceptionnel : la Lune, proche de son périgée, masque entièrement le Soleil tandis que la Terre s'approche de l'aphélie. Cette géométrie rare produit la plus longue éclipse totale visible depuis la terre ferme au XXIe siècle.\n\nLa bande de totalité, large de 258 kilomètres, effleure l'extrême sud de l'Espagne et Gibraltar avant de traverser le Maroc, l'Algérie, la Tunisie, la Libye, l'Égypte — où le maximum atteint 6 minutes et 23 secondes près de Louxor — puis la mer Rouge, l'Arabie saoudite et le Yémen.\n\nDes millions d'observateurs, d'astronomes amateurs et de chercheurs convergent sous un ciel estival réputé dégagé. L'événement ravive une ferveur scientifique partagée à l'échelle continentale et permet d'étudier la couronne solaire sur une durée rarissime.",
+    "keyFacts": [
+      { "label": "Date exacte", "value": "2 août 2027" },
+      { "label": "Durée maximale", "value": "6 min 23 s (près de Louxor)" },
+      { "label": "Largeur de l'ombre", "value": "258 km au maximum" },
+      { "label": "Magnitude", "value": "1,079" }
+    ],
+    "whoWhere": {
+      "people": ["Astronomes et millions d'observateurs"],
+      "place": "Sud de l'Espagne, Afrique du Nord, Égypte, péninsule Arabique",
+      "date": "2 août 2027"
+    },
+    "didYouKnow": "Aucune autre éclipse totale terrestre du XXIe siècle ne dépassera celle du 2 août 2027 en durée au sol ; il faudra attendre l'année 2114 pour observer une totalité plus longue sur la terre ferme.",
+    "legacy": "Ce moment de contemplation collective rappelle en 2046 combien les phénomènes astronomiques fédèrent les sociétés au-delà des frontières.",
+    "impactScore": 8200,
+    "accentColor": "#d97706",
+    "sources": [
+      { "name": "Wikipedia — Solar eclipse of August 2, 2027", "url": "https://en.wikipedia.org/wiki/Solar_eclipse_of_August_2,_2027" },
+      { "name": "NASA Eclipse Web Site — Five Millennium Catalog", "url": "https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2001/SE2027Aug02Tgoogle.html" }
+    ],
+    "narration": "Le 2 août 2027, l'Europe du Sud et l'Afrique du Nord lèvent les yeux ensemble vers le ciel. Six minutes et vingt-trois secondes de nuit en plein jour : un rendez-vous astronomique d'une rareté absolue, qui fait vibrer la science et la culture.",
+    "tags": ["astronomie", "eclipse", "europe", "culture"]
+  },
+  {
+    "id": "2027-6g-pilots",
+    "year": 2027,
+    "slot": 3,
+    "category": "tech",
+    "kind": "projection",
+    "title": "Les premiers réseaux 6G pilotes",
+    "hook": "Des fréquences sub-térahertz et des surfaces intelligentes promettent des liaisons instantanées entre capteurs urbains, robots et réseaux énergétiques.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, ces déploiements expérimentaux s'appuient sur les travaux réels menés par l'Union internationale des télécommunications (cadre IMT-2030) et les premières spécifications du consortium 3GPP. Après la généralisation de la 5G, les télécoms préparent une architecture native pour l'intelligence distribuée.\n\nEn 2027, selon cette projection, des bancs d'essai urbains testent les bandes sub-térahertz associées à des surfaces reconfigurables intelligentes capables de contourner les obstacles. Le réseau ne se contente plus de transporter des paquets : il intègre la détection spatiale et le calcul en périphérie.\n\nCes pilotes privilégient la sobriété énergétique par bit transmis plutôt que la seule course au débit. Ils posent les fondations des réseaux résilients qui piloteront les micro-réseaux solaires et la mobilité autonome des années 2030.",
+    "keyFacts": [
+      { "label": "Cadre réel extrapolé", "value": "UIT IMT-2030 & 3GPP Release 20/21" },
+      { "label": "Objectif de latence", "value": "< 0,5 milliseconde (pilote)" },
+      { "label": "Spectre ciblé", "value": "Bandes sub-térahertz (100–300 GHz)" },
+      { "label": "Cible énergétique", "value": "-50 % d'énergie par gigaoctet" }
+    ],
+    "whoWhere": {
+      "people": ["Consortiums 3GPP", "Laboratoires télécoms européens et asiatiques"],
+      "place": "Zones pilotes urbaines et campus de recherche",
+      "date": "2027 (projection)"
+    },
+    "didYouKnow": "Dans le cadre IMT-2030 adopté par l'UIT en 2023, la 6G intègre officiellement la perception de l'environnement (radar et imagerie) directement dans le signal de communication.",
+    "legacy": "Ces réseaux pilotes préfigurent l'infrastructure nerveuse sobre et décentralisée sur laquelle repose la société numérique de 2046.",
+    "impactScore": 7100,
+    "accentColor": "#06b6d4",
+    "sources": [
+      { "name": "ITU — Framework for IMT-2030 (6G)", "url": "https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2030/Pages/default.aspx" },
+      { "name": "Wikipedia — 6G", "url": "https://en.wikipedia.org/wiki/6G" }
+    ],
+    "narration": "Voici les premiers bancs d'essai de la 6G, tels que notre chronologie de 2046 les projette à partir des travaux réels de l'UIT. Ici, le réseau ne se contente plus de transmettre : il perçoit son environnement tout en réduisant sa consommation.",
+    "tags": ["telecoms", "6g", "reseaux", "projection"]
+  }
+]

@@ -1,0 +1,105 @@
+[
+  {
+    "id": "2046-gargantua-archive",
+    "year": 2046,
+    "slot": 1,
+    "category": "science",
+    "kind": "projection",
+    "title": "L'Archive quantique de Gargantua",
+    "hook": "Point culminant du voyage VIP 2046 : toute la mémoire vivante de l'humanité veille en orbite relativiste.",
+    "story": "Au terme de quarante années de crises surmontées, du réveil climatique à la fusion compacte, une question demeurait : comment préserver l'intégralité du savoir, des langues et de l'art humains à l'abri des aléas géologiques ? Dans cette projection finale de la chronologie 2046 du musée — inspirée des projets réels d'archivage longue durée sur quartz 5D et des observatoires de trous noirs comme l'Event Horizon Telescope — naît l'Archive quantique de Gargantua.\n\nEn 2046, selon ce récit d'anticipation poétique, des cristaux quantiques scellés rejoignent une orbite relativiste stable autour du cœur gravitationnel Gargantua. Chaque poème, chaque partition, chaque génome et chaque geste d'entraide y pulse dans une lumière dorée hors du temps.\n\nVous êtes arrivés au bout du couloir temporel : cette archive n'est pas un adieu, mais une promesse faite aux siècles à venir.",
+    "keyFacts": [
+      { "label": "Projection statut", "value": "Horizon VIP 2046 — Point culminant" },
+      { "label": "Objectif durée", "value": "Conservation > 1 milliard d'années" },
+      { "label": "Base réelle", "value": "Stockage quartz 5D & astrophysique EHT" },
+      { "label": "Contenu archivé", "value": "Sciences, langues, arts et génomes" }
+    ],
+    "whoWhere": {
+      "people": ["Conservateurs du ChronoMusée", "Toute l'humanité contributrice"],
+      "place": "Orbite relativiste de Gargantua",
+      "date": "2046 (projection finale)"
+    },
+    "didYouKnow": "En physique réelle, des chercheurs de l'université de Southampton ont gravé le génome humain complet sur un cristal de quartz 5D capable de résister jusqu'à 1 000 °C et de durer des milliards d'années.",
+    "legacy": "L'Archive de Gargantua scelle la mission du ChronoMusée 2046 : transmettre l'espérance lucide d'une humanité qui a choisi de durer.",
+    "impactScore": 12000,
+    "accentColor": "#E879F9",
+    "sources": [
+      {
+        "name": "Wikipedia — Supermassive black hole",
+        "url": "https://en.wikipedia.org/wiki/Supermassive_black_hole"
+      },
+      {
+        "name": "Wikipedia — 5D optical data storage",
+        "url": "https://en.wikipedia.org/wiki/5D_optical_data_storage"
+      }
+    ],
+    "narration": "Nous voici au terme de notre traversée. Regardez briller l'Archive quantique de Gargantua : tout ce que nous avons appris, réparé et aimé entre 2006 et 2046 veille désormais dans la lumière des étoiles.",
+    "tags": ["2046", "vip", "gargantua", "mémoire", "projection"]
+  },
+  {
+    "id": "2046-quantum-memory",
+    "year": 2046,
+    "slot": 2,
+    "category": "tech",
+    "kind": "projection",
+    "title": "La mémoire quantique de la civilisation",
+    "hook": "Des cristaux dopés aux terres rares et du verre 5D conservent l'équivalent de l'humanité sans électricité.",
+    "story": "Nos disques magnétiques et serveurs classiques s'effacent en quelques décennies et exigent une alimentation électrique constante. En extrapolant les percées réelles en mémoires quantiques à état solide et en stockage optique 5D sur silice fondue, cette projection de la chronologie 2046 du musée présente le support physique de notre mémoire commune.\n\nEn 2046, selon ce scénario prospectif, des matrices cristallines encodent les états quantiques et les données culturelles avec une densité téraoctet par centimètre cube, lisibles par simple faisceau optique même après des millénaires de silence.\n\nSans ce support passif et incorruptible, aucun sanctuaire orbital n'aurait pu traverser les âges.",
+    "keyFacts": [
+      { "label": "Projection densité", "value": "Jusqu'à 360 To par disque de silice" },
+      { "label": "Base réelle", "value": "Stockage 5D & mémoires quantiques" },
+      { "label": "Objectif énergie", "value": "Zéro consommation au repos" },
+      { "label": "Résistance", "value": "Stabilité thermique jusqu'à 1 000 °C" }
+    ],
+    "whoWhere": {
+      "people": ["Physiciens des matériaux optiques", "Archivistes numériques mondiaux"],
+      "place": "Sanctuaires de conservation terrestres et orbitaux",
+      "date": "2046 (projection)"
+    },
+    "didYouKnow": "Inspiré des cristaux de mémoire de la fiction, le stockage optique 5D sur verre de quartz existe réellement depuis les démonstrations de l'université de Southampton dès 2013–2016.",
+    "legacy": "La mémoire quantique garantit que les connaissances de 2006–2046 resteront lisibles par les générations futures.",
+    "impactScore": 10200,
+    "accentColor": "#A855F7",
+    "sources": [
+      {
+        "name": "Wikipedia — Quantum memory",
+        "url": "https://en.wikipedia.org/wiki/Quantum_memory"
+      }
+    ],
+    "narration": "Voici le cœur matériel de notre archive. Dans cette projection de 2046, un simple cristal de silice et de lumière conserve sans un watt d'électricité la mémoire entière de notre civilisation.",
+    "tags": ["mémoire", "quantique", "archivage", "projection"]
+  },
+  {
+    "id": "2046-humanity-charter",
+    "year": 2046,
+    "slot": 3,
+    "category": "society",
+    "kind": "projection",
+    "title": "La Charte des Réussites de l'Humanité",
+    "hook": "En 2046, les nations scellent un pacte d'espérance fondé sur la science ouverte, le soin et la réparation.",
+    "story": "En 1948, la Déclaration universelle des droits de l'homme posait les fondements moraux de l'après-guerre. Cent ans après l'ONU et au terme des quarante années retracées par ce musée, cette projection de la chronologie 2046 imagine l'adoption citoyenne et internationale de la Charte des Réussites de l'Humanité.\n\nEn 2046, selon ce texte d'anticipation civique, scientifiques, peuples autochtones, jeunes générations et institutions ratifient trois engagements : préserver l'habitabilité de la Terre, partager la connaissance comme bien commun et protéger la dignité humaine face aux techniques.\n\nEn refermant cette visite, souvenez-vous que 2046 n'est pas écrit d'avance : chaque geste d'aujourd'hui en trace la première ligne.",
+    "keyFacts": [
+      { "label": "Projection texte", "value": "Pacte mondial pour les générations futures" },
+      { "label": "Base réelle", "value": "Déclaration de 1948 & Pacte de l'ONU" },
+      { "label": "Piliers", "value": "Biosphère, science ouverte, dignité" },
+      { "label": "Objectif 2046", "value": "Transmission intergénérationnelle" }
+    ],
+    "whoWhere": {
+      "people": ["Assemblées citoyennes mondiales", "Jeunes générations & Nations unies"],
+      "place": "Terre — Assemblée planétaire",
+      "date": "2046 (projection)"
+    },
+    "didYouKnow": "En septembre 2024, les Nations unies ont adopté le « Pacte pour l'avenir » accompagné d'une Déclaration sur les générations futures reconnaissant nos devoirs envers celles et ceux qui naîtront après nous.",
+    "legacy": "La Charte de 2046 transforme le visiteur du ChronoMusée en bâtisseur lucide de ces quarante prochaines années.",
+    "impactScore": 10800,
+    "accentColor": "#F59E0B",
+    "sources": [
+      {
+        "name": "Wikipedia — Universal Declaration of Human Rights",
+        "url": "https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights"
+      }
+    ],
+    "narration": "Avant de quitter la galerie, lisez ces derniers mots. La Charte de 2046 nous rappelle que le futur n'est jamais un spectacle lointain : il commence dans ce que nous choisissons de protéger aujourd'hui.",
+    "tags": ["2046", "charte", "humanité", "projection"]
+  }
+]

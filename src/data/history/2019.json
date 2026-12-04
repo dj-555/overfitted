@@ -1,0 +1,96 @@
+[
+  {
+    "id": "2019-eht-m87",
+    "year": 2019,
+    "slot": 1,
+    "category": "science",
+    "kind": "real",
+    "title": "Première photographie d'un trou noir (M87*)",
+    "hook": "Un anneau de lumière orangée autour d'une ombre abyssale : huit radiotélescopes unis forment un œil de la taille de la Terre.",
+    "story": "Prédits par la relativité générale d'Einstein un siècle plus tôt, les trous noirs n'avaient jamais été observés directement : aucun télescope isolé n'avait la résolution nécessaire pour distinguer leur silhouette à des dizaines de millions d'années-lumière.\n\nLe 10 avril 2019, la collaboration Event Horizon Telescope (EHT) dévoile la première image de l'ombre d'un trou noir supermassif, M87*, situé à 55 millions d'années-lumière et pesant 6,5 milliards de masses solaires. Pour y parvenir, huit observatoires répartis du pôle Sud à l'Espagne ont été synchronisés par horloges atomiques.\n\nL'anneau asymétrique confirme avec une précision remarquable les prédictions d'Einstein dans le champ gravitationnel le plus extrême jamais imagé.",
+    "keyFacts": [
+      { "label": "Publication", "value": "10 avril 2019" },
+      { "label": "Cible", "value": "M87* (galaxie Messier 87)" },
+      { "label": "Distance", "value": "55 millions d'années-lumière" },
+      { "label": "Masse", "value": "6,5 milliards de masses solaires" },
+      { "label": "Réseau", "value": "8 radiotélescopes (interférométrie VLBI)" }
+    ],
+    "whoWhere": {
+      "people": ["Sheperd Doeleman", "Katie Bouman", "Collaboration Event Horizon Telescope"],
+      "place": "Réseau mondial (Chili, Espagne, Hawaï, Mexique, États-Unis, Antarctique)",
+      "date": "10 avril 2019"
+    },
+    "didYouKnow": "Les cinq pétaoctets de données brutes enregistrés en 2017 étaient trop volumineux pour Internet : il a fallu les transporter physiquement sur disques durs par avion.",
+    "legacy": "En 2046, cette prouesse d'interférométrie planétaire sert de modèle aux futurs réseaux de télescopes couplés entre la Terre et l'orbite lunaire.",
+    "impactScore": 9300,
+    "accentColor": "#C2410C",
+    "sources": [
+      { "name": "ESO — Astronomers Capture First Image of a Black Hole", "url": "https://www.eso.org/public/news/eso1907/" },
+      { "name": "Wikipedia — Event Horizon Telescope", "url": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope" }
+    ],
+    "narration": "Contemplez cet anneau de feu suspendu dans le noir. Le 10 avril 2019, en reliant huit radiotélescopes aux quatre coins du globe, l'humanité a obtenu la toute première image de l'ombre d'un trou noir supermassif.",
+    "tags": ["trou-noir", "eht", "relativité", "astrophysique"]
+  },
+  {
+    "id": "2019-climate-strikes",
+    "year": 2019,
+    "slot": 2,
+    "category": "planet",
+    "kind": "real",
+    "title": "La jeunesse du monde fait grève pour le climat",
+    "hook": "Parti d'une pancarte solitaire devant le Parlement suédois, le mouvement Fridays for Future mobilise des millions d'élèves en 2019.",
+    "story": "En août 2018, Greta Thunberg, alors âgée de 15 ans, commence à s'asseoir chaque vendredi devant le parlement de Stockholm pour réclamer des actes face à l'urgence climatique. Son geste isolé résonne rapidement auprès de lycéens et d'étudiants inquiets pour leur avenir.\n\nEn 2019, les grèves scolaires pour le climat prennent une ampleur planétaire. Lors de la semaine mondiale du 20 au 27 septembre 2019, précédant le sommet de l'ONU sur le climat, plusieurs millions de manifestants défilent dans plus de 150 pays.\n\nCette mobilisation générationnelle replace la science du GIEC au centre du débat public et accélère l'adoption d'objectifs de neutralité carbone par de nombreux États et collectivités.",
+    "keyFacts": [
+      { "label": "Grève mondiale", "value": "20–27 septembre 2019" },
+      { "label": "Ampleur", "value": "Millions de participants dans > 150 pays" },
+      { "label": "Mouvement", "value": "Fridays for Future" },
+      { "label": "Origine", "value": "Août 2018, Stockholm" }
+    ],
+    "whoWhere": {
+      "people": ["Greta Thunberg", "Jeunes militants de Fridays for Future"],
+      "place": "Monde entier (plus de 150 pays)",
+      "date": "2019 (pic en septembre 2019)"
+    },
+    "didYouKnow": "En août 2019, Greta Thunberg a traversé l'Atlantique à bord du voilier zéro émission Malizia II pour se rendre au sommet climat de l'ONU à New York.",
+    "legacy": "En 2046, cette prise de parole de la jeunesse est reconnue comme le basculement civique qui a rendu l'inaction climatique politiquement intenable.",
+    "impactScore": 8000,
+    "accentColor": "#16A34A",
+    "sources": [
+      { "name": "Wikipedia — School strike for climate", "url": "https://en.wikipedia.org/wiki/School_strike_for_climate" },
+      { "name": "UN — Climate Action Summit 2019", "url": "https://www.un.org/en/climatechange/2019-climate-action-summit" }
+    ],
+    "narration": "En 2019, les salles de classe se sont vidées le vendredi pour remplir les places publiques. Portée par des millions de jeunes dans plus de cent cinquante pays, la grève pour le climat a rappelé aux dirigeants que l'avenir se jouait maintenant.",
+    "tags": ["climat", "jeunesse", "fridays-for-future", "société"]
+  },
+  {
+    "id": "2019-quantum-supremacy",
+    "year": 2019,
+    "slot": 3,
+    "category": "tech",
+    "kind": "real",
+    "title": "Sycamore revendique la suprématie quantique",
+    "hook": "Un processeur supraconducteur de 53 qubits résout en 200 secondes un problème d'échantillonnage aléatoire hors de portée d'un supercalculateur classique.",
+    "story": "Depuis que Richard Feynman a imaginé le calcul quantique dans les années 1980, les physiciens cherchent à franchir un seuil symbolique : réaliser avec un processeur quantique une tâche pratiquement impossible pour les meilleurs ordinateurs classiques.\n\nEn octobre 2019, l'équipe de Google AI Quantum menée par John Martinis publie dans Nature les résultats du processeur Sycamore, doté de 53 qubits supraconducteurs fonctionnels. Sycamore exécute en 200 secondes un calcul d'échantillonnage de circuits aléatoires qu'ils estiment alors à plusieurs milliers d'années sur Summit, le plus puissant supercalculateur du moment — une estimation aussitôt débattue par IBM.\n\nMême si le calcul n'a pas encore d'usage industriel direct, l'expérience prouve que des dizaines de qubits peuvent opérer ensemble avec une fidélité contrôlée.",
+    "keyFacts": [
+      { "label": "Publication", "value": "23 octobre 2019 (Nature)" },
+      { "label": "Processeur", "value": "Google Sycamore (53 qubits)" },
+      { "label": "Temps d'exécution", "value": "200 secondes" },
+      { "label": "Température de fonctionnement", "value": "≈ 20 millikelvins" }
+    ],
+    "whoWhere": {
+      "people": ["John Martinis", "Sergio Boixo", "Équipe Google AI Quantum"],
+      "place": "Santa Barbara, Californie, États-Unis",
+      "date": "23 octobre 2019"
+    },
+    "didYouKnow": "La puce Sycamore comportait 54 qubits, mais l'un d'eux ne fonctionnait pas, laissant exactement 53 qubits actifs pour l'expérience.",
+    "legacy": "En 2046, Sycamore marque le premier jalon expérimental d'une longue route vers les processeurs quantiques corrigés d'erreurs.",
+    "impactScore": 7700,
+    "accentColor": "#9333EA",
+    "sources": [
+      { "name": "Nature — Quantum supremacy using a programmable superconducting processor", "url": "https://www.nature.com/articles/s41586-019-1666-5" },
+      { "name": "Wikipedia — Quantum supremacy", "url": "https://en.wikipedia.org/wiki/Quantum_supremacy" }
+    ],
+    "narration": "Refroidi à quelques millièmes de degré au-dessus du zéro absolu, le processeur Sycamore réalise en 2019 un calcul en deux cents secondes. Une démonstration de laboratoire qui lance la course mondiale vers l'ordinateur quantique.",
+    "tags": ["quantique", "sycamore", "calcul", "physique"]
+  }
+]

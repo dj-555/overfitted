@@ -1,0 +1,96 @@
+[
+  {
+    "id": "2022-jwst-first-images",
+    "year": 2022,
+    "slot": 1,
+    "category": "space",
+    "kind": "real",
+    "title": "Le James Webb dévoile l'Univers primitif",
+    "hook": "À 1,5 million de kilomètres de la Terre, un miroir d'or de 6,5 mètres révèle des galaxies nées quelques centaines de millions d'années après le Big Bang.",
+    "story": "Conçu pendant plus de vingt-cinq ans par la NASA, l'ESA et l'Agence spatiale canadienne, le télescope spatial James Webb (JWST) décolle le 25 décembre 2021 à bord d'une fusée Ariane 5 depuis Kourou et se déploie sans accroc jusqu'au point de Lagrange L2.\n\nLe 12 juillet 2022, le monde découvre ses premières images scientifiques en infrarouge : le champ profond SMACS 0723, où la gravité d'un amas déforme et amplifie la lumière de galaxies lointaines, la nébuleuse de la Carène, le Quintette de Stephan et le spectre atmosphérique d'une exoplanète.\n\nAvec une sensibilité inédite, le JWST observe les toutes premières galaxies et analyse la chimie d'atmosphères lointaines, renouvelant notre compréhension de l'histoire cosmique.",
+    "keyFacts": [
+      { "label": "Premières images", "value": "12 juillet 2022" },
+      { "label": "Miroir principal", "value": "6,5 mètres (18 segments en béryllium doré)" },
+      { "label": "Position", "value": "Point de Lagrange L2 (1,5 million de km)" },
+      { "label": "Agences", "value": "NASA, ESA, ASC (CSA)" },
+      { "label": "Lanceur", "value": "Ariane 5 (25 décembre 2021)" }
+    ],
+    "whoWhere": {
+      "people": ["John Mather", "Équipes NASA, ESA, ASC"],
+      "place": "Point de Lagrange L2 / Baltimore (STScI)",
+      "date": "12 juillet 2022"
+    },
+    "didYouKnow": "Le lancement extrêmement précis d'Ariane 5 a économisé tellement de carburant de correction que la durée de vie prévue du James Webb a doublé, dépassant vingt ans.",
+    "legacy": "En 2046, les archives infrarouges du James Webb guident directement les télescopes dédiés à la recherche de mondes habitables.",
+    "impactScore": 9200,
+    "accentColor": "#B45309",
+    "sources": [
+      { "name": "NASA — Webb First Images", "url": "https://science.nasa.gov/mission/webb/" },
+      { "name": "Wikipedia — James Webb Space Telescope", "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope" }
+    ],
+    "narration": "Admirez ces milliers de galaxies scintillant sur un grain de sable céleste. En juillet 2022, le télescope James Webb ouvre son grand miroir d'or et nous montre l'enfance de l'Univers comme jamais auparavant.",
+    "tags": ["jwst", "télescope", "astronomie", "infrarouge", "nasa"]
+  },
+  {
+    "id": "2022-chatgpt",
+    "year": 2022,
+    "slot": 2,
+    "category": "tech",
+    "kind": "real",
+    "title": "ChatGPT met l'IA générative dans toutes les mains",
+    "hook": "Une simple fenêtre de discussion lancée fin novembre 2022 atteint cent millions d'utilisateurs en deux mois et bouleverse le rapport au savoir.",
+    "story": "Fin 2022, les grands modèles de langage existent déjà dans les laboratoires, mais restent réservés aux développeurs via des interfaces techniques. Le 30 novembre 2022, OpenAI met en ligne ChatGPT, une interface conversationnelle gratuite reposant sur la famille GPT-3.5 ajustée par apprentissage par renforcement à partir de retours humains.\n\nL'adoption est fulgurante : un million d'utilisateurs en cinq jours, puis environ cent millions d'utilisateurs actifs mensuels dès janvier 2023. Écrire du code, résumer des textes, traduire ou dialoguer devient instantanément accessible au grand public.\n\nCet électrochoc mondial lance des débats majeurs sur l'éducation, le travail, la fiabilité de l'information, les droits d'auteur et la consommation énergétique des centres de données.",
+    "keyFacts": [
+      { "label": "Lancement", "value": "30 novembre 2022" },
+      { "label": "Créateur", "value": "OpenAI" },
+      { "label": "Base technique", "value": "GPT-3.5 + RLHF" },
+      { "label": "Adoption", "value": "≈ 100 millions d'utilisateurs en 2 mois" }
+    ],
+    "whoWhere": {
+      "people": ["Équipe OpenAI", "Sam Altman", "Ilya Sutskever", "Mira Murati"],
+      "place": "San Francisco, États-Unis (diffusion mondiale)",
+      "date": "30 novembre 2022"
+    },
+    "didYouKnow": "OpenAI présentait initialement ChatGPT comme une modeste démonstration de recherche (« research preview ») pour recueillir des retours sur les biais et limites du modèle.",
+    "legacy": "En 2046, l'irruption de 2022 est vue comme le moment où l'intelligence artificielle est entrée dans le quotidien, obligeant la société à inventer sa gouvernance.",
+    "impactScore": 9000,
+    "accentColor": "#10A37F",
+    "sources": [
+      { "name": "OpenAI — Introducing ChatGPT", "url": "https://openai.com/index/chatgpt/" },
+      { "name": "Wikipedia — ChatGPT", "url": "https://en.wikipedia.org/wiki/ChatGPT" }
+    ],
+    "narration": "Novembre 2022 : une simple boîte de dialogue change les habitudes de centaines de millions de personnes en quelques semaines. Avec ChatGPT, l'intelligence artificielle générative sort des laboratoires et pose une question à toute la société.",
+    "tags": ["chatgpt", "ia-générative", "llm", "société"]
+  },
+  {
+    "id": "2022-nif-fusion",
+    "year": 2022,
+    "slot": 3,
+    "category": "science",
+    "kind": "real",
+    "title": "Fusion nucléaire : le NIF atteint le gain d'énergie",
+    "hook": "Pour la première fois en laboratoire, une réaction de fusion produit plus d'énergie qu'elle n'en a reçu par ses lasers.",
+    "story": "Reproduire sur Terre la fusion nucléaire qui alimente les étoiles exige des températures et des pressions colossales, et pendant plus d'un demi-siècle, aucune expérience n'avait dépassé le seuil d'ignition : produire plus d'énergie de fusion que l'énergie délivrée à la cible.\n\nLe 5 décembre 2022, au National Ignition Facility (NIF) du laboratoire Lawrence Livermore en Californie, 192 faisceaux laser convergent sur une minuscule capsule d'hydrogène (deutérium et tritium) de la taille d'un grain de poivre. Pour 2,05 mégajoules délivrés par les lasers à la cible, la réaction libère 3,15 mégajoules.\n\nBien que l'électricité totale consommée pour alimenter les lasers reste bien supérieure, cette preuve scientifique du gain net sur la cible relance la recherche sur la fusion par confinement inertiel.",
+    "keyFacts": [
+      { "label": "Date du tir", "value": "5 décembre 2022 (annoncé le 13 décembre)" },
+      { "label": "Énergie laser sur cible", "value": "2,05 mégajoules" },
+      { "label": "Énergie produite", "value": "3,15 mégajoules (gain ≈ 1,5)" },
+      { "label": "Dispositif", "value": "192 lasers du NIF (LLNL)" }
+    ],
+    "whoWhere": {
+      "people": ["Kim Budil", "Équipe du National Ignition Facility (LLNL)"],
+      "place": "Livermore, Californie, États-Unis",
+      "date": "5 décembre 2022"
+    },
+    "didYouKnow": "Tout l'événement de fusion s'est déroulé en moins d'un dixième de milliardième de seconde à l'intérieur d'un cylindre d'or pas plus grand qu'une gomme de crayon.",
+    "legacy": "En 2046, le tir du 5 décembre 2022 figure dans les manuels comme la première étincelle expérimentale d'une fusion à gain net.",
+    "impactScore": 8700,
+    "accentColor": "#F59E0B",
+    "sources": [
+      { "name": "LLNL — National Ignition Facility achieves fusion ignition", "url": "https://www.llnl.gov/news/national-ignition-facility-achieves-fusion-ignition" },
+      { "name": "Wikipedia — National Ignition Facility", "url": "https://en.wikipedia.org/wiki/National_Ignition_Facility" }
+    ],
+    "narration": "Décembre 2022, Californie. Cent quatre-vingt-douze lasers frappent une minuscule bille d'hydrogène et libèrent plus d'énergie qu'ils n'en ont déposé sur la cible : l'ignition par fusion est enfin prouvée en laboratoire.",
+    "tags": ["fusion-nucléaire", "nif", "énergie", "physique"]
+  }
+]

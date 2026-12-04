@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "verify:media": "node scripts/verify-history-media.mjs",
+    "verify:history": "node scripts/validate-history.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",

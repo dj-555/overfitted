@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2028-la-olympics",
+    "year": 2028,
+    "slot": 1,
+    "category": "culture",
+    "kind": "real",
+    "title": "Los Angeles 2028 : les Jeux d'été reviennent",
+    "hook": "Pour la troisième fois de son histoire, Los Angeles accueille les Jeux olympiques sans construire aucun nouveau stade permanent.",
+    "story": "Attribués simultanément avec Paris 2024 par le Comité international olympique en septembre 2017, les Jeux de la XXXIVe olympiade s'ouvrent à Los Angeles du 14 au 30 juillet 2028. La cité californienne rejoint Londres et Paris dans le cercle très fermé des villes hôtes à trois reprises, après 1932 et 1984.\n\nFidèle aux nouvelles normes de durabilité du CIO, l'organisation renonce à toute construction de stade permanent neuf. Le Memorial Coliseum, déjà utilisé en 1932 et 1984, accueille l'athlétisme, tandis que le SoFi Stadium d'Inglewood se transforme en plus grand bassin olympique de l'histoire pour la natation.\n\nEn misant sur les infrastructures universitaires d'UCLA et d'USC et sur l'extension du réseau de transports collectifs, Los Angeles 2028 cherche à prouver qu'un méga-événement sportif peut s'adapter à la ville existante plutôt que de la bétonner.",
+    "keyFacts": [
+      { "label": "Dates olympiques", "value": "14 – 30 juillet 2028" },
+      { "label": "Dates paralympiques", "value": "15 – 27 août 2028" },
+      { "label": "Nouveaux stades permanents", "value": "0 (réemploi d'enceintes existantes)" },
+      { "label": "Éditions à Los Angeles", "value": "3e fois (1932, 1984, 2028)" }
+    ],
+    "whoWhere": {
+      "people": ["Comité international olympique", "Comité d'organisation LA28"],
+      "place": "Los Angeles, Californie (États-Unis)",
+      "date": "14 – 30 juillet 2028"
+    },
+    "didYouKnow": "En 2028, les épreuves de softball et de canoë-slalom se déroulent à plus de 2 000 km de Los Angeles, à Oklahoma City, afin d'utiliser des installations déjà construites.",
+    "legacy": "Ce modèle de réutilisation intégrale des équipements sportifs devient la référence des grands rassemblements internationaux vers 2046.",
+    "impactScore": 7900,
+    "accentColor": "#f43f5e",
+    "sources": [
+      { "name": "Wikipedia — 2028 Summer Olympics", "url": "https://en.wikipedia.org/wiki/2028_Summer_Olympics" },
+      { "name": "Olympics.com — LA 2028", "url": "https://olympics.com/en/olympic-games/los-angeles-2028" }
+    ],
+    "narration": "En juillet 2028, la flamme olympique retrouve Los Angeles pour la troisième fois. Le pari de ces Jeux ? Zéro nouveau stade permanent : on transforme les enceintes existantes et les campus universitaires pour accueillir le monde entier.",
+    "tags": ["sport", "olympisme", "los-angeles", "culture"]
+  },
+  {
+    "id": "2028-heat-tolerant-corals",
+    "year": 2028,
+    "slot": 2,
+    "category": "planet",
+    "kind": "projection",
+    "title": "Des coraux thermorésistants repeuplent les récifs",
+    "hook": "À l'aide de symbiotes sélectionnés pour résister aux canicules marines, les biologistes tentent d'offrir un sursis aux récifs coralliens.",
+    "story": "Cette projection de la chronologie 2046 du ChronoMusée extrapole les recherches réelles d'évolution assistée menées notamment par l'Australian Institute of Marine Science (AIMS) et le programme RRAP sur la Grande Barrière. Face aux épisodes répétés de blanchissement, les scientifiques cherchent à renforcer la tolérance thermique des coraux.\n\nEn 2028, selon ce scénario, des pépinières sous-marines automatisées déploient à grande échelle des souches coralliennes associées à des microalgues symbiotiques sélectionnées en laboratoire. Des robots sous-marins ensemencent les zones dégradées avec des larves résistant jusqu'à 2 °C de réchauffement supplémentaire.\n\nCette intervention ne remplace pas la baisse des émissions de gaz à effet de serre, mais elle préserve des îlots de biodiversité marine essentiels à la survie de milliers d'espèces et à la protection des littoraux tropicaux.",
+    "keyFacts": [
+      { "label": "Programme réel extrapolé", "value": "AIMS & Reef Restoration (RRAP)" },
+      { "label": "Tolérance projetée", "value": "+1,5 à +2 °C de stress thermique" },
+      { "label": "Objectif de couverture", "value": "500 hectares de récifs pilotes" },
+      { "label": "Méthode", "value": "Évolution assistée des symbiotes" }
+    ],
+    "whoWhere": {
+      "people": ["Biologistes marins", "Instituts océanographiques du Pacifique"],
+      "place": "Grande Barrière de corail et récifs tropicaux",
+      "date": "2028 (projection)"
+    },
+    "didYouKnow": "Les récifs coralliens couvrent moins de 1 % des fonds marins mais abritent environ 25 % de toutes les espèces marines connues.",
+    "legacy": "La sauvegarde de ces souches coralliennes permet aux océans de conserver leurs nurseries naturelles jusqu'à la stabilisation climatique de 2046.",
+    "impactScore": 8400,
+    "accentColor": "#14b8a6",
+    "sources": [
+      { "name": "Australian Institute of Marine Science — Reef Restoration", "url": "https://www.aims.gov.au/research-topics/climate-change/coral-bleaching" },
+      { "name": "Wikipedia — Coral reef", "url": "https://en.wikipedia.org/wiki/Coral_reef" }
+    ],
+    "narration": "Sous la surface tropicale, voici une projection de 2028 inspirée des travaux réels de l'institut marin australien. Des coraux associés à des microalgues plus résistantes à la chaleur sont réimplantés pour préserver les récifs le temps que le climat se stabilise.",
+    "tags": ["oceans", "coraux", "biodiversite", "projection"]
+  },
+  {
+    "id": "2028-artemis-iii",
+    "year": 2028,
+    "slot": 3,
+    "category": "space",
+    "kind": "projection",
+    "title": "Artemis III : des pas humains près du pôle sud lunaire",
+    "hook": "Plus d'un demi-siècle après Apollo 17, un équipage se pose près des cratères glacés du pôle sud lunaire pour y tester la vie hors de la Terre.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, cette mission prolonge le programme réel Artemis de la NASA et de ses partenaires internationaux, dont le calendrier vise un alunissage habité dans la seconde moitié des années 2020. L'objectif n'est plus seulement de planter un drapeau, mais d'apprendre à séjourner.\n\nEn 2028, selon cette projection, l'atterrisseur lunaire dépose des astronautes à proximité d'un cratère perpétuellement ombragé du pôle sud. Pendant une semaine, l'équipage prélève des carottes de régolithe riches en glace d'eau et teste l'étanchéité de combinaisons face à la poussière abrasive.\n\nCette étape valide les procédures de survie et de production de ressources in situ. Elle ouvre la voie aux stations orbitales et aux bases lunaires autonomes qui peuplent l'horizon de 2046.",
+    "keyFacts": [
+      { "label": "Programme réel extrapolé", "value": "Programme Artemis (NASA / ESA / JAXA / CSA)" },
+      { "label": "Zone visée", "value": "Région du pôle sud lunaire" },
+      { "label": "Durée projetée au sol", "value": "Environ 6,5 jours" },
+      { "label": "Ressource clé", "value": "Glace d'eau des cratères ombragés" }
+    ],
+    "whoWhere": {
+      "people": ["Équipage Artemis", "NASA, ESA, JAXA et CSA"],
+      "place": "Pôle sud de la Lune",
+      "date": "2028 (projection)"
+    },
+    "didYouKnow": "Au pôle sud de la Lune, certains sommets appelés « pics de lumière éternelle » reçoivent l'ensoleillement presque en continu, juste à côté de cratères où la température reste sous -200 °C.",
+    "legacy": "Le retour au pôle sud lunaire inaugure l'ère de l'exploration durable, menant aux habitats fermés des années 2040.",
+    "impactScore": 9100,
+    "accentColor": "#3b82f6",
+    "sources": [
+      { "name": "NASA — Artemis Program", "url": "https://www.nasa.gov/humans-in-space/artemis/" },
+      { "name": "Wikipedia — Artemis III", "url": "https://en.wikipedia.org/wiki/Artemis_III" }
+    ],
+    "narration": "Cinquante-six ans après Apollo 17, notre projection de 2028 prolonge le programme réel Artemis jusqu'au pôle sud lunaire. Là-bas, entre sommets ensoleillés et cratères glacés, l'humanité apprend à utiliser l'eau de la Lune pour y rester.",
+    "tags": ["lune", "artemis", "espace", "projection"]
+  }
+]

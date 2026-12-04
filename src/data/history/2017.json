@@ -1,0 +1,96 @@
+[
+  {
+    "id": "2017-gw170817",
+    "year": 2017,
+    "slot": 1,
+    "category": "science",
+    "kind": "real",
+    "title": "GW170817 : la fusion de deux étoiles à neutrons",
+    "hook": "Pour la première fois, l'humanité capte à la fois les vibrations gravitationnelles et la lumière d'un même cataclysme cosmique.",
+    "story": "Jusqu'en 2017, les astrophysiciens observaient l'Univers soit par la lumière, soit par de très rares ondes gravitationnelles issues de trous noirs invisibles. Le 17 août 2017, les détecteurs LIGO et Virgo enregistrent un signal long de cent secondes, baptisé GW170817.\n\nDeux secondes plus tard, les télescopes spatiaux Fermi et INTEGRAL captent un sursaut gamma dans la même région du ciel, près de la galaxie NGC 4993, à 130 millions d'années-lumière. Des dizaines d'observatoires sur tous les continents pointent aussitôt leurs miroirs et confirment la collision de deux étoiles à neutrons.\n\nCette observation inaugure l'astronomie multi-messagers et confirme que ces collisions forgent une grande partie des éléments lourds de l'Univers, dont l'or et le platine.",
+    "keyFacts": [
+      { "label": "Date de détection", "value": "17 août 2017" },
+      { "label": "Galaxie hôte", "value": "NGC 4993 (≈ 130 millions d'a.l.)" },
+      { "label": "Détecteurs", "value": "LIGO (USA) et Virgo (Italie)" },
+      { "label": "Sursaut gamma", "value": "GRB 170817A (+1,7 seconde)" },
+      { "label": "Découverte clé", "value": "Origine cosmique de l'or et du platine" }
+    ],
+    "whoWhere": {
+      "people": ["Collaborations LIGO, Virgo et 70 observatoires partenaires"],
+      "place": "États-Unis, Italie, Chili et espace",
+      "date": "17 août 2017"
+    },
+    "didYouKnow": "La collision observée en 2017 aurait produit l'équivalent de plusieurs masses terrestres d'or et de platine projetées dans l'espace.",
+    "legacy": "En 2046, l'astronomie multi-messagers née ce jour-là relie les détecteurs gravitationnels, optiques et à neutrinos en un seul réseau planétaire.",
+    "impactScore": 8900,
+    "accentColor": "#0284C7",
+    "sources": [
+      { "name": "NASA — NASA Missions Catch First Light from a Gravitational-Wave Event", "url": "https://www.nasa.gov/universe/nasa-missions-catch-first-light-from-a-gravitational-wave-event/" },
+      { "name": "Wikipedia — GW170817", "url": "https://en.wikipedia.org/wiki/GW170817" }
+    ],
+    "narration": "Écoutez bien cet écho venu de cent trente millions d'années-lumière. En août 2017, pour la première fois, nos instruments ont à la fois entendu les vibrations de l'espace-temps et vu l'éclair de deux étoiles à neutrons en collision.",
+    "tags": ["ondes-gravitationnelles", "ligo", "virgo", "astrophysique"]
+  },
+  {
+    "id": "2017-cassini-finale",
+    "year": 2017,
+    "slot": 2,
+    "category": "space",
+    "kind": "real",
+    "title": "Cassini plonge dans Saturne, son Grand Final",
+    "hook": "Après treize ans autour de Saturne, la sonde Cassini exécute vingt-deux plongées audacieuses avant de se désintégrer.",
+    "story": "Lancée en 1997 par la NASA, l'ESA et l'agence spatiale italienne, la sonde Cassini explore le système de Saturne depuis 2004. Elle a révélé les geysers d'eau salée d'Encelade et les lacs d'hydrocarbures de Titan, mais ses réserves de carburant s'épuisent en 2017.\n\nPour éviter toute contamination future des lunes glacées potentiellement habitables, les ingénieurs orchestrent un « Grand Final » : d'avril à septembre 2017, Cassini se faufile 22 fois entre la planète et ses anneaux, une zone jamais traversée. Le 15 septembre 2017, elle plonge volontairement dans l'atmosphère de Saturne, transmettant des données jusqu'à la dernière seconde.\n\nCe sacrifice programmé établit une norme éthique de protection planétaire tout en livrant les mesures les plus précises jamais obtenues sur la masse des anneaux.",
+    "keyFacts": [
+      { "label": "Fin de mission", "value": "15 septembre 2017" },
+      { "label": "Durée en orbite", "value": "13 ans autour de Saturne" },
+      { "label": "Orbites du Grand Final", "value": "22 passages entre planète et anneaux" },
+      { "label": "Agences", "value": "NASA, ESA, ASI" }
+    ],
+    "whoWhere": {
+      "people": ["Équipe Cassini-Huygens", "Earl Maize", "Linda Spilker"],
+      "place": "Système de Saturne / JPL, Pasadena",
+      "date": "15 septembre 2017"
+    },
+    "didYouKnow": "Le signal final de Cassini a mis 83 minutes à traverser 1,4 milliard de kilomètres pour atteindre les antennes terrestres alors que la sonde n'existait déjà plus.",
+    "legacy": "En 2046, la rigueur de Cassini inspire la protection des mondes océaniques comme Encelade et Europe lors des explorations robotiques.",
+    "impactScore": 8100,
+    "accentColor": "#D97706",
+    "sources": [
+      { "name": "NASA — Cassini Grand Finale", "url": "https://science.nasa.gov/mission/cassini/" },
+      { "name": "Wikipedia — Cassini–Huygens", "url": "https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens" }
+    ],
+    "narration": "Voici l'adieu le plus élégant de l'exploration spatiale. En septembre 2017, après treize ans de découvertes, Cassini plonge dans Saturne pour protéger les océans secrets de ses lunes glacées.",
+    "tags": ["cassini", "saturne", "nasa", "esa", "exploration"]
+  },
+  {
+    "id": "2017-transformer",
+    "year": 2017,
+    "slot": 3,
+    "category": "tech",
+    "kind": "real",
+    "title": "« Attention Is All You Need » : naissance du Transformer",
+    "hook": "Un article de huit chercheurs de Google remplace la lecture séquentielle par l'attention parallèle et refonde l'IA.",
+    "story": "En 2017, les modèles de traitement du langage peinent encore sur les textes longs : les réseaux récurrents lisent les mots un par un, ce qui ralentit l'entraînement et efface le contexte lointain. Huit chercheurs de Google Brain et Google Research cherchent une architecture plus directe.\n\nEn juin 2017, ils publient « Attention Is All You Need », présentant le Transformer. En s'appuyant uniquement sur le mécanisme d'auto-attention, ce modèle relie simultanément chaque mot d'une phrase à tous les autres et exploite pleinement le calcul parallèle des cartes graphiques.\n\nPresque tous les grands modèles de langage, de traduction et de vision multimodale des années 2020 descendent directement de cette architecture simple et modulaire.",
+    "keyFacts": [
+      { "label": "Publication", "value": "Juin 2017 (arXiv / NeurIPS 2017)" },
+      { "label": "Auteurs", "value": "8 chercheurs (Vaswani et al.)" },
+      { "label": "Innovation clé", "value": "Mécanisme d'auto-attention parallèle" },
+      { "label": "Institution", "value": "Google Brain & Google Research" }
+    ],
+    "whoWhere": {
+      "people": ["Ashish Vaswani", "Noam Shazeer", "Niki Parmar", "Jakob Uszkoreit", "Llion Jones", "Aidan Gomez", "Łukasz Kaiser", "Illia Polosukhin"],
+      "place": "Mountain View, États-Unis",
+      "date": "12 juin 2017"
+    },
+    "didYouKnow": "Le titre de l'article est un clin d'œil à la chanson des Beatles « All You Need Is Love », proposé par Jakob Uszkoreit.",
+    "legacy": "En 2046, l'architecture Transformer demeure la brique fondamentale sur laquelle se sont construits les assistants scientifiques et culturels ouverts.",
+    "impactScore": 9100,
+    "accentColor": "#4F46E5",
+    "sources": [
+      { "name": "arXiv — Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762" },
+      { "name": "Wikipedia — Attention Is All You Need", "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need" }
+    ],
+    "narration": "Ne vous fiez pas à la taille modeste de cet article de 2017. En remplaçant la lecture mot à mot par l'auto-attention, ces huit chercheurs ont posé la pierre angulaire de presque toute l'intelligence artificielle moderne.",
+    "tags": ["transformer", "ia", "deep-learning", "nlp"]
+  }
+]

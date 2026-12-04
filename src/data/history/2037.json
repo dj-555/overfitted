@@ -1,0 +1,109 @@
+[
+  {
+    "id": "2037-enzyme-gyres",
+    "year": 2037,
+    "slot": 1,
+    "category": "planet",
+    "kind": "projection",
+    "title": "Des enzymes dépolluent les gyres de plastique",
+    "hook": "Dans la projection 2046 du musée, des bio-réacteurs flottants digèrent enfin les nappes de polymères du Pacifique.",
+    "story": "Depuis les années 1990, le vortex de déchets du Pacifique Nord concentre des millions de tonnes de fragments plastiques impossibles à collecter au filet sans perturber le plancton. En prolongeant les travaux réels sur les enzymes PETase et les essais de The Ocean Cleanup, cette projection de la chronologie 2046 du musée imagine le passage à une dépolymérisation biologique en mer.\n\nEn 2037, selon ce scénario prospectif, des barges autonomes solaires déploient des bio-filtres immobilisant des variantes thermostables d'enzymes issues de la bactérie Ideonella sakaiensis. Les polymères captés sont scindés en monomères réutilisables sans relargage de microplastiques.\n\nCette étape compte dans le récit du musée car elle illustre la transition d'une collecte mécanique coûteuse vers une chimie circulaire inspirée du vivant, redonnant aux écosystèmes pélagiques leur transparence et leur chaîne trophique.",
+    "keyFacts": [
+      { "label": "Projection 2037", "value": "45 % du gyre Pacifique traité" },
+      { "label": "Objectif enzymatique", "value": "Dégradation du PET en 12 heures" },
+      { "label": "Base réelle", "value": "PETase & travaux de Carbios / Portsmouth" },
+      { "label": "Énergie visée", "value": "100 % solaire et houlomotrice" }
+    ],
+    "whoWhere": {
+      "people": ["Consortiums de biologie marine", "Équipes de bio-ingénierie enzymatique"],
+      "place": "Gyre subtropical du Pacifique Nord",
+      "date": "2037 (projection)"
+    },
+    "didYouKnow": "En 2016, des chercheurs japonais ont découvert la bactérie Ideonella sakaiensis dans une usine de recyclage, capable de décomposer naturellement le plastique PET grâce à deux enzymes.",
+    "legacy": "Vers 2046, la maîtrise des bio-catalyseurs marins ouvre la voie à la restauration complète des grands bassins océaniques.",
+    "impactScore": 8400,
+    "accentColor": "#0EA5E9",
+    "sources": [
+      {
+        "name": "Wikipedia — Great Pacific Garbage Patch",
+        "url": "https://en.wikipedia.org/wiki/Great_Pacific_garbage_patch"
+      },
+      {
+        "name": "Wikipedia — PETase",
+        "url": "https://en.wikipedia.org/wiki/PETase"
+      }
+    ],
+    "narration": "Approchez-vous de cette fresque marine. Dans notre projection pour 2037, l'humanité ne se contente plus de repêcher le plastique : elle confie à des enzymes inspirées du vivant le soin de le dissoudre proprement.",
+    "tags": ["océans", "enzymes", "dépollution", "projection"]
+  },
+  {
+    "id": "2037-starshot",
+    "year": 2037,
+    "slot": 2,
+    "category": "space",
+    "kind": "projection",
+    "title": "Starshot : des voiles lasers vers les étoiles",
+    "hook": "Propulsées par un réseau laser terrestre, des puces de quelques grammes franchissent la barrière relativiste.",
+    "story": "Pendant des décennies, la propulsion chimique a condamné tout voyage vers une autre étoile à durer des dizaines de milliers d'années. En extrapolant le programme réel Breakthrough Starshot lancé en 2016, cette projection de la chronologie 2046 du musée retrace le premier tir de qualification d'une flotte de nanosondes photoniques.\n\nÀ l'altitude orbitale terrestre, selon ce scénario, un réseau phasé de lasers au sol éclaire pendant quelques minutes des voiles ultraminces en métamatériaux de quelques mètres carrés. L'impulsion lumineuse accélère chaque puce StarChip à près de 20 % de la vitesse de la lumière.\n\nPour le ChronoMusée, ce jalon marque le moment où l'humanité cesse d'être confinée au Système solaire et transforme la lumière en moteur interstellaire.",
+    "keyFacts": [
+      { "label": "Objectif vitesse", "value": "20 % de la vitesse de la lumière" },
+      { "label": "Projection masse", "value": "Nanosonde de 1 à 5 grammes" },
+      { "label": "Programme réel", "value": "Breakthrough Starshot (2016)" },
+      { "label": "Cible lointaine", "value": "Alpha du Centaure (4,37 al)" }
+    ],
+    "whoWhere": {
+      "people": ["Ingénieurs photoniques", "Consortium Breakthrough Starshot"],
+      "place": "Orbite basse terrestre & réseau laser désertique",
+      "date": "2037 (projection)"
+    },
+    "didYouKnow": "Le concept réel Breakthrough Starshot, présenté en 2016 par Yuri Milner et Stephen Hawking, vise une accélération de 60 000 g pour atteindre Alpha du Centaure en environ vingt ans.",
+    "legacy": "Ces essais de 2037 préparent directement le lancement de la sonde interstellaire de 2045 vers Alpha du Centaure.",
+    "impactScore": 8900,
+    "accentColor": "#6366F1",
+    "sources": [
+      {
+        "name": "Wikipedia — Breakthrough Starshot",
+        "url": "https://en.wikipedia.org/wiki/Breakthrough_Starshot"
+      },
+      {
+        "name": "Breakthrough Initiatives — Starshot",
+        "url": "https://breakthroughinitiatives.org/initiative/3"
+      }
+    ],
+    "narration": "Regardez ces voiles de lumière. En prolongeant le projet réel Breakthrough Starshot, notre chronologie imagine qu'en 2037, une simple impulsion laser propulse des sondes minuscules vers les étoiles voisines.",
+    "tags": ["espace", "starshot", "laser", "projection"]
+  },
+  {
+    "id": "2037-organ-printing",
+    "year": 2037,
+    "slot": 3,
+    "category": "health",
+    "kind": "projection",
+    "title": "L'impression d'organes met fin aux listes d'attente",
+    "hook": "À partir des propres cellules du patient, la bio-impression 3D vascularisée produit des greffons sans rejet.",
+    "story": "Longtemps, la pénurie de dons d'organes et la prise à vie d'immunosuppresseurs ont limité la médecine de transplantation. En s'appuyant sur les avancées réelles de la bio-impression 3D et des cellules souches pluripotentes induites (iPSC), cette projection de la chronologie 2046 du musée décrit la généralisation des tissus fonctionnels imprimés.\n\nDans ce scénario prospectif pour 2037, les hôpitaux universitaires utilisent des bio-imprimantes multi-têtes capables de tisser simultanément le parenchyme et un réseau capillaire dense. Cultivés en bioréacteur pendant quelques semaines, ces greffons autologues s'intègrent sans risque de rejet.\n\nCet événement éclaire la trajectoire du musée : la médecine réparatrice passe de la réparation d'urgence à la régénération sur mesure.",
+    "keyFacts": [
+      { "label": "Projection clinique", "value": "0 rejet immunitaire (cellules iPSC)" },
+      { "label": "Objectif délai", "value": "Maturation en 4 à 6 semaines" },
+      { "label": "Base réelle", "value": "Bio-impression & cellules iPSC" },
+      { "label": "Impact visé", "value": "Fin des listes d'attente rénales" }
+    ],
+    "whoWhere": {
+      "people": ["Chercheurs en médecine régénérative", "Équipes hospitalières de bio-fabrication"],
+      "place": "Centres hospitaliers universitaires mondiaux",
+      "date": "2037 (projection)"
+    },
+    "didYouKnow": "En 2019, des chercheurs de l'université de Tel-Aviv ont imprimé en 3D un premier prototype de cœur vascularisé de la taille d'un cœur de lapin à partir de tissus humains.",
+    "legacy": "La bio-impression de 2037 pose les bases de la médecine préventive et de l'allongement de la vie en bonne santé célébré en 2041.",
+    "impactScore": 8600,
+    "accentColor": "#EC4899",
+    "sources": [
+      {
+        "name": "Wikipedia — Organ printing",
+        "url": "https://en.wikipedia.org/wiki/Organ_printing"
+      }
+    ],
+    "narration": "Voici une avancée qui touche chacun de nous. Dans cette projection de 2037, la bio-impression à partir des cellules du patient efface l'angoisse des listes d'attente et du rejet de greffe.",
+    "tags": ["santé", "bio-impression", "cellules", "projection"]
+  }
+]

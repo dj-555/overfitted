@@ -1,0 +1,105 @@
+[
+  {
+    "id": "2044-lunar-elevator",
+    "year": 2044,
+    "slot": 1,
+    "category": "space",
+    "kind": "projection",
+    "title": "Le câble cislunaire d'amarrage au point L1",
+    "hook": "Un ruban de polymères haute résistance relie la surface lunaire au point de Lagrange L1 sans fusée chimique.",
+    "story": "Contrairement à un ascenseur spatial terrestre qui exige des matériaux encore hors de portée, la faible gravité lunaire permet déjà d'envisager un câble tendu depuis la Lune jusqu'au point de Lagrange Terre-Lune L1 avec des fibres existantes comme le Zylon ou le Dyneema. En extrapolant ces études réelles d'ingénierie cislunaire, cette projection de la chronologie 2046 du musée décrit la mise en tension du premier câble lunaire.\n\nEn 2044, selon ce scénario, des grimpeurs solaires acheminent eau, oxygène et matériaux lunaires vers l'orbite sans brûler de propergol, réduisant de 90 % le coût énergétique du trafic cislunaire.\n\nCette infrastructure devient l'artère logistique des missions lointaines de la fin de la décennie.",
+    "keyFacts": [
+      { "label": "Projection ancrage", "value": "Surface lunaire vers point L1" },
+      { "label": "Base réelle", "value": "Études d'ascenseur lunaire (L1)" },
+      { "label": "Objectif énergie", "value": "-90 % d'ergols pour le fret" },
+      { "label": "Matériaux", "value": "Composites PBO / nanotubes légers" }
+    ],
+    "whoWhere": {
+      "people": ["Ingénieurs en mécanique spatiale", "Consortiums cislunaires"],
+      "place": "Espace cislunaire (Lune → point L1)",
+      "date": "2044 (projection)"
+    },
+    "didYouKnow": "En physique spatiale réelle, la gravité lunaire six fois plus faible que celle de la Terre permet de bâtir un ascenseur spatial lunaire avec des polymères industriels déjà commercialisés comme le Zylon.",
+    "legacy": "Le câble cislunaire facilite l'assemblage orbital des systèmes d'archivage et des sondes de 2045-2046.",
+    "impactScore": 8600,
+    "accentColor": "#818CF8",
+    "sources": [
+      {
+        "name": "Wikipedia — Lunar space elevator",
+        "url": "https://en.wikipedia.org/wiki/Lunar_space_elevator"
+      }
+    ],
+    "narration": "Pas besoin de fusée pour quitter la Lune dans ce scénario. En 2044, un simple câble tendu jusqu'au point de Lagrange L1 hisse le fret à l'énergie solaire.",
+    "tags": ["lune", "ascenseur-spatial", "orbite", "projection"]
+  },
+  {
+    "id": "2044-ai-governance",
+    "year": 2044,
+    "slot": 2,
+    "category": "society",
+    "kind": "projection",
+    "title": "Un cadre mondial pour la gouvernance de l'IA",
+    "hook": "Inspiré de l'AIEA, un traité d'audit ouvert vérifie la sûreté et la transparence des modèles critiques.",
+    "story": "À mesure que les systèmes d'intelligence artificielle ont gagné en autonomie dans la santé, l'énergie et la justice, la fragmentation des règles nationales a montré ses limites. En prolongeant les cadres réels tels que l'AI Act européen, le Pacte numérique mondial de l'ONU et les sommets internationaux sur la sécurité de l'IA, cette projection de la chronologie 2046 du musée retrace l'adoption d'un traité mondial d'audit.\n\nEn 2044, selon ce scénario, une agence internationale indépendante certifie la traçabilité des données d'entraînement, le droit au recours humain et l'absence de biais systémiques dans les infrastructures vitales.\n\nDans l'esprit du ChronoMusée, l'outil algorithmique demeure au service de la délibération démocratique.",
+    "keyFacts": [
+      { "label": "Projection traité", "value": "Audit indépendant des modèles critiques" },
+      { "label": "Base réelle", "value": "AI Act UE & Pacte numérique ONU" },
+      { "label": "Objectif clé", "value": "Supervision humaine obligatoire" },
+      { "label": "Transparence", "value": "Registre public des systèmes vitaux" }
+    ],
+    "whoWhere": {
+      "people": ["Représentants des Nations unies", "Chercheurs en sûreté de l'IA et juristes"],
+      "place": "Genève & siège des Nations unies",
+      "date": "2044 (projection)"
+    },
+    "didYouKnow": "En septembre 2024, les États membres de l'ONU ont adopté le Pacte numérique mondial (Global Digital Compact), premier cadre universel appelant à une gouvernance internationale de l'IA.",
+    "legacy": "Ce cadre éthique prépare directement la rédaction de la Charte des Réussites de l'Humanité de 2046.",
+    "impactScore": 8400,
+    "accentColor": "#F59E0B",
+    "sources": [
+      {
+        "name": "Wikipedia — Regulation of artificial intelligence",
+        "url": "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence"
+      }
+    ],
+    "narration": "La technique sans boussole éthique reste fragile. En 2044, notre projection prolonge le Pacte numérique mondial de l'ONU pour instaurer un audit ouvert et humain des grands systèmes d'intelligence artificielle.",
+    "tags": ["ia", "gouvernance", "éthique", "projection"]
+  },
+  {
+    "id": "2044-direct-air-capture",
+    "year": 2044,
+    "slot": 3,
+    "category": "planet",
+    "kind": "projection",
+    "title": "La capture directe du carbone à l'échelle du gigatonne",
+    "hook": "Alimentées par la fusion et la géothermie, des fermes de minéralisation transforment le CO₂ de l'air en pierre.",
+    "story": "Réduire les émissions ne suffit plus à effacer deux siècles de carbone accumulé dans l'atmosphère. En extrapolant les installations réelles comme Mammoth de Climeworks et le stockage basaltique Carbfix en Islande, cette projection de la chronologie 2046 du musée décrit le passage à l'échelle du gigatonne annuel.\n\nEn 2044, selon ce scénario prospectif, des milliers de modules modulaires alimentés par géothermie et fusion capturent le dioxyde de carbone ambiant, le dissolvent dans l'eau et l'injectent dans des formations basaltiques où il se minéralise en carbonate solide.\n\nCette capacité industrielle rend possible le seuil historique d'une Terre négative en carbone dès 2045.",
+    "keyFacts": [
+      { "label": "Projection volume", "value": "Capacité de 1 gigatonne de CO₂/an" },
+      { "label": "Base réelle", "value": "Climeworks Mammoth & Carbfix (Islande)" },
+      { "label": "Stockage", "value": "Minéralisation permanente en basalte" },
+      { "label": "Objectif énergie", "value": "100 % géothermie, solaire et fusion" }
+    ],
+    "whoWhere": {
+      "people": ["Ingénieurs climatiques", "Géologues du stockage minéral"],
+      "place": "Bassins basaltiques (Islande, Oman, Amérique)",
+      "date": "2044 (projection)"
+    },
+    "didYouKnow": "En Islande, le procédé réel Carbfix transforme le CO₂ dissous dans l'eau en minéraux carbonatés solides au cœur du basalte en moins de deux ans, empêchant toute fuite ultérieure.",
+    "legacy": "En retirant durablement le carbone excédentaire, la capture directe permet à la Terre de devenir négative en carbone en 2045.",
+    "impactScore": 9100,
+    "accentColor": "#10B981",
+    "sources": [
+      {
+        "name": "Wikipedia — Direct air capture",
+        "url": "https://en.wikipedia.org/wiki/Direct_air_capture"
+      },
+      {
+        "name": "Climeworks — Direct Air Capture",
+        "url": "https://climeworks.com/"
+      }
+    ],
+    "narration": "Aspirer le carbone passé pour le changer en roche. En 2044, notre chronologie prolonge l'exemple islandais de Mammoth et Carbfix jusqu'à l'échelle du gigatonne annuel.",
+    "tags": ["climat", "carbone", "minéralisation", "projection"]
+  }
+]

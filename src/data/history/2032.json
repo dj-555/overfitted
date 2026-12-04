@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2032-sodium-battery",
+    "year": 2032,
+    "slot": 1,
+    "category": "tech",
+    "kind": "projection",
+    "title": "La batterie sodium sans cobalt à grande échelle",
+    "hook": "Fabriquées à partir de sel marin et d'aluminium plutôt que de lithium ou de cobalt, ces batteries équipent les réseaux solaires et les citadines.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, cette percée industrielle prolonge les recherches réelles du CNRS (réseau RS2E), de Tiamat, de Faradion et les premières lignes de production sodium-ion lancées par CATL et BYD. Longtemps confinée aux laboratoires, la chimie sodium-ion s'impose par l'abondance de ses matières premières.\n\nEn 2032, selon cette projection, la densité énergétique atteint le seuil des batteries LFP d'entrée de gamme tout en supportant des charges rapides par grand froid. Sans lithium, sans cobalt et sans nickel, les usines déploient des gigawatts-heures de stockage stationnaire et urbain.\n\nCette transition réduit la pression minière sur les écosystèmes fragiles et sécurise l'approvisionnement en stockage indispensable aux micro-réseaux solaires de 2046.",
+    "keyFacts": [
+      { "label": "Recherches réelles extrapolées", "value": "CNRS RS2E, Tiamat, CATL Sodium-Ion" },
+      { "label": "Densité projetée", "value": "175–200 Wh/kg (objectif 2032)" },
+      { "label": "Matériaux critiques", "value": "0 % cobalt, 0 % lithium, 0 % nickel" },
+      { "label": "Atout climatique", "value": "Fonctionnement stable jusqu'à -30 °C" }
+    ],
+    "whoWhere": {
+      "people": ["Chercheurs en électrochimie", "Gigafactories européennes et asiatiques"],
+      "place": "Sites industriels et parcs de stockage solaire",
+      "date": "2032 (projection)"
+    },
+    "didYouKnow": "Le sodium est environ mille fois plus abondant dans la croûte terrestre et les océans que le lithium, et permet d'utiliser de l'aluminium plutôt que du cuivre pour les collecteurs de courant.",
+    "legacy": "Libéré des métaux rares, le stockage stationnaire au sodium devient l'épine dorsale des réseaux propres en 2046.",
+    "impactScore": 8500,
+    "accentColor": "#f59e0b",
+    "sources": [
+      { "name": "CNRS — Les batteries sodium-ion", "url": "https://www.cnrs.fr/fr/presse/une-batterie-sodium-ion-haute-performance" },
+      { "name": "Wikipedia — Sodium-ion battery", "url": "https://en.wikipedia.org/wiki/Sodium-ion_battery" }
+    ],
+    "narration": "Pas une goutte de lithium ni de cobalt dans cette cellule : du sodium extrait du sel courant. Dans notre projection de 2032, héritière des travaux réels du CNRS et des pionniers du sodium-ion, ces batteries stockent l'énergie solaire à prix sobre.",
+    "tags": ["batterie", "sodium", "energie", "projection"]
+  },
+  {
+    "id": "2032-brisbane-olympics",
+    "year": 2032,
+    "slot": 2,
+    "category": "culture",
+    "kind": "real",
+    "title": "Brisbane 2032 : des Jeux à énergie positive",
+    "hook": "Pour la troisième fois en Australie, les Jeux olympiques d'été s'ouvrent dans l'hiver austral du Queensland avec un plan de réduction carbone inédit.",
+    "story": "Désignée ville hôte par le Comité international olympique en juillet 2021, Brisbane accueille les Jeux de la XXXVe olympiade du 23 juillet au 8 août 2032, en plein hiver austral aux températures douces. Après Melbourne en 1956 et Sydney en 2000, l'Australie reçoit l'événement pour la troisième fois.\n\nDès l'attribution, le CIO avait associé Brisbane 2032 à son nouvel engagement climatique pour les Jeux post-2030, visant une empreinte dite « climatiquement positive ». Bien que le CIO ait ajusté ses contrats en 2024 pour remplacer le terme marketing par des exigences chiffrées de réduction d'émissions, l'ambition demeure.\n\nLes organisateurs s'appuient majoritairement sur des sites existants ou temporaires répartis entre Brisbane, la Gold Coast et la Sunshine Coast, alimentés par des énergies renouvelables.",
+    "keyFacts": [
+      { "label": "Dates olympiques", "value": "23 juillet – 8 août 2032" },
+      { "label": "Attribution par le CIO", "value": "21 juillet 2021" },
+      { "label": "Éditions en Australie", "value": "3e fois (1956, 2000, 2032)" },
+      { "label": "Stratégie sites", "value": "Majorité de sites existants et temporaires" }
+    ],
+    "whoWhere": {
+      "people": ["Comité international olympique", "Comité d'organisation Brisbane 2032"],
+      "place": "Brisbane et Queensland (Australie)",
+      "date": "23 juillet – 8 août 2032"
+    },
+    "didYouKnow": "Brisbane a été la toute première ville élue selon la nouvelle procédure du CIO sans campagne concurrentielle traditionnelle entre plusieurs villes candidates.",
+    "legacy": "Ces Jeux austraux montrent vers 2046 comment les grands événements sportifs intègrent la sobriété carbone dès leur conception.",
+    "impactScore": 7800,
+    "accentColor": "#eab308",
+    "sources": [
+      { "name": "Wikipedia — 2032 Summer Olympics", "url": "https://en.wikipedia.org/wiki/2032_Summer_Olympics" },
+      { "name": "Olympics.com — Brisbane 2032", "url": "https://olympics.com/en/olympic-games/brisbane-2032" }
+    ],
+    "narration": "Cap sur l'hiver austral en juillet 2032 à Brisbane ! Pour sa troisième olympiade, l'Australie mise sur des sites déjà construits et sur l'énergie renouvelable pour réduire au maximum l'empreinte carbone de la fête sportive.",
+    "tags": ["sport", "olympisme", "brisbane", "climat"]
+  },
+  {
+    "id": "2032-cancer-mrna-vaccines",
+    "year": 2032,
+    "slot": 3,
+    "category": "health",
+    "kind": "projection",
+    "title": "Les vaccins ARN personnalisés contre le cancer",
+    "hook": "Conçus à partir de l'empreinte génétique unique de chaque tumeur, des vaccins thérapeutiques à ARN entraînent le système immunitaire à éliminer les rechutes.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, cette avancée clinique extrapole les essais réels de phase 2 et 3 lancés dès 2023–2024 par Moderna, Merck, BioNTech et le NHS britannique contre le mélanome et les cancers du pancréas ou du poumon. L'ARN messager quitte le seul champ infectieux.\n\nEn 2032, selon cette projection, l'analyse automatisée des néoantigènes d'une biopsie permet de synthétiser en moins de trois semaines un vaccin thérapeutique sur mesure. Associé aux immunothérapies, il apprend aux lymphocytes T à reconnaître les cellules tumorales résiduelles.\n\nCette personnalisation rapide réduit drastiquement le risque de récidive après chirurgie et ouvre la voie à la médecine ARN généralisée des années 2040.",
+    "keyFacts": [
+      { "label": "Essais réels extrapolés", "value": "Moderna/Merck mRNA-4157 & BioNTech BNT122" },
+      { "label": "Délai de fabrication visé", "value": "< 21 jours après biopsie" },
+      { "label": "Cible biologique", "value": "Néoantigènes spécifiques de la tumeur" },
+      { "label": "Objectif clinique", "value": "Réduction majeure des rechutes post-opératoires" }
+    ],
+    "whoWhere": {
+      "people": ["Oncologues", "Équipes d'immunothérapie à ARN"],
+      "place": "Centres anticancéreux internationaux",
+      "date": "2032 (projection)"
+    },
+    "didYouKnow": "Contrairement aux vaccins préventifs contre les virus, les vaccins thérapeutiques à ARN contre le cancer sont administrés après le diagnostic pour cibler jusqu'à une trentaine de mutations propres à la tumeur d'un seul patient.",
+    "legacy": "En transformant certains cancers en maladies contrôlables à long terme, l'ARN thérapeutique redéfinit l'oncologie de 2046.",
+    "impactScore": 9300,
+    "accentColor": "#f43f5e",
+    "sources": [
+      { "name": "National Cancer Institute — mRNA Vaccines for Cancer", "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2023/mrna-vaccines-cancer-melanoma" },
+      { "name": "Wikipedia — Cancer vaccine", "url": "https://en.wikipedia.org/wiki/Cancer_vaccine" }
+    ],
+    "narration": "L'ARN messager ne sert plus seulement contre les virus : dans notre projection de 2032, prolongement des essais cliniques lancés dès 2023, on fabrique en trois semaines un vaccin sur mesure à partir de la signature génétique d'une tumeur.",
+    "tags": ["sante", "arn", "cancer", "projection"]
+  }
+]

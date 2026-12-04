@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2030-solar-microgrids",
+    "year": 2030,
+    "slot": 1,
+    "category": "planet",
+    "kind": "projection",
+    "title": "Micro-réseaux solaires auto-cicatrisants",
+    "hook": "En cas de tempête ou de coupure, des quartiers entiers s'isolent automatiquement du réseau central et partagent leur énergie solaire en local.",
+    "story": "Dans le récit prospectif du ChronoMusée 2046, ces réseaux de proximité prolongent les travaux réels de l'Agence internationale pour les énergies renouvelables (IRENA) et de l'AIE sur les micro-réseaux décentralisés. Face aux événements climatiques extrêmes, les grands réseaux centralisés montraient leurs limites.\n\nEn 2030, selon cette projection, des onduleurs intelligents et des batteries de quartier forment des micro-réseaux capables de détecter une panne en quelques millisecondes. Chaque îlot se déconnecte proprement, rééquilibre sa tension et continue d'alimenter hôpitaux, écoles et logements.\n\nCette architecture transforme les citoyens en acteurs de la résilience énergétique. Elle réduit les pertes en ligne et prépare l'électrification propre et robuste des territoires en 2046.",
+    "keyFacts": [
+      { "label": "Tendance réelle extrapolée", "value": "Rapports IRENA & AIE sur les microgrids" },
+      { "label": "Temps d'îlotage projeté", "value": "< 20 millisecondes" },
+      { "label": "Objectif d'autonomie", "value": "72 h en mode isolé" },
+      { "label": "Architecture", "value": "Solaire local + stockage + pilotage IA" }
+    ],
+    "whoWhere": {
+      "people": ["Coopératives énergétiques", "Ingénieurs réseaux distribués"],
+      "place": "Quartiers urbains et communautés rurales",
+      "date": "2030 (projection)"
+    },
+    "didYouKnow": "Selon l'Agence internationale de l'énergie, les mini-réseaux et systèmes solaires hors réseau sont l'option la plus économique pour électrifier plus de la moitié des zones rurales encore privées d'électricité.",
+    "legacy": "En décentralisant la production et la sécurité d'approvisionnement, les micro-réseaux deviennent le tissu de base de la transition énergétique vers 2046.",
+    "impactScore": 8000,
+    "accentColor": "#eab308",
+    "sources": [
+      { "name": "IRENA — Innovation Landscape for Renewable Power", "url": "https://www.irena.org/Publications" },
+      { "name": "Wikipedia — Microgrid", "url": "https://en.wikipedia.org/wiki/Microgrid" }
+    ],
+    "narration": "Quand la tempête coupe les lignes à haute tension, ces quartiers restent éclairés. Dans notre projection de 2030, inspirée des travaux de l'IRENA, les micro-réseaux solaires s'isolent en une fraction de seconde et partagent leur courant entre voisins.",
+    "tags": ["energie", "solaire", "micro-reseau", "projection"]
+  },
+  {
+    "id": "2030-sdg-deadline",
+    "year": 2030,
+    "slot": 2,
+    "category": "society",
+    "kind": "real",
+    "title": "2030 : l'échéance des Objectifs de développement durable",
+    "hook": "Adoptés en 2015 par les 193 États membres de l'ONU, les 17 Objectifs de développement durable arrivent à leur terme de bilan mondial.",
+    "story": "En septembre 2015, l'Assemblée générale des Nations Unies adoptait l'Agenda 2030 et ses 17 Objectifs de développement durable (ODD), déclinés en 169 cibles pour éradiquer la pauvreté, protéger la planète et garantir la paix et la prospérité. L'année 2030 marque l'échéance officielle de ce pacte universel.\n\nTout au long de la décennie, les bilans successifs de l'ONU montrent des progrès réels sur l'accès à l'électricité ou la scolarisation, mais aussi de lourds retards aggravés par la pandémie de Covid-19, les conflits et l'accélération climatique. À l'heure des comptes en 2030, la communauté internationale confronte promesses et résultats.\n\nCet horizon sert de boussole politique et statistique : il contraint gouvernements, villes et chercheurs à redéfinir des priorités mesurables pour l'après-2030.",
+    "keyFacts": [
+      { "label": "Adoption", "value": "25 septembre 2015 (ONU)" },
+      { "label": "Structure", "value": "17 objectifs et 169 cibles" },
+      { "label": "États signataires", "value": "193 États membres de l'ONU" },
+      { "label": "Échéance officielle", "value": "2030" }
+    ],
+    "whoWhere": {
+      "people": ["193 États membres de l'ONU", "Société civile mondiale"],
+      "place": "Siège des Nations Unies, New York (portée mondiale)",
+      "date": "2030"
+    },
+    "didYouKnow": "Contrairement aux Objectifs du Millénaire (2000–2015) qui ciblaient surtout les pays en développement, les 17 ODD de l'Agenda 2030 s'appliquent universellement à tous les pays, riches comme pauvres.",
+    "legacy": "Le bilan de 2030 jette les bases des indicateurs de bien-être et de limites planétaires qui guident la gouvernance mondiale en 2046.",
+    "impactScore": 8500,
+    "accentColor": "#2563eb",
+    "sources": [
+      { "name": "United Nations — Sustainable Development Goals", "url": "https://sdgs.un.org/2030agenda" },
+      { "name": "Wikipedia — Sustainable Development Goals", "url": "https://en.wikipedia.org/wiki/Sustainable_Development_Goals" }
+    ],
+    "narration": "2030 est l'année du grand rendez-vous fixé en 2015 par les Nations Unies : dix-sept objectifs pour la pauvreté, le climat, l'éducation et la justice. Même si le chemin reste inachevé, ce bilan mondial oblige l'humanité à ajuster son cap.",
+    "tags": ["onu", "odd", "societe", "developpement-durable"]
+  },
+  {
+    "id": "2030-lunar-gateway",
+    "year": 2030,
+    "slot": 3,
+    "category": "space",
+    "kind": "projection",
+    "title": "Gateway, la station qui orbite autour de la Lune",
+    "hook": "En orbite de halo quasi rectiligne autour de la Lune, un avant-poste international sert de relais entre la Terre, la surface lunaire et Mars.",
+    "story": "Dans le scénario de 2046 du ChronoMusée, cette étape extrapole le programme réel Lunar Gateway mené par la NASA, l'ESA, la JAXA, l'ASC canadienne et les Émirats arabes unis. Conçue pour être assemblée par modules successifs à partir de la fin des années 2020, la station ne ressemble pas à l'ISS.\n\nEn 2030, selon cette projection, l'élément de propulsion et les modules d'habitation internationaux fonctionnent ensemble sur une orbite très allongée qui maintient un contact radio permanent avec la Terre. Les équipages s'y amarrent avant de descendre vers le pôle sud lunaire.\n\nPlus petite et souvent autonome entre deux séjours humains, Gateway teste la survie en espace lointain, hors de la protection du champ magnétique terrestre, préparant les vols habités vers Mars.",
+    "keyFacts": [
+      { "label": "Programme réel extrapolé", "value": "Lunar Gateway (NASA / ESA / JAXA / CSA)" },
+      { "label": "Orbite", "value": "Orbite de halo quasi rectiligne (NRHO)" },
+      { "label": "Période orbitale", "value": "Environ 7 jours" },
+      { "label": "Rôle projeté", "value": "Relais lunaire et laboratoire d'espace profond" }
+    ],
+    "whoWhere": {
+      "people": ["Partenaires Artemis (NASA, ESA, JAXA, CSA)"],
+      "place": "Orbite cislunaire",
+      "date": "2030 (projection)"
+    },
+    "didYouKnow": "L'orbite NRHO choisie pour Gateway passe à environ 3 000 km du pôle nord lunaire à son point le plus proche et s'éloigne jusqu'à 70 000 km au-dessus du pôle sud, minimisant les éclipses.",
+    "legacy": "Gateway devient le carrefour orbital de la civilisation cislunaire des années 2040, reliant la Terre aux bases du pôle sud.",
+    "impactScore": 8700,
+    "accentColor": "#60a5fa",
+    "sources": [
+      { "name": "NASA — Gateway", "url": "https://www.nasa.gov/mission/gateway/" },
+      { "name": "ESA — Lunar Gateway", "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/Gateway" }
+    ],
+    "narration": "Voici Gateway, la petite station qui veille sur la Lune. Dans notre projection de 2030, prolongement du programme réel de la NASA et de l'ESA, elle sert de port spatial entre la Terre, la surface lunaire et les futures routes martiennes.",
+    "tags": ["lune", "gateway", "station-spatiale", "projection"]
+  }
+]

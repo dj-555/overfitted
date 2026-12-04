@@ -1,0 +1,109 @@
+[
+  {
+    "id": "2042-lunar-habitats",
+    "year": 2042,
+    "slot": 1,
+    "category": "space",
+    "kind": "projection",
+    "title": "Habitats lunaires fermés, l'héritage du Namib",
+    "hook": "Une boucle écologique fermée à 99,4 % permet aux bases du pôle Sud lunaire de vivre en autonomie quasi totale.",
+    "story": "En 2018, l'expédition en autonomie totale de Stéphane Lévin dans le désert du Namib avait déjà testé le suivi physiologique continu et la gestion hydrique extrême en conditions analogues martiennes. En prolongeant cet héritage ainsi que les systèmes réels de support vie MELiSSA (ESA) et ECLSS (NASA/Artemis), cette projection de la chronologie 2046 du musée décrit les premiers habitats lunaires fermés.\n\nEn 2042, selon ce scénario, les dômes pressurisés du cratère Shackleton recyclent 99,4 % de leur eau, de leur oxygène et de leurs nutriments grâce à des bioréacteurs à spiruline et des membranes céramiques. Les capteurs biométriques issus des expéditions terrestres préviennent toute défaillance métabolique.\n\nCe lien direct entre le désert du Namib et la Lune montre comment l'endurance humaine prépare l'autonomie spatiale.",
+    "keyFacts": [
+      { "label": "Projection boucle", "value": "99,4 % d'eau et d'air recyclés" },
+      { "label": "Héritage réel", "value": "Expédition Namib 2018 (Stéphane Lévin)" },
+      { "label": "Programme source", "value": "ESA MELiSSA & NASA Artemis" },
+      { "label": "Localisation", "value": "Pôle Sud lunaire (cratère Shackleton)" }
+    ],
+    "whoWhere": {
+      "people": ["Équipages Artemis étendus", "Ingénieurs du cycle MELiSSA"],
+      "place": "Pôle Sud de la Lune (héritage Namib)",
+      "date": "2042 (projection)"
+    },
+    "didYouKnow": "Le programme européen MELiSSA de l'ESA développe depuis 1989 un écosystème artificiel fermé inspiré des lacs terrestres pour recycler déchets, CO₂ et eaux usées lors des missions spatiales longues.",
+    "legacy": "Maîtriser une biosphère fermée à 99,4 % sur la Lune inspire la sobriété circulaire des villes terrestres vers 2046.",
+    "impactScore": 9200,
+    "accentColor": "#E879F9",
+    "sources": [
+      {
+        "name": "Wikipedia — Colonization of the Moon",
+        "url": "https://en.wikipedia.org/wiki/Colonization_of_the_Moon"
+      },
+      {
+        "name": "ESA — MELiSSA closed-loop life support",
+        "url": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Melissa"
+      }
+    ],
+    "narration": "Souvenez-vous de l'aile consacrée au désert du Namib en 2018. En 2042, notre chronologie relie cette survie extrême aux premiers habitats lunaires capables de recycler 99,4 % de leurs ressources.",
+    "tags": ["lune", "namib", "biosphère", "projection"]
+  },
+  {
+    "id": "2042-great-green-wall",
+    "year": 2042,
+    "slot": 2,
+    "category": "planet",
+    "kind": "projection",
+    "title": "La Grande Muraille Verte reverdit le Sahel",
+    "hook": "Sur 8 000 kilomètres de Dakar à Djibouti, une mosaïque agroforestière freine le désert et fixe le carbone.",
+    "story": "Lancée en 2007 par l'Union africaine, l'initiative de la Grande Muraille Verte visait à restaurer 100 millions d'hectares de terres dégradées à travers le Sahel. En extrapolant ce programme réel soutenu par la CNULD (UNCCD) et les techniques locales de régénération naturelle assistée, cette projection de la chronologie 2046 du musée célèbre l'achèvement du corridor écologique.\n\nEn 2042, selon ce scénario prospectif, l'agroforesterie paysanne, les demi-lunes de rétention d'eau et l'énergie solaire rurale transforment l'ancien front aride en une ceinture fertile de 8 000 km. Les rendements vivriers se stabilisent et des millions d'emplois verts s'ancrent localement.\n\nCet événement prouve dans le musée que la régénération écologique est avant tout une œuvre de justice territoriale.",
+    "keyFacts": [
+      { "label": "Projection étendue", "value": "8 000 km de Dakar à Djibouti" },
+      { "label": "Objectif terres", "value": "100 millions d'hectares restaurés" },
+      { "label": "Base réelle", "value": "Initiative Union africaine & UNCCD" },
+      { "label": "Cible carbone", "value": "250 millions de tonnes séquestrées" }
+    ],
+    "whoWhere": {
+      "people": ["Communautés rurales du Sahel", "Union africaine & UNCCD"],
+      "place": "Bande sahélienne (11 pays fondateurs)",
+      "date": "2042 (projection)"
+    },
+    "didYouKnow": "Plutôt qu'un simple mur d'arbres, la Grande Muraille Verte réelle repose largement sur la régénération naturelle assistée par les agriculteurs, qui a déjà reverdi des millions d'hectares au Niger.",
+    "legacy": "Le reverdissement du Sahel contribue directement au basculement carbone négatif de la planète en 2045.",
+    "impactScore": 8800,
+    "accentColor": "#22C55E",
+    "sources": [
+      {
+        "name": "Wikipedia — Great Green Wall (Africa)",
+        "url": "https://en.wikipedia.org/wiki/Great_Green_Wall_(Africa)"
+      },
+      {
+        "name": "UNCCD — Great Green Wall",
+        "url": "https://www.unccd.int/our-work/flagship-initiatives/great-green-wall-initiative"
+      }
+    ],
+    "narration": "Regardez cette ceinture verte qui traverse tout un continent. En prolongeant l'initiative réelle de l'Union africaine, notre projection de 2042 montre le Sahel régénéré par les mains de ses habitants.",
+    "tags": ["sahel", "agroforesterie", "climat", "projection"]
+  },
+  {
+    "id": "2042-autonomous-surgery",
+    "year": 2042,
+    "slot": 3,
+    "category": "health",
+    "kind": "projection",
+    "title": "Les robots chirurgiens autonomes opèrent partout",
+    "hook": "Guidés par imagerie temps réel et télé-supervision, des blocs mobiles réduisent les déserts chirurgicaux.",
+    "story": "Selon l'OMS, des milliards de personnes ont longtemps manqué d'un accès sûr à la chirurgie d'urgence faute de spécialistes sur place. En extrapolant les progrès réels de la chirurgie robot-assistée (systèmes Da Vinci, prototypes autonomes STAR sur tissus mous), cette projection de la chronologie 2046 du musée imagine l'arrivée de robots chirurgiens supervisés à distance.\n\nEn 2042, selon ce scénario, des unités chirurgicales compactes réalisent des sutures micro-vasculaires et des interventions courantes avec une précision sub-millimétrique, sous la validation d'un chirurgien humain connecté par liaison à faible latence.\n\nCette étape démocratise les gestes vitaux jusque dans les archipels et les régions rurales isolées.",
+    "keyFacts": [
+      { "label": "Projection précision", "value": "Tolérance sub-millimétrique (< 0,2 mm)" },
+      { "label": "Base réelle", "value": "Robotique chirurgicale & prototype STAR" },
+      { "label": "Objectif accès", "value": "Unités mobiles en zones rurales" },
+      { "label": "Supervision", "value": "Contrôle humain continu obligatoire" }
+    ],
+    "whoWhere": {
+      "people": ["Chirurgiens télé-opérateurs", "Ingénieurs en robotique médicale"],
+      "place": "Hôpitaux de proximité et cliniques mobiles",
+      "date": "2042 (projection)"
+    },
+    "didYouKnow": "En 2022, le robot STAR (Smart Tissue Autonomous Robot) développé à l'université Johns Hopkins a réalisé avec succès une anastomose intestinale sur tissu mou sans intervention humaine directe.",
+    "legacy": "Ces unités mobiles s'intègrent au réseau mondial de santé personnalisée consolidé en 2043.",
+    "impactScore": 8100,
+    "accentColor": "#06B6D4",
+    "sources": [
+      {
+        "name": "Wikipedia — Robot-assisted surgery",
+        "url": "https://en.wikipedia.org/wiki/Robot-assisted_surgery"
+      }
+    ],
+    "narration": "La main du chirurgien peut désormais secourir à des milliers de kilomètres. Dans cette projection de 2042, des bras robotisés supervisés offrent une chirurgie sûre aux régions les plus isolées.",
+    "tags": ["santé", "robotique", "chirurgie", "projection"]
+  }
+]

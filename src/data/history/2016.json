@@ -1,0 +1,97 @@
+[
+  {
+    "id": "2016-alphago-sedol",
+    "year": 2016,
+    "slot": 1,
+    "category": "tech",
+    "kind": "real",
+    "title": "AlphaGo bat Lee Sedol et son coup 37",
+    "hook": "À Séoul, une machine joue un coup de go qu'aucun maître humain n'aurait osé tenter, ouvrant une nouvelle ère pour l'IA.",
+    "story": "Longtemps, le jeu de go a résisté aux ordinateurs : son plateau de 19 lignes sur 19 offre plus de configurations possibles qu'il n'y a d'atomes dans l'univers observable. En mars 2016, à Séoul, le champion sud-coréen Lee Sedol, détenteur de 18 titres mondiaux, affronte AlphaGo, le programme conçu par DeepMind.\n\nLors de la deuxième partie, au 37e coup, AlphaGo pose une pierre noire sur la cinquième ligne, un choix jugé si atypique que Lee Sedol quitte la table pour réfléchir. La probabilité qu'un joueur humain joue ce coup était estimée à 1 sur 10 000. AlphaGo remporte la série 4 victoires à 1.\n\nCet événement prouve que l'apprentissage par renforcement profond permet à un système d'explorer des stratégies inédites plutôt que d'imiter seulement l'humain. Les méthodes nées de ce match ont ensuite accéléré la recherche en biologie structurale et en optimisation énergétique.",
+    "keyFacts": [
+      { "label": "Score final", "value": "4 victoires à 1 pour AlphaGo" },
+      { "label": "Dates du match", "value": "9 au 15 mars 2016" },
+      { "label": "Coup célèbre", "value": "Coup 37 de la partie 2" },
+      { "label": "Lieu", "value": "Four Seasons Hotel, Séoul" },
+      { "label": "Créateur", "value": "DeepMind (Demis Hassabis, David Silver)" }
+    ],
+    "whoWhere": {
+      "people": ["Lee Sedol", "Demis Hassabis", "David Silver"],
+      "place": "Séoul, Corée du Sud",
+      "date": "9–15 mars 2016"
+    },
+    "didYouKnow": "Lors de la quatrième partie, Lee Sedol a renversé la situation grâce au « coup 78 », son propre coup de génie, seule victoire humaine du tournoi.",
+    "legacy": "En 2046, le coup 37 reste le symbole du moment où l'intelligence artificielle a cessé de calculer plus vite que nous pour commencer à inventer autrement.",
+    "impactScore": 8400,
+    "accentColor": "#2563EB",
+    "sources": [
+      { "name": "Wikipedia — AlphaGo versus Lee Sedol", "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol" },
+      { "name": "Google DeepMind — AlphaGo", "url": "https://deepmind.google/technologies/alphago/" }
+    ],
+    "narration": "Bienvenue en mars 2016 à Séoul. Regardez bien le plateau : au trente-septième coup, AlphaGo pose une pierre que personne n'attendait, et le champion Lee Sedol comprend que la machine vient d'inventer sa propre intuition.",
+    "tags": ["ia", "deepmind", "go", "apprentissage-par-renforcement"]
+  },
+  {
+    "id": "2016-proxima-b",
+    "year": 2016,
+    "slot": 2,
+    "category": "space",
+    "kind": "real",
+    "title": "Proxima b : une exoplanète à 4 années-lumière",
+    "hook": "Juste autour de l'étoile la plus proche du Soleil, les astronomes détectent une planète rocheuse dans la zone tempérée.",
+    "story": "Depuis des décennies, les astronomes scrutaient des étoiles lointaines sans savoir si notre plus proche voisine stellaire, Proxima du Centaure, abritait des planètes. Située à seulement 4,24 années-lumière, cette naine rouge discrète semblait difficile à sonder.\n\nLe 24 août 2016, l'équipe menée par Guillem Anglada-Escudé annonce dans la revue Nature la détection de Proxima Centauri b, grâce au spectrographe HARPS de l'Observatoire européen austral au Chili. D'une masse minimale d'environ 1,07 fois celle de la Terre, elle orbite en 11,2 jours dans la zone où l'eau liquide pourrait théoriquement exister en surface.\n\nMême si les éruptions de son étoile posent la question de la survie d'une atmosphère, Proxima b transforme la science-fiction en cible d'observation concrète pour les grands télescopes du XXIe siècle.",
+    "keyFacts": [
+      { "label": "Distance", "value": "4,24 années-lumière" },
+      { "label": "Publication", "value": "24 août 2016 (Nature)" },
+      { "label": "Période orbitale", "value": "11,2 jours terrestres" },
+      { "label": "Masse minimale", "value": "≈ 1,07 masse terrestre" },
+      { "label": "Instrument", "value": "HARPS (ESO, La Silla, Chili)" }
+    ],
+    "whoWhere": {
+      "people": ["Guillem Anglada-Escudé", "Équipe Pale Red Dot"],
+      "place": "Observatoire de La Silla, Chili",
+      "date": "24 août 2016"
+    },
+    "didYouKnow": "Sur Proxima b, une année ne dure que onze jours et la planète présente probablement toujours la même face à son étoile rougeoyante.",
+    "legacy": "Pour les bâtisseurs de 2046, Proxima b est la première destination envisagée pour les futures sondes interstellaires propulsées par laser.",
+    "impactScore": 7900,
+    "accentColor": "#7C3AED",
+    "sources": [
+      { "name": "ESO — Planet Found in Habitable Zone Around Nearest Star", "url": "https://www.eso.org/public/news/eso1629/" },
+      { "name": "Wikipedia — Proxima Centauri b", "url": "https://en.wikipedia.org/wiki/Proxima_Centauri_b" }
+    ],
+    "narration": "Levez les yeux vers notre plus proche voisine céleste. En août 2016, les chercheurs révèlent qu'à quatre années-lumière à peine, une planète rocheuse tourne autour de Proxima du Centaure, juste à la porte du Système solaire.",
+    "tags": ["exoplanète", "proxima", "astronomie", "eso"]
+  },
+  {
+    "id": "2016-pokemon-go",
+    "year": 2016,
+    "slot": 3,
+    "category": "culture",
+    "kind": "real",
+    "title": "Pokémon Go envoie le monde entier dehors",
+    "hook": "En juillet 2016, des millions de passants lèvent leur téléphone dans les parcs et les rues pour chasser des créatures virtuelles.",
+    "story": "Jusqu'à l'été 2016, la réalité augmentée restait cantonnée aux laboratoires et aux démonstrations industrielles. Le 6 juillet 2016, le studio Niantic lance Pokémon Go sur smartphone en s'appuyant sur la géolocalisation et les cartes du monde réel.\n\nEn quelques jours, des foules se rassemblent spontanément dans les parcs, les gares et devant les monuments pour capturer des créatures superposées au décor filmé par leur caméra. L'application franchit les 500 millions de téléchargements en deux mois et transforme l'espace public en terrain de jeu partagé.\n\nAu-delà du phénomène ludique, Pokémon Go démontre que le numérique peut faire sortir des millions de personnes de chez elles et poser les bases pratiques de la cartographie participative à l'échelle planétaire.",
+    "keyFacts": [
+      { "label": "Lancement", "value": "6 juillet 2016" },
+      { "label": "Développeur", "value": "Niantic (John Hanke)" },
+      { "label": "Téléchargements (60 jours)", "value": "Plus de 500 millions" },
+      { "label": "Technologie clé", "value": "GPS et réalité augmentée mobile" }
+    ],
+    "whoWhere": {
+      "people": ["John Hanke", "Satoshi Tajiri"],
+      "place": "Monde entier (lancé aux États-Unis, Australie, Nouvelle-Zélande)",
+      "date": "6 juillet 2016"
+    },
+    "didYouKnow": "Avant Pokémon Go, Niantic avait déjà cartographié des millions de monuments grâce à son premier jeu géolocalisé, Ingress, lancé en 2012.",
+    "legacy": "En 2046, l'expérience de 2016 est étudiée comme le premier grand test grandeur nature d'une ville augmentée vécue collectivement.",
+    "impactScore": 6200,
+    "accentColor": "#EAB308",
+    "sources": [
+      { "name": "Wikipedia — Pokémon Go", "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go" },
+      { "name": "Niantic — Pokémon Go", "url": "https://nianticlabs.com/products/pokemon-go" }
+    ],
+    "narration": "Souvenez-vous de l'été 2016 ! Pour la première fois, un jeu vidéo ne clouait plus les joueurs à leur canapé : il les faisait marcher ensemble dans les rues pour découvrir des créatures invisibles à l'œil nu.",
+    "tags": ["réalité-augmentée", "culture", "jeu-vidéo", "géolocalisation"]
+  }
+]

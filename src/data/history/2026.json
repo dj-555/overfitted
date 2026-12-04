@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2026-prompt-obscur-ndi",
+    "year": 2026,
+    "slot": 1,
+    "category": "tech",
+    "kind": "real",
+    "title": "Le Prompt Obscur : la 20e Nuit de l'Info",
+    "hook": "Dans la nuit du 3 au 4 décembre 2026, des milliers d'étudiants bâtissent un musée des réussites humaines sans serveur central.",
+    "story": "Pour sa 20e édition, du coucher au lever du soleil les 3 et 4 décembre 2026, la Nuit de l'Info plonge les équipes étudiantes dans un scénario singulier : un message saisi dans « le prompt d'une obscure IA » projette le visiteur vingt ans plus tard, en 2046.\n\nLe défi principal consiste à bâtir avant l'aube le Musée des réussites de l'Humanité (2006–2046). Pour que cette mémoire survive sans dépendre d'une infrastructure centralisée fragile, l'architecture s'appuie sur le stockage local du navigateur et sur des échanges pair à pair en WebRTC : zéro serveur central requis pour partager la visite.\n\nCet événement ancre la création de ce ChronoMusée lui-même, célébrant vingt ans d'ingéniosité collective, de logiciel libre et de coopération nocturne.",
+    "keyFacts": [
+      { "label": "Édition", "value": "20e Nuit de l'Info (3–4 décembre 2026)" },
+      { "label": "Sujet national", "value": "Le Prompt Obscur / Musée 2006–2046" },
+      { "label": "Architecture P2P", "value": "WebRTC pair à pair, 0 serveur central" },
+      { "label": "Persistance locale", "value": "IndexedDB dans le navigateur" }
+    ],
+    "whoWhere": {
+      "people": ["Étudiants, organisateurs et partenaires de la Nuit de l'Info"],
+      "place": "Campus de France et francophonie",
+      "date": "3–4 décembre 2026"
+    },
+    "didYouKnow": "Depuis sa première édition, la Nuit de l'Info réunit chaque premier jeudi de décembre des milliers de développeurs, designers et communicants le temps d'une seule nuit.",
+    "legacy": "En 2046, Le Prompt Obscur est l'acte de naissance même de ce musée : la preuve qu'une architecture pair à pair sobre peut préserver notre mémoire commune.",
+    "impactScore": 9500,
+    "accentColor": "#B48A3E",
+    "sources": [
+      { "name": "Nuit de l'Info — Site officiel", "url": "https://www.nuitdelinfo.com/" },
+      { "name": "Wikipedia — Nuit de l'info", "url": "https://fr.wikipedia.org/wiki/Nuit_de_l%27info" }
+    ],
+    "narration": "Vous voici à la source même de notre musée. Dans la nuit du 3 au 4 décembre 2026, pour la vingtième Nuit de l'Info, un prompt obscur nous a projetés vers 2046, reliés en pair à pair par WebRTC sans aucun serveur central.",
+    "tags": ["nuit-de-l-info", "webrtc", "p2p", "prompt-obscur", "2026"]
+  },
+  {
+    "id": "2026-artemis-ii",
+    "year": 2026,
+    "slot": 2,
+    "category": "space",
+    "kind": "real",
+    "title": "Artemis II : le retour des humains autour de la Lune",
+    "hook": "Plus d'un demi-siècle après Apollo 17, un équipage international survole la Lune à bord du vaisseau Orion.",
+    "story": "Depuis le retour d'Apollo 17 en décembre 1972, aucun être humain n'avait quitté l'orbite terrestre basse. Après le vol sans équipage Artemis I en 2022, le programme Artemis franchit son étape habitée décisive en avril 2026.\n\nLe 1er avril 2026, la fusée Space Launch System décolle du Centre spatial Kennedy avec quatre astronautes à bord de la capsule Orion : Reid Wiseman, Victor Glover, Christina Koch (NASA) et Jeremy Hansen (Agence spatiale canadienne). Pendant dix jours, l'équipage teste les systèmes de survie dans l'espace profond, contourne la Lune et revient amerrir dans le Pacifique le 11 avril 2026.\n\nCe vol valide l'architecture habitée cislunaire et ouvre la voie aux futures missions vers le pôle sud lunaire.",
+    "keyFacts": [
+      { "label": "Lancement", "value": "1er avril 2026 (Kennedy Space Center)" },
+      { "label": "Retour sur Terre", "value": "11 avril 2026 (océan Pacifique)" },
+      { "label": "Équipage", "value": "R. Wiseman, V. Glover, C. Koch, J. Hansen" },
+      { "label": "Durée de mission", "value": "10 jours (survol lunaire)" }
+    ],
+    "whoWhere": {
+      "people": ["Reid Wiseman", "Victor Glover", "Christina Koch", "Jeremy Hansen"],
+      "place": "Centre spatial Kennedy / Espace cislunaire",
+      "date": "1er – 11 avril 2026"
+    },
+    "didYouKnow": "Avec Artemis II, Christina Koch et Victor Glover deviennent respectivement la première femme et la première personne noire à voyager au-delà de l'orbite terrestre basse vers la Lune.",
+    "legacy": "En 2046, le survol d'avril 2026 est salué comme le trait d'union entre les pionniers d'Apollo et les équipages permanents du pôle sud lunaire.",
+    "impactScore": 9100,
+    "accentColor": "#1E40AF",
+    "sources": [
+      { "name": "NASA — Artemis II", "url": "https://www.nasa.gov/mission/artemis-ii/" },
+      { "name": "Wikipedia — Artemis II", "url": "https://en.wikipedia.org/wiki/Artemis_II" }
+    ],
+    "narration": "Avril 2026 : pour la première fois depuis 1972, des regards humains contemplent la face cachée de la Lune en direct. Quatre astronautes à bord d'Orion rouvrent la route de l'espace profond.",
+    "tags": ["artemis", "lune", "nasa", "orion", "vol-habité"]
+  },
+  {
+    "id": "2026-fifa-world-cup",
+    "year": 2026,
+    "slot": 3,
+    "category": "culture",
+    "kind": "real",
+    "title": "Coupe du monde 2026 : trois pays, 48 équipes",
+    "hook": "Pour la première fois, le tournoi mondial de football s'étend sur un continent entier, réunissant 48 nations dans 16 villes.",
+    "story": "Depuis 1998, la Coupe du monde masculine de football se jouait à 32 équipes dans un seul pays — à l'exception de l'édition 2002 co-organisée par la Corée du Sud et le Japon. L'édition 2026 change d'échelle géographique et sportive.\n\nDu 11 juin au 19 juillet 2026, le tournoi est accueilli conjointement par seize villes réparties dans trois pays d'Amérique du Nord : onze aux États-Unis, trois au Mexique et deux au Canada. Quarante-huit sélections nationales disputent 104 matchs, avec une phase à élimination directe élargie dès les seizièmes de finale.\n\nCe format continental pose aussi de nouveaux défis logistiques et climatiques autour des déplacements aériens et de la gestion de la chaleur estivale.",
+    "keyFacts": [
+      { "label": "Dates", "value": "11 juin – 19 juillet 2026" },
+      { "label": "Pays hôtes", "value": "États-Unis, Canada, Mexique" },
+      { "label": "Format", "value": "48 équipes et 104 matchs" },
+      { "label": "Villes hôtes", "value": "16 stades nord-américains" }
+    ],
+    "whoWhere": {
+      "people": ["48 sélections nationales", "FIFA"],
+      "place": "16 villes (États-Unis, Canada, Mexique)",
+      "date": "11 juin – 19 juillet 2026"
+    },
+    "didYouKnow": "Le stade Azteca de Mexico est devenu en 2026 le premier stade de l'histoire à accueillir des matchs de trois Coupes du monde masculines (1970, 1986 et 2026).",
+    "legacy": "En 2046, l'édition de 2026 illustre à la fois l'universalité culturelle du sport et la nécessité de repenser l'organisation des grands tournois à l'échelle continentale.",
+    "impactScore": 7100,
+    "accentColor": "#059669",
+    "sources": [
+      { "name": "FIFA — FIFA World Cup 26", "url": "https://www.fifa.com/fifaplus/en/tournaments/mens/worldcup/canadamexicousa2026" },
+      { "name": "Wikipedia — 2026 FIFA World Cup", "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup" }
+    ],
+    "narration": "Été 2026 : du Mexique au Canada en passant par les États-Unis, quarante-huit équipes et cent quatre matchs font vibrer un continent entier. Le sport reste l'un des rares langages partagés par toute la planète.",
+    "tags": ["football", "coupe-du-monde", "2026", "culture", "sport"]
+  }
+]

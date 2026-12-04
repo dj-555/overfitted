@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2024-paris-olympics",
+    "year": 2024,
+    "slot": 1,
+    "category": "culture",
+    "kind": "real",
+    "title": "Paris 2024 : des Jeux ouverts sur la Seine",
+    "hook": "Pour la première fois de l'histoire olympique, la cérémonie d'ouverture quitte le stade pour naviguer au cœur de la ville.",
+    "story": "Cent ans après les Jeux de 1924, Paris accueille les Jeux olympiques d'été du 26 juillet au 11 août 2024 avec un projet inédit : inscrire les épreuves dans les monuments de la capitale plutôt que de bâtir de grands stades permanents.\n\nLe 26 juillet 2024, malgré une pluie battante, les délégations défilent sur 85 bateaux le long de six kilomètres sur la Seine, du pont d'Austerlitz au Trocadéro. Les épreuves se déroulent au pied de la tour Eiffel, au Grand Palais ou à Versailles, et la parité stricte hommes-femmes est atteinte parmi les quelque 10 500 athlètes.\n\nParis 2024 marque un tournant pour les grands événements sportifs en privilégiant des sites existants ou temporaires et une réduction de l'empreinte carbone par rapport aux éditions précédentes.",
+    "keyFacts": [
+      { "label": "Dates", "value": "26 juillet – 11 août 2024" },
+      { "label": "Cérémonie d'ouverture", "value": "6 km sur la Seine (85 bateaux)" },
+      { "label": "Athlètes", "value": "Environ 10 500 (parité 50/50)" },
+      { "label": "Nations", "value": "206 délégations (dont réfugiés)" }
+    ],
+    "whoWhere": {
+      "people": ["Tony Estanguet", "Thomas Jolly", "Athlètes de 206 délégations"],
+      "place": "Paris et sites français",
+      "date": "26 juillet – 11 août 2024"
+    },
+    "didYouKnow": "La vasque olympique installée aux Tuileries s'élevait chaque soir dans le ciel sous un ballon captif et fonctionnait sans flamme fossile, grâce à un anneau de lumière LED et de brume d'eau.",
+    "legacy": "En 2046, Paris 2024 reste la référence des grands rassemblements culturels sobres, intégrés à la ville et ouverts à tous.",
+    "impactScore": 7400,
+    "accentColor": "#2563EB",
+    "sources": [
+      { "name": "Olympics — Paris 2024", "url": "https://olympics.com/en/olympic-games/paris-2024" },
+      { "name": "Wikipedia — 2024 Summer Olympics", "url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics" }
+    ],
+    "narration": "Juillet 2024 à Paris. Pour la première fois, le stade laisse place au fleuve : quatre-vingt-cinq bateaux descendent la Seine sous la pluie, ouvrant des Jeux pensés autour de la parité et des monuments existants.",
+    "tags": ["paris-2024", "jeux-olympiques", "culture", "sport"]
+  },
+  {
+    "id": "2024-europa-clipper",
+    "year": 2024,
+    "slot": 2,
+    "category": "space",
+    "kind": "real",
+    "title": "Europa Clipper part sonder un océan caché",
+    "hook": "La plus grande sonde planétaire jamais construite par la NASA s'élance vers Europe, la lune glacée de Jupiter.",
+    "story": "Sous sa croûte de glace épaisse de plusieurs kilomètres, Europe, l'une des lunes de Jupiter, abrite un vaste océan d'eau liquide salée réchauffé par les forces de marée. Pour savoir si cet environnement possède les ingrédients nécessaires à la vie, une mission dédiée était indispensable.\n\nLe 14 octobre 2024, la NASA lance Europa Clipper à bord d'une fusée Falcon Heavy depuis le centre spatial Kennedy. Dotée d'immenses panneaux solaires de plus de 30 mètres d'envergure pour capter la faible lumière à 780 millions de kilomètres du Soleil, la sonde embarque neuf instruments scientifiques.\n\nAttendue dans le système jovien en 2030, elle effectuera près de cinquante survols rapprochés d'Europe afin de mesurer l'épaisseur de sa glace et la chimie de son océan.",
+    "keyFacts": [
+      { "label": "Lancement", "value": "14 octobre 2024 (Falcon Heavy)" },
+      { "label": "Arrivée prévue", "value": "Avril 2030 (système de Jupiter)" },
+      { "label": "Envergure", "value": "30,5 mètres (panneaux déployés)" },
+      { "label": "Instruments", "value": "9 instruments scientifiques (radar, spectromètres)" }
+    ],
+    "whoWhere": {
+      "people": ["Robert Pappalardo", "Équipes NASA JPL & APL"],
+      "place": "Centre spatial Kennedy, Floride / vers Jupiter",
+      "date": "14 octobre 2024"
+    },
+    "didYouKnow": "L'océan souterrain d'Europe contiendrait environ deux fois plus d'eau liquide que tous les océans de la Terre réunis.",
+    "legacy": "En 2046, les données d'Europa Clipper et de sa consœur européenne JUICE guident les projets d'atterrisseurs et de cryobots sur les lunes glacées.",
+    "impactScore": 8100,
+    "accentColor": "#0369A1",
+    "sources": [
+      { "name": "NASA — Europa Clipper", "url": "https://science.nasa.gov/mission/europa-clipper/" },
+      { "name": "Wikipedia — Europa Clipper", "url": "https://en.wikipedia.org/wiki/Europa_Clipper" }
+    ],
+    "narration": "Octobre 2024, direction Jupiter. Europa Clipper déploie ses immenses ailes solaires pour aller sonder, sous la banquise d'Europe, un océan souterrain contenant deux fois plus d'eau que toute la Terre.",
+    "tags": ["europa-clipper", "jupiter", "astrobiologie", "nasa"]
+  },
+  {
+    "id": "2024-nobel-protein-design",
+    "year": 2024,
+    "slot": 3,
+    "category": "science",
+    "kind": "real",
+    "title": "Nobel de chimie : l'IA et la conception de protéines",
+    "hook": "L'Académie suédoise récompense à la fois la prédiction de la structure des protéines et la création de protéines inédites sur ordinateur.",
+    "story": "Comprendre les protéines existantes ne suffit pas toujours : pour créer de nouveaux vaccins, capteurs ou enzymes capables de décomposer des polluants, les biochimistes rêvaient de concevoir des protéines entièrement nouvelles sur mesure.\n\nLe 9 octobre 2024, le prix Nobel de chimie consacre cette double percée. Une moitié revient à David Baker, de l'université de Washington, pionnier de la conception computationnelle de protéines depuis son logiciel Rosetta, tandis que l'autre moitié récompense Demis Hassabis et John Jumper de Google DeepMind pour AlphaFold 2.\n\nCe Nobel entérine l'entrée de l'intelligence artificielle dans les sciences fondamentales, transformant la biologie structurale en une discipline d'ingénierie rapide et prédictive.",
+    "keyFacts": [
+      { "label": "Annonce", "value": "9 octobre 2024 (Stockholm)" },
+      { "label": "Lauréats", "value": "David Baker, Demis Hassabis, John Jumper" },
+      { "label": "Domaine", "value": "Conception et prédiction de protéines" },
+      { "label": "Outils cités", "value": "Rosetta / RFdiffusion et AlphaFold 2" }
+    ],
+    "whoWhere": {
+      "people": ["David Baker", "Demis Hassabis", "John Jumper"],
+      "place": "Stockholm, Suède / Seattle & Londres",
+      "date": "9 octobre 2024"
+    },
+    "didYouKnow": "En 2003, David Baker et son équipe avaient réussi à concevoir Top7, la toute première protéine artificielle dotée d'une structure jamais observée dans la nature.",
+    "legacy": "En 2046, la conception de protéines assistée par IA est un outil courant des laboratoires pour inventer des enzymes dépolluantes et des traitements ciblés.",
+    "impactScore": 8800,
+    "accentColor": "#059669",
+    "sources": [
+      { "name": "Nobel Prize — The Nobel Prize in Chemistry 2024", "url": "https://www.nobelprize.org/prizes/chemistry/2024/summary/" },
+      { "name": "Wikipedia — David Baker (biochemist)", "url": "https://en.wikipedia.org/wiki/David_Baker_(biochemist)" }
+    ],
+    "narration": "En octobre 2024, le Nobel de chimie salue un double exploit : non seulement nous savons lire la forme des protéines du vivant grâce à l'IA, mais nous savons désormais en dessiner de nouvelles sur ordinateur.",
+    "tags": ["nobel", "chimie", "protéines", "ia", "biologie"]
+  }
+]

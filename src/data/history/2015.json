@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2015-paris-agreement",
+    "year": 2015,
+    "slot": 1,
+    "category": "planet",
+    "kind": "real",
+    "title": "L'Accord de Paris unit 195 pays pour le climat",
+    "hook": "Comment la diplomatie climatique a-t-elle obtenu au Bourget le premier traité universel pour contenir le réchauffement ?",
+    "story": "Après l'échec du sommet de Copenhague en 2009, réunir tous les États du monde — pays industrialisés comme nations en développement — autour d'un objectif climatique commun paraissait presque hors de portée.\n\nLe 12 décembre 2015, à l'issue de la COP21 au Bourget, près de Paris, 195 parties et l'Union européenne adoptent l'Accord de Paris. Chaque pays s'engage à présenter des contributions nationales révisées à la hausse tous les cinq ans afin de maintenir le réchauffement climatique bien en dessous de 2 °C par rapport à l'ère préindustrielle, tout en poursuivant les efforts pour le limiter à 1,5 °C.\n\nEntré en vigueur dès novembre 2016, cet accord reste la boussole juridique et politique de la transition énergétique mondiale.",
+    "keyFacts": [
+      { "label": "Date d'adoption", "value": "12 décembre 2015 (COP21, Le Bourget)" },
+      { "label": "Signataires initiaux", "value": "195 parties + Union européenne" },
+      { "label": "Objectif thermique", "value": "Bien en dessous de 2 °C, viser 1,5 °C" },
+      { "label": "Mécanisme", "value": "Révision quinquennale des engagements" }
+    ],
+    "whoWhere": {
+      "people": ["Laurent Fabius", "Christiana Figueres", "Ban Ki-moon"],
+      "place": "Le Bourget (Paris), France",
+      "date": "12 décembre 2015"
+    },
+    "didYouKnow": "L'Accord de Paris est entré en vigueur en moins d'un an, le 4 novembre 2016, un délai exceptionnellement rapide pour un traité international de cette ampleur.",
+    "legacy": "Dans le monde décarboné vers lequel tend 2046, l'Accord de Paris fait figure de pacte fondateur ayant aligné la planète sur un objectif commun.",
+    "impactScore": 8600,
+    "accentColor": "#10B981",
+    "sources": [
+      { "name": "UNFCCC — The Paris Agreement", "url": "https://unfccc.int/process-and-meetings/the-paris-agreement" },
+      { "name": "Wikipedia — Accord de Paris sur le climat", "url": "https://fr.wikipedia.org/wiki/Accord_de_Paris_sur_le_climat" }
+    ],
+    "narration": "Le 12 décembre 2015, le marteau vert de la COP21 s'abat au Bourget sous une immense ovation. Pour la première fois, près de deux cents nations s'accordent sur une feuille de route commune pour limiter le réchauffement de notre planète.",
+    "tags": ["climat", "cop21", "paris", "diplomatie"]
+  },
+  {
+    "id": "2015-pluto-flyby",
+    "year": 2015,
+    "slot": 2,
+    "category": "space",
+    "kind": "real",
+    "title": "New Horizons dévoile le cœur de Pluton",
+    "hook": "Qu'a découvert la sonde la plus rapide jamais lancée vers le Système solaire externe en frôlant Pluton à 50 000 km/h ?",
+    "story": "Neuf ans et demi après son lancement en janvier 2006, alors que Pluton n'était encore qu'un point flou dans les meilleurs télescopes, la sonde américaine New Horizons achève un voyage de près de cinq milliards de kilomètres vers la ceinture de Kuiper.\n\nLe 14 juillet 2015, elle frôle la planète naine à environ 12 500 kilomètres de sa surface. Au lieu d'un monde mort et criblé de cratères, les images révèlent une gigantesque plaine glacée d'azote en forme de cœur — la région Tombaugh — bordée de montagnes de glace d'eau hautes de 3 500 mètres et coiffée d'une fine brume atmosphérique bleue.\n\nCe survol a complété la première reconnaissance de tous les grands mondes classiques du Système solaire et révélé que la géologie reste active même aux confins glacés.",
+    "keyFacts": [
+      { "label": "Date du survol", "value": "14 juillet 2015" },
+      { "label": "Distance minimale", "value": "Environ 12 500 km de Pluton" },
+      { "label": "Relief emblématique", "value": "Plaine Spoutnik (région Tombaugh)" },
+      { "label": "Distance parcourue", "value": "Près de 5 milliards de kilomètres" }
+    ],
+    "whoWhere": {
+      "people": ["Alan Stern", "Équipe NASA / Johns Hopkins APL"],
+      "place": "Système Pluton-Charon (ceinture de Kuiper)",
+      "date": "14 juillet 2015"
+    },
+    "didYouKnow": "En raison du faible débit radio à cinq milliards de kilomètres, il a fallu plus de quinze mois à New Horizons pour transmettre vers la Terre toutes les données récoltées lors du survol.",
+    "legacy": "En 2046, l'exploration des mondes glacés de la ceinture de Kuiper prolonge directement le regard posé par New Horizons sur le cœur glacé de Pluton.",
+    "impactScore": 7900,
+    "accentColor": "#60A5FA",
+    "sources": [
+      { "name": "NASA — New Horizons", "url": "https://science.nasa.gov/mission/new-horizons/" },
+      { "name": "Wikipedia — New Horizons", "url": "https://fr.wikipedia.org/wiki/New_Horizons" }
+    ],
+    "narration": "Quelle surprise le 14 juillet 2015 ! Pluton n'était pas un caillou figé : en la frôlant à cinquante mille kilomètres par heure, New Horizons nous a offert l'image d'un immense cœur de glace d'azote animé de lents glaciers.",
+    "tags": ["pluton", "new-horizons", "nasa", "kuiper"]
+  },
+  {
+    "id": "2015-ligo-detection",
+    "year": 2015,
+    "slot": 3,
+    "category": "science",
+    "kind": "real",
+    "title": "LIGO capte la première onde gravitationnelle",
+    "hook": "Comment deux interféromètres laser de 4 kilomètres ont-ils mesuré une vibration de l'espace-temps mille fois plus petite qu'un proton ?",
+    "story": "Un siècle plus tôt, en 1915–1916, Albert Einstein prédisait dans sa relativité générale que les masses accélérées font onduler la trame même de l'espace-temps. Mais ces ondes gravitationnelles étaient si infimes que beaucoup doutaient qu'on puisse jamais les détecter directement.\n\nLe 14 septembre 2015, les deux observatoires LIGO situés à Hanford (Washington) et Livingston (Louisiane) enregistrent simultanément le signal GW150914 : la fusion de deux trous noirs d'environ 36 et 29 masses solaires survenue à 1,3 milliard d'années-lumière. Annoncée le 11 février 2016, la mesure détecte une déformation inférieure au millième du diamètre d'un proton.\n\nRécompensée par le prix Nobel de physique 2017, cette prouesse ouvre l'astronomie gravitationnelle, donnant à l'humanité un nouveau sens pour écouter l'Univers.",
+    "keyFacts": [
+      { "label": "Détection du signal", "value": "14 septembre 2015 (GW150914)" },
+      { "label": "Annonce scientifique", "value": "11 février 2016" },
+      { "label": "Source cosmique", "value": "Fusion de 2 trous noirs à ~1,3 milliard d'al" },
+      { "label": "Longueur des bras laser", "value": "4 kilomètres (Hanford et Livingston)" }
+    ],
+    "whoWhere": {
+      "people": ["Rainer Weiss", "Kip Thorne", "Barry Barish", "Collaborations LIGO et Virgo"],
+      "place": "Hanford et Livingston, États-Unis",
+      "date": "14 septembre 2015"
+    },
+    "didYouKnow": "Pendant les 0,2 seconde finales de leur fusion, les deux trous noirs ont rayonné sous forme d'ondes gravitationnelles plus d'énergie que toutes les étoiles réunies de l'Univers observable au même instant.",
+    "legacy": "En 2046, l'écoute permanente des ondes gravitationnelles depuis la Terre et l'espace permet de cartographier l'Univers invisible né de cette première note de septembre 2015.",
+    "impactScore": 8900,
+    "accentColor": "#38BDF8",
+    "sources": [
+      { "name": "LIGO Caltech — First Detection", "url": "https://www.ligo.caltech.edu/page/press-release-gw150914" },
+      { "name": "NobelPrize.org — 2017 Physics Prize", "url": "https://www.nobelprize.org/prizes/physics/2017/summary/" }
+    ],
+    "narration": "Écoutez bien l'Univers vibrer ! Le 14 septembre 2015, les lasers de LIGO ont capté le léger frémissement laissé par deux trous noirs entrés en collision il y a plus d'un milliard d'années. Einstein avait raison depuis le début.",
+    "tags": ["physique", "ondes-gravitationnelles", "ligo", "relativité"]
+  }
+]

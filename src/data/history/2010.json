@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2010-synthetic-cell",
+    "year": 2010,
+    "slot": 1,
+    "category": "science",
+    "kind": "real",
+    "title": "Craig Venter crée la première cellule synthétique",
+    "hook": "Comment des chercheurs ont-ils écrit un génome entier sur ordinateur avant de l'implanter dans une bactérie vivante ?",
+    "story": "Modifier un ou deux gènes dans un organisme existant était courant depuis les années 1970, mais personne n'avait jamais synthétisé chimiquement le chromosome complet d'une cellule autonome capable de se diviser.\n\nLe 20 mai 2010, l'équipe du J. Craig Venter Institute annonce dans la revue Science la création de Mycoplasma mycoides JCVI-syn1.0. À partir d'une séquence numérique, les chercheurs assemblent environ 1,08 million de paires de bases d'ADN et l'implantent dans une cellule receveuse vidée de son propre génome, qui se met à obéir au nouveau code et à se répliquer.\n\nCette étape fondatrice de la biologie de synthèse a ouvert la voie à la conception programmée de vaccins, de biocarburants et de micro-organismes capables de dépolluer les sols.",
+    "keyFacts": [
+      { "label": "Date de publication", "value": "20 mai 2010 (revue Science)" },
+      { "label": "Organisme", "value": "Mycoplasma mycoides JCVI-syn1.0" },
+      { "label": "Taille du génome", "value": "1,08 million de paires de bases" },
+      { "label": "Équipe", "value": "J. Craig Venter, Daniel Gibson, Hamilton Smith" }
+    ],
+    "whoWhere": {
+      "people": ["Craig Venter", "Daniel G. Gibson", "Hamilton O. Smith", "Clyde A. Hutchison III"],
+      "place": "Rockville (Maryland), États-Unis",
+      "date": "20 mai 2010"
+    },
+    "didYouKnow": "Les chercheurs ont encodé dans l'ADN de la bactérie des « filigranes » contenant les noms des 46 auteurs, une adresse web et trois citations célèbres, dont une de Richard Feynman.",
+    "legacy": "En 2046, la biologie programmable qui produit des enzymes dépolluantes ou des thérapies ciblées s'appuie sur ce premier génome écrit de main humaine.",
+    "impactScore": 7800,
+    "accentColor": "#38BDF8",
+    "sources": [
+      { "name": "Wikipedia — Mycoplasma laboratorium", "url": "https://en.wikipedia.org/wiki/Mycoplasma_laboratorium" },
+      { "name": "JCVI — First Self-Replicating Synthetic Bacterial Cell", "url": "https://www.jcvi.org/research/first-self-replicating-synthetic-bacterial-cell" }
+    ],
+    "narration": "Imaginez écrire le code source d'un être vivant sur un ordinateur ! En mai 2010, l'équipe de Craig Venter a assemblé plus d'un million de lettres d'ADN et donné naissance à la première bactérie pilotée par un génome synthétique.",
+    "tags": ["biologie-synthétique", "adn", "génome", "venter"]
+  },
+  {
+    "id": "2010-instagram",
+    "year": 2010,
+    "slot": 2,
+    "category": "culture",
+    "kind": "real",
+    "title": "Instagram naît et change notre regard",
+    "hook": "Comment une simple application de filtres photo carrés a-t-elle remodelé la culture visuelle mondiale ?",
+    "story": "En 2010, les appareils photo intégrés aux smartphones produisent encore des clichés souvent ternes et flous, tandis que les réseaux sociaux restent centrés sur le texte. Kevin Systrom et Mike Krieger décident de réduire leur projet initial Burbn à une seule fonction : partager des photos instantanées embellies par des filtres.\n\nLancé le 6 octobre 2010 uniquement sur iPhone, Instagram attire 25 000 utilisateurs dès le premier jour et atteint le million d'inscrits en deux mois. Ses filtres nostalgiques et son format carré inspiré du Polaroid transforment chaque smartphone en laboratoire photo de poche.\n\nEn quelques années, Instagram redéfinit la photographie amateur, le journalisme visuel, la mode et l'architecture des lieux publics, inaugurant une culture où l'image précède souvent le récit.",
+    "keyFacts": [
+      { "label": "Date de lancement", "value": "6 octobre 2010 (sur iOS)" },
+      { "label": "Inscrits le jour 1", "value": "25 000 utilisateurs" },
+      { "label": "Seuil du million", "value": "Décembre 2010 (2 mois)" },
+      { "label": "Fondateurs", "value": "Kevin Systrom et Mike Krieger" }
+    ],
+    "whoWhere": {
+      "people": ["Kevin Systrom", "Mike Krieger"],
+      "place": "San Francisco, États-Unis",
+      "date": "6 octobre 2010"
+    },
+    "didYouKnow": "La toute première photo publiée sur Instagram par Kevin Systrom le 16 juillet 2010 (en phase de test) montrait un chien errant devant un stand de tacos au Mexique.",
+    "legacy": "Dans les archives visuelles de 2046, Instagram marque le moment où l'humanité a commencé à documenter chaque instant de son quotidien en images filtrées.",
+    "impactScore": 6200,
+    "accentColor": "#F472B6",
+    "sources": [
+      { "name": "Wikipedia — Instagram", "url": "https://fr.wikipedia.org/wiki/Instagram" },
+      { "name": "Wikipedia EN — Instagram", "url": "https://en.wikipedia.org/wiki/Instagram" }
+    ],
+    "narration": "Le 6 octobre 2010, une petite application de partage de photos carrées apparaît sur iPhone : vingt-cinq mille personnes s'y inscrivent le jour même. Instagram venait de transformer notre regard quotidien en album mondial.",
+    "tags": ["photographie", "réseaux-sociaux", "culture-visuelle", "mobile"]
+  },
+  {
+    "id": "2010-chile-miners",
+    "year": 2010,
+    "slot": 3,
+    "category": "society",
+    "kind": "real",
+    "title": "Les 33 mineurs chiliens remontent à la surface",
+    "hook": "Comment 33 hommes piégés à 700 mètres sous le désert d'Atacama ont-ils survécu 69 jours avant un sauvetage suivi par la planète ?",
+    "story": "Le 5 août 2010, un effondrement massif bloque 33 mineurs dans la mine de cuivre et d'or de San José, près de Copiapó au Chili. Sans nouvelles pendant dix-sept jours, les familles et sauveteurs craignent le pire. Le 22 août, une sonde perce enfin un refuge à près de 700 mètres de profondeur et remonte un message : « Estamos bien en el refugio los 33 ».\n\nPendant deux mois, une coopération internationale réunit ingénieurs chiliens, foreurs spécialisés et experts de la NASA pour maintenir les mineurs en vie par des conduits étroits et forer un puits d'évacuation. Les 12 et 13 octobre 2010, la capsule métallique Fénix 2 remonte les 33 hommes un par un sous les yeux de centaines de millions de téléspectateurs.\n\nCe sauvetage hors norme est devenu un modèle mondial de gestion de crise, de solidarité humaine et d'ingénierie de secours en milieu extrême.",
+    "keyFacts": [
+      { "label": "Effondrement", "value": "5 août 2010 (Mine San José)" },
+      { "label": "Durée sous terre", "value": "69 jours" },
+      { "label": "Profondeur du refuge", "value": "Environ 700 mètres" },
+      { "label": "Sauvetage final", "value": "12–13 octobre 2010 (capsule Fénix 2)" }
+    ],
+    "whoWhere": {
+      "people": ["Les 33 mineurs (Los 33)", "Laurence Golborne", "André Sougarret"],
+      "place": "Copiapó (désert d'Atacama), Chili",
+      "date": "13 octobre 2010"
+    },
+    "didYouKnow": "Le forage de secours a mobilisé trois foreuses différentes en parallèle, et la NASA a conseillé les équipes sur la nutrition, l'hygiène du sommeil et la psychologie en confinement.",
+    "legacy": "Pour les explorateurs spatiaux et souterrains de 2046, l'épopée des 33 mineurs reste une référence en survie collective et ingénierie de sauvetage.",
+    "impactScore": 6600,
+    "accentColor": "#F59E0B",
+    "sources": [
+      { "name": "Wikipedia — Accident minier de Copiapó", "url": "https://fr.wikipedia.org/wiki/Accident_minier_de_Copiap%C3%B3" },
+      { "name": "Wikipedia EN — 2010 Copiapó mining accident", "url": "https://en.wikipedia.org/wiki/2010_Copiap%C3%B3_mining_accident" }
+    ],
+    "narration": "Soixante-neuf jours à sept cents mètres sous le désert d'Atacama ! En octobre 2010, le monde entier a retenu son souffle en voyant la capsule Fénix 2 remonter les trente-trois mineurs chiliens, tous vivants.",
+    "tags": ["chili", "sauvetage", "solidarité", "ingénierie"]
+  }
+]

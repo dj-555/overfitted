@@ -1,0 +1,95 @@
+[
+  {
+    "id": "2013-crispr-human-cells",
+    "year": 2013,
+    "slot": 1,
+    "category": "health",
+    "kind": "real",
+    "title": "CRISPR édite pour la première fois des cellules humaines",
+    "hook": "Comment un mécanisme de défense bactérien a-t-il été adapté en ciseaux moléculaires pour réécrire l'ADN humain ?",
+    "story": "En juin 2012, Jennifer Doudna et Emmanuelle Charpentier avaient montré qu'on pouvait programmer la protéine bactérienne Cas9 pour couper n'importe quel ADN en tube à essai. Mais restait à prouver que cet outil fonctionnerait dans le noyau complexe des cellules de mammifères.\n\nEn janvier 2013, deux équipes américaines — celle de Feng Zhang au Broad Institute (MIT/Harvard) et celle de George Church à Harvard — publient simultanément dans la revue Science la première édition génomique réussie par CRISPR-Cas9 dans des cellules humaines vivantes.\n\nSimple, rapide et peu coûteux, CRISPR est aussitôt adopté par des milliers de laboratoires dans le monde, ouvrant la voie aux premières thérapies géniques curatives contre la drépanocytose et certaines maladies héréditaires.",
+    "keyFacts": [
+      { "label": "Publications clés", "value": "Janvier 2013 (revue Science)" },
+      { "label": "Équipes pionnières", "value": "Feng Zhang (Broad) et George Church (Harvard)" },
+      { "label": "Cible", "value": "ADN de cellules humaines et murines" },
+      { "label": "Outil", "value": "Ciseaux moléculaires CRISPR-Cas9" }
+    ],
+    "whoWhere": {
+      "people": ["Feng Zhang", "George Church", "Jennifer Doudna", "Emmanuelle Charpentier"],
+      "place": "Cambridge (Massachusetts), États-Unis",
+      "date": "Janvier 2013"
+    },
+    "didYouKnow": "L'acronyme CRISPR désigne de courtes séquences répétées d'ADN que les bactéries utilisent naturellement comme mémoire immunitaire contre les virus.",
+    "legacy": "En 2046, la médecine génique personnalisée qui corrige les maladies rares à la racine repose sur cette percée décisive de janvier 2013.",
+    "impactScore": 8700,
+    "accentColor": "#34D399",
+    "sources": [
+      { "name": "Wikipedia — CRISPR gene editing", "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing" },
+      { "name": "PubMed — Multiplex Genome Engineering Using CRISPR/Cas Systems", "url": "https://pubmed.ncbi.nlm.nih.gov/23287718/" }
+    ],
+    "narration": "Imaginez un traitement de texte capable de corriger une faute de frappe dans notre propre ADN. En janvier 2013, des chercheurs montrent que les ciseaux moléculaires CRISPR fonctionnent à l'intérieur même des cellules humaines.",
+    "tags": ["crispr", "génétique", "médecine", "biotechnologie"]
+  },
+  {
+    "id": "2013-voyager-interstellar",
+    "year": 2013,
+    "slot": 2,
+    "category": "space",
+    "kind": "real",
+    "title": "Voyager 1 entre dans l'espace interstellaire",
+    "hook": "Comment une sonde lancée en 1977 est-elle devenue le premier objet humain à quitter la bulle protectrice du Soleil ?",
+    "story": "Lancée en septembre 1977 pour explorer Jupiter et Saturne, Voyager 1 a poursuivi sa course vers les confins du Système solaire pendant plus de trois décennies. Mais comment savoir exactement quand elle franchirait l'héliopause, la frontière entre le vent solaire et le milieu interstellaire ?\n\nLe 12 septembre 2013, la NASA annonce officiellement que les données de densité de plasma recueillies par la sonde prouvent qu'elle a quitté l'héliosphère dès le 25 août 2012, à environ 121 unités astronomiques du Soleil (plus de 18 milliards de kilomètres). Voyager 1 flotte désormais dans l'espace entre les étoiles.\n\nToujours alimentée par ses générateurs au plutonium, la sonde continue d'envoyer vers la Terre des mesures inédites de l'environnement interstellaire, portant avec elle le célèbre Disque d'Or.",
+    "keyFacts": [
+      { "label": "Annonce officielle NASA", "value": "12 septembre 2013" },
+      { "label": "Franchissement estimé", "value": "25 août 2012 (héliopause)" },
+      { "label": "Distance au Soleil", "value": "Environ 121 UA (~18 milliards km)" },
+      { "label": "Date de lancement", "value": "5 septembre 1977" }
+    ],
+    "whoWhere": {
+      "people": ["Edward Stone", "Don Gurnett", "Équipe NASA / JPL Voyager"],
+      "place": "Espace interstellaire (au-delà de l'héliopause)",
+      "date": "12 septembre 2013"
+    },
+    "didYouKnow": "En 2013, un signal radio envoyé par Voyager 1 à la vitesse de la lumière mettait déjà plus de 17 heures pour atteindre la Terre.",
+    "legacy": "Pour l'humanité de 2046 qui prépare ses premières sondes rapides vers Alpha du Centaure, Voyager 1 reste l'éclaireuse silencieuse de l'espace interstellaire.",
+    "impactScore": 8100,
+    "accentColor": "#60A5FA",
+    "sources": [
+      { "name": "NASA — Voyager Interstellar Mission", "url": "https://science.nasa.gov/mission/voyager/" },
+      { "name": "Wikipedia — Voyager 1", "url": "https://fr.wikipedia.org/wiki/Voyager_1" }
+    ],
+    "narration": "Écoutez ce silence cosmique : en septembre 2013, la NASA confirme que Voyager 1, partie en 1977, a quitté la bulle magnétique de notre Soleil. Pour la première fois, un messager fabriqué par nos mains voyage entre les étoiles.",
+    "tags": ["voyager", "espace-interstellaire", "nasa", "sonde"]
+  },
+  {
+    "id": "2013-snowden",
+    "year": 2013,
+    "slot": 3,
+    "category": "society",
+    "kind": "real",
+    "title": "Edward Snowden révèle la surveillance de masse",
+    "hook": "Comment les documents d'un ancien consultant du renseignement ont-ils dévoilé l'écoute mondiale des communications numériques ?",
+    "story": "En 2013, la majorité des citoyens ignorent encore l'ampleur des collectes de données opérées par les agences de renseignement sur les câbles sous-marins et les serveurs des géants du web. Les garanties constitutionnelles semblaient protéger la vie privée numérique.\n\nEn juin 2013, les journaux The Guardian et The Washington Post publient une série d'enquêtes fondées sur des milliers de documents classifiés transmis par Edward Snowden, ancien contractuel de la NSA. Ces révélations exposent des programmes de surveillance globale tels que PRISM et XKeyscore, capables de capter métadonnées téléphoniques et flux Internet à l'échelle planétaire.\n\nLe choc mondial provoque une généralisation rapide du chiffrement HTTPS sur le web, des réformes législatives et une prise de conscience durable de l'enjeu démocratique de la vie privée.",
+    "keyFacts": [
+      { "label": "Premières révélations", "value": "5–6 juin 2013" },
+      { "label": "Journaux impliqués", "value": "The Guardian et The Washington Post" },
+      { "label": "Programmes révélés", "value": "PRISM, XKeyscore, Upstream" },
+      { "label": "Lanceur d'alerte", "value": "Edward Snowden (ex-consultant NSA)" }
+    ],
+    "whoWhere": {
+      "people": ["Edward Snowden", "Glenn Greenwald", "Laura Poitras", "Barton Gellman"],
+      "place": "Hong Kong / Londres / Washington",
+      "date": "Juin 2013"
+    },
+    "didYouKnow": "Les enquêtes de 2013 sur la surveillance de masse ont valu au Guardian US et au Washington Post le prix Pulitzer du service public en 2014.",
+    "legacy": "En 2046, le chiffrement de bout en bout et la souveraineté sur nos données personnelles s'appuient directement sur l'électrochoc provoqué par ces révélations.",
+    "impactScore": 7600,
+    "accentColor": "#F59E0B",
+    "sources": [
+      { "name": "Wikipedia — Edward Snowden", "url": "https://fr.wikipedia.org/wiki/Edward_Snowden" },
+      { "name": "Wikipedia EN — Global surveillance disclosures", "url": "https://en.wikipedia.org/wiki/2013_global_surveillance_disclosures" }
+    ],
+    "narration": "Juin 2013 : un jeune informaticien révèle au grand jour l'existence d'une surveillance numérique planétaire. Grâce à cet électrochoc, le chiffrement est devenu la norme pour protéger nos échanges quotidiens.",
+    "tags": ["vie-privée", "surveillance", "chiffrement", "société"]
+  }
+]
