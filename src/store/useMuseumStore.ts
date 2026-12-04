@@ -390,7 +390,10 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
 
     // If inside the 3D Museum (and not VIP-locked), project MCU/DC 3D Hologram + auto-speak narrator voice!
     if (isWalkable3D && ex && !(ex.vipLocked && !unlocked2046)) {
-      const hist = getHistoryEventById(ex.id) ?? getHistoryEventsForYear(ex.year)[0];
+      const hist =
+        ex.wing === 'main'
+          ? (getHistoryEventById(ex.id) ?? getHistoryEventsForYear(ex.year)[0])
+          : getHistoryEventById(ex.id);
       const leadImg = activeKnowledge?.media?.[0];
       const holo: HologramProjectionData = {
         id: ex.id,

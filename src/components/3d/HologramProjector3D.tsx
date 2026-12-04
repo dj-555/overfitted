@@ -19,11 +19,10 @@ import { MuseumSafeImage } from '@/components/ui/museum-safe-image';
 import { ProfessorAvatar } from '@/components/ui/professor-avatar';
 
 /**
- * High-Contrast Curatorial 3D Hologram Projector inside the Sunlit Museum Gallery.
- * - Keeps all volumetric cones, emitter rings, and particles strictly BELOW or AROUND
- *   the screen so nothing ever washes out or obscures the artwork or typography.
- * - Combines a 3D Brushed-Gold & Sapphire physical frame in WebGL with a razor-sharp
- *   retina projection display immune to browser canvas auto-dark inversion.
+ * Editorial Luxury Museum 3D Projection Stand inside the Sunlit Gallery.
+ * - Brushed-gold & marble plinth with subtle emitter rings strictly below the frame.
+ * - Pure modern Carrara-alabaster & espresso curatorial placard (zero generic pill-badge clutter,
+ *   full-bleed passe-partout artwork, crisp hairline rules, and Prof. Chronos live narration).
  */
 export function HologramProjector3D() {
   const activeHologram = useMuseumStore((s) => s.activeHologram);
@@ -59,9 +58,8 @@ export function HologramProjector3D() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeHologram, activeModal, selectedWallMedia, projectHologram]);
 
-  // Perimeter-only dust particles (radius 2.85 -> 3.45) so zero particles cross the screen text
   const particleGeo = useMemo(() => {
-    const count = 72;
+    const count = 64;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       const a = (i / count) * Math.PI * 2 + (i % 5) * 0.13;
@@ -77,24 +75,24 @@ export function HologramProjector3D() {
 
   useFrame(({ clock, camera }) => {
     const t = clock.getElapsedTime();
-    if (ring1Ref.current) ring1Ref.current.rotation.z = t * 0.85;
-    if (ring2Ref.current) ring2Ref.current.rotation.z = -t * 1.25;
+    if (ring1Ref.current) ring1Ref.current.rotation.z = t * 0.8;
+    if (ring2Ref.current) ring2Ref.current.rotation.z = -t * 1.15;
     if (ring3Ref.current) {
-      ring3Ref.current.rotation.z = t * 0.65;
-      ring3Ref.current.position.y = 0.72 + Math.sin(t * 2.2) * 0.08;
+      ring3Ref.current.rotation.z = t * 0.6;
+      ring3Ref.current.position.y = 0.72 + Math.sin(t * 2.1) * 0.07;
     }
     if (beamRef.current) {
-      const pulse = speaking ? 0.3 + Math.sin(t * 12) * 0.06 : 0.2;
+      const pulse = speaking ? 0.24 + Math.sin(t * 10) * 0.05 : 0.16;
       (beamRef.current.material as THREE.MeshBasicMaterial).opacity = pulse;
     }
     if (particlesRef.current) {
       particlesRef.current.position.y = Math.sin(t * 1.4) * 0.08;
     }
     if (screenGroupRef.current) {
-      screenGroupRef.current.position.y = 2.55 + Math.sin(t * 1.8) * 0.035;
+      screenGroupRef.current.position.y = 2.55 + Math.sin(t * 1.8) * 0.03;
       const dx = camera.position.x - screenGroupRef.current.position.x;
       const dz = camera.position.z - screenGroupRef.current.position.z;
-      screenGroupRef.current.rotation.y = Math.atan2(dx, dz) * 0.35;
+      screenGroupRef.current.rotation.y = Math.atan2(dx, dz) * 0.32;
     }
   });
 
@@ -105,207 +103,170 @@ export function HologramProjector3D() {
 
   return (
     <group position={[0, 0, -4.2]}>
-      {/* Brushed-Gold & Obsidian Museum Floor Emitter Plinth */}
+      {/* Brushed-Gold & Travertine Museum Emitter Plinth */}
       <mesh position={[0, 0.05, 0]} receiveShadow>
         <cylinderGeometry args={[1.55, 1.78, 0.1, 48]} />
         <meshStandardMaterial color="#1c1917" metalness={0.85} roughness={0.24} />
       </mesh>
       <mesh position={[0, 0.105, 0]}>
         <cylinderGeometry args={[1.36, 1.44, 0.025, 48]} />
-        <meshStandardMaterial color="#d4af37" metalness={0.92} roughness={0.18} />
+        <meshStandardMaterial color="#c59b45" metalness={0.92} roughness={0.18} />
       </mesh>
       <mesh position={[0, 0.12, 0]}>
         <cylinderGeometry args={[0.92, 1.0, 0.03, 48]} />
-        <meshStandardMaterial
-          color="#38bdf8"
-          emissive="#38bdf8"
-          emissiveIntensity={1.5}
-        />
+        <meshStandardMaterial color="#fbbf24" emissive="#d97706" emissiveIntensity={1.1} />
       </mesh>
 
-      {/* Spinning Floor Hologram Telemetry Rings */}
+      {/* Spinning Floor Telemetry Rings */}
       <mesh ref={ring1Ref} position={[0, 0.14, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.12, 1.22, 6]} />
-        <meshBasicMaterial
-          color="#38bdf8"
-          transparent
-          opacity={0.85}
-          depthWrite={false}
-        />
+        <ringGeometry args={[1.12, 1.2, 6]} />
+        <meshBasicMaterial color="#c59b45" transparent opacity={0.8} depthWrite={false} />
       </mesh>
       <mesh ref={ring2Ref} position={[0, 0.155, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.3, 1.37, 48]} />
+        <ringGeometry args={[1.3, 1.36, 48]} />
+        <meshBasicMaterial color="#fbbf24" transparent opacity={0.75} depthWrite={false} />
+      </mesh>
+      <mesh ref={ring3Ref} position={[0, 0.72, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[1.45, 1.49, 64]} />
+        <meshBasicMaterial color="#c59b45" transparent opacity={0.45} depthWrite={false} />
+      </mesh>
+
+      {/* Subtle Warm Gold Light Cone Strictly Below the Frame */}
+      <mesh ref={beamRef} position={[0, 0.72, 0]} rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[2.2, 1.2, 48, 1, true]} />
         <meshBasicMaterial
           color="#fbbf24"
           transparent
-          opacity={0.85}
-          depthWrite={false}
-        />
-      </mesh>
-
-      {/* Low Emitter Ring (strictly below y = 0.85 so it never overlaps the display) */}
-      <mesh ref={ring3Ref} position={[0, 0.72, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.45, 1.5, 64]} />
-        <meshBasicMaterial
-          color="#38bdf8"
-          transparent
-          opacity={0.55}
-          depthWrite={false}
-        />
-      </mesh>
-
-      {/* Volumetric Emitter Cone Strictly Underneath Screen (y = 0.12 -> y = 1.32) */}
-      <mesh ref={beamRef} position={[0, 0.72, 0]} rotation={[Math.PI, 0, 0]}>
-        <coneGeometry args={[2.25, 1.2, 48, 1, true]} />
-        <meshBasicMaterial
-          color="#38bdf8"
-          transparent
-          opacity={0.22}
+          opacity={0.16}
           side={THREE.DoubleSide}
           depthWrite={false}
         />
       </mesh>
 
-      {/* Perimeter Hologram Sparkles */}
+      {/* Perimeter Gold Dust Sparkles */}
       <points ref={particlesRef} geometry={particleGeo}>
-        <pointsMaterial
-          size={0.055}
-          color="#fbbf24"
-          transparent
-          opacity={0.85}
-          depthWrite={false}
-        />
+        <pointsMaterial size={0.05} color="#fbbf24" transparent opacity={0.8} depthWrite={false} />
       </points>
 
-      {/* Floating 3D Architectural Frame + Ultra-Crisp Retina Projection Card */}
+      {/* Floating 3D Architectural Brushed-Gold Frame + Luxury Museum Placard */}
       <group ref={screenGroupRef} position={[0, 2.55, 0]}>
-        {/* Physical 3D Brushed-Gold Outer Frame */}
         <mesh position={[0, 0, -0.05]} castShadow>
-          <boxGeometry args={[5.35, 3.12, 0.08]} />
+          <boxGeometry args={[5.42, 3.16, 0.08]} />
           <meshStandardMaterial color="#c59b45" metalness={0.86} roughness={0.22} />
         </mesh>
-        {/* Deep Obsidian-Sapphire 3D Backing */}
         <mesh position={[0, 0, -0.005]}>
-          <planeGeometry args={[5.18, 2.96]} />
-          <meshBasicMaterial color="#07111f" />
-        </mesh>
-        {/* Subtle Cyan-Gold Halo Rim Behind Frame */}
-        <mesh position={[0, 0, -0.1]}>
-          <planeGeometry args={[5.62, 3.38]} />
-          <meshBasicMaterial
-            color="#38bdf8"
-            transparent
-            opacity={0.22}
-            depthWrite={false}
-          />
+          <planeGeometry args={[5.24, 3.0]} />
+          <meshBasicMaterial color="#f6f0e4" />
         </mesh>
 
         {!isOverlayBlocked && (
           <Html center position={[0, 0, 0.06]} zIndexRange={[28, 0]}>
-            <div className="pointer-events-auto relative w-[min(92vw,740px)] overflow-hidden rounded-2xl border-2 border-[#d4af37]/80 bg-gradient-to-br from-[#07111f]/[0.98] via-[#0b192e]/[0.98] to-[#161219]/[0.98] p-4 text-white shadow-[0_28px_90px_rgba(0,0,0,0.75),0_0_48px_rgba(56,189,248,0.35)] sm:p-5">
-              {/* Corner Holographic Museum Brackets */}
-              <span className="pointer-events-none absolute left-2 top-2 h-4 w-4 border-l-2 border-t-2 border-cyan-300/80" />
-              <span className="pointer-events-none absolute right-2 top-2 h-4 w-4 border-r-2 border-t-2 border-cyan-300/80" />
-              <span className="pointer-events-none absolute bottom-2 left-2 h-4 w-4 border-b-2 border-l-2 border-amber-300/80" />
-              <span className="pointer-events-none absolute bottom-2 right-2 h-4 w-4 border-b-2 border-r-2 border-amber-300/80" />
+            <div
+              className="pointer-events-auto relative w-[min(92vw,760px)] overflow-hidden rounded-[22px] border border-[#b48a3e]/80 bg-gradient-to-br from-[#fdfbf7] via-[#f7f1e5] to-[#ede3d2] p-5 text-[#191410] shadow-[0_30px_90px_rgba(18,12,8,0.42),0_0_0_1px_rgba(180,138,62,0.22)] sm:p-6"
+              style={{ fontFamily: 'var(--font-poppins)' }}
+            >
+              {/* Subtle Architectural Inner Hairline Frame */}
+              <div className="pointer-events-none absolute inset-2.5 rounded-[14px] border border-[#b48a3e]/25" />
 
-              {/* Top Curatorial Header Bar */}
-              <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <ProfessorAvatar size={34} />
-                  <span className="rounded-full border border-amber-300/50 bg-amber-400/20 px-2.5 py-0.5 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-amber-200">
-                    Cours 3D · {activeHologram.year}
-                  </span>
-                  <span className="rounded-full border border-cyan-300/40 bg-cyan-400/15 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold uppercase text-cyan-200">
-                    Réf : {activeHologram.sourceName}
-                  </span>
-                  {speaking && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-emerald-200">
-                      <span className="inline-flex h-2.5 items-end gap-0.5">
-                        <span className="animate-voice-bar h-2.5 w-0.5 bg-amber-300" />
-                        <span
-                          className="animate-voice-bar h-2 w-0.5 bg-amber-300"
-                          style={{ animationDelay: '0.15s' }}
-                        />
-                        <span
-                          className="animate-voice-bar h-2.5 w-0.5 bg-amber-300"
-                          style={{ animationDelay: '0.3s' }}
-                        />
-                      </span>
-                      Prof. Chronos enseigne en 3D
-                    </span>
-                  )}
+              {/* Editorial Typographic Header — Zero Clunky Pill Badges */}
+              <div className="relative flex items-center justify-between gap-4 border-b border-[#b48a3e]/30 pb-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <ProfessorAvatar size={38} />
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a621c]">
+                      <span>Archive {activeHologram.year}</span>
+                      <span className="text-[#c59b45]">•</span>
+                      <span className="truncate">{activeHologram.sourceName}</span>
+                      {speaking && (
+                        <>
+                          <span className="text-[#c59b45]">•</span>
+                          <span className="inline-flex items-center gap-1.5 text-[#7f1d1d]">
+                            <span className="inline-flex h-2.5 items-end gap-0.5">
+                              <span className="animate-voice-bar h-2.5 w-0.5 bg-[#991b1b]" />
+                              <span
+                                className="animate-voice-bar h-1.5 w-0.5 bg-[#991b1b]"
+                                style={{ animationDelay: '0.15s' }}
+                              />
+                              <span
+                                className="animate-voice-bar h-2.5 w-0.5 bg-[#991b1b]"
+                                style={{ animationDelay: '0.3s' }}
+                              />
+                            </span>
+                            Prof. Chronos en direct
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => projectHologram(null)}
-                  aria-label="Fermer la projection"
-                  className="rounded-full border border-white/20 bg-white/10 p-1.5 text-slate-200 transition hover:bg-white/25 hover:text-white"
+                  aria-label="Fermer la fiche"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#b48a3e]/40 bg-[#1c1613]/5 text-[#1c1613] transition hover:bg-[#1c1613] hover:text-[#fdfbf7]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              {/* Main 2-Column Content: Framed Artwork Left + Crisp Story Right */}
-              <div className="mt-3.5 grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
-                <div className="relative overflow-hidden rounded-xl border-2 border-[#c8a24d]/65 bg-[#040914] p-1.5 shadow-inner sm:col-span-5">
-                  <div className="flex h-44 w-full items-center justify-center overflow-hidden rounded-lg bg-[#090f1d] sm:h-52">
-                    <MuseumSafeImage
-                      src={activeHologram.imageUrl}
-                      alt={activeHologram.title}
-                      year={activeHologram.year}
-                      sourceName={activeHologram.sourceName}
-                      className="max-h-full max-w-full object-contain"
-                    />
+              {/* Main 12-Column Editorial Layout: Full-Bleed Passe-Partout Photo + Curatorial Text */}
+              <div className="relative mt-4 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-12">
+                {/* Left: Clean Museum Passe-Partout Frame with Zero Black Letterbox Bars */}
+                <div className="sm:col-span-5">
+                  <div className="h-full rounded-2xl border border-[#b48a3e]/55 bg-[#e8dfd0] p-2 shadow-inner">
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#191410] sm:h-full sm:min-h-[210px]">
+                      <MuseumSafeImage
+                        src={activeHologram.imageUrl}
+                        alt={activeHologram.title}
+                        year={activeHologram.year}
+                        sourceName={activeHologram.sourceName}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between space-y-2.5 sm:col-span-7">
+                {/* Right: Editorial Typography & Key Metrics */}
+                <div className="flex flex-col justify-between gap-3 sm:col-span-7">
                   <div>
-                    <h3 className="font-display text-lg font-bold leading-snug text-white sm:text-xl">
+                    <h3 className="font-display text-xl font-bold leading-tight tracking-tight text-[#191410] sm:text-[22px]">
                       {activeHologram.title}
                     </h3>
                     {activeHologram.subtitle && (
-                      <p className="mt-0.5 text-xs font-medium text-amber-300">
+                      <p className="mt-1 text-xs font-semibold text-[#85581a]">
                         {activeHologram.subtitle}
                       </p>
                     )}
+                    <p className="mt-2.5 line-clamp-4 text-[13px] leading-relaxed text-[#352b23]">
+                      {activeHologram.description}
+                    </p>
                   </div>
 
-                  <p className="line-clamp-4 text-xs leading-relaxed text-slate-100 sm:text-[13px]">
-                    {activeHologram.description}
-                  </p>
-
-                  {histEvent && histEvent.keyFacts.length > 0 && (
-                    <div className="grid grid-cols-2 gap-1.5 pt-1">
+                  {histEvent && histEvent.keyFacts.length > 0 ? (
+                    <div className="grid grid-cols-2 gap-2 border-t border-[#b48a3e]/25 pt-2.5">
                       {histEvent.keyFacts.slice(0, 4).map((kf) => (
-                        <div
-                          key={kf.label}
-                          className="rounded-lg border border-cyan-300/25 bg-white/[0.06] px-2.5 py-1"
-                        >
-                          <div className="text-[9px] uppercase tracking-wider text-cyan-300">
+                        <div key={kf.label} className="border-l-2 border-[#b48a3e]/60 pl-2.5">
+                          <div className="font-mono-tech text-[9px] font-bold uppercase tracking-wider text-[#8a621c]">
                             {kf.label}
                           </div>
-                          <div className="truncate font-mono-tech text-[11px] font-bold text-white">
-                            {kf.value}
-                          </div>
+                          <div className="truncate text-xs font-bold text-[#191410]">{kf.value}</div>
                         </div>
                       ))}
                     </div>
-                  )}
-
-                  {activeKnowledge?.aiSynthesis && !histEvent && (
-                    <div className="rounded-lg border-l-2 border-amber-300 bg-white/[0.06] px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-100">
-                      <strong className="text-amber-300">Voix du Conservateur : </strong>
-                      <span className="line-clamp-2">{activeKnowledge.aiSynthesis}</span>
-                    </div>
+                  ) : (
+                    activeKnowledge?.aiSynthesis && (
+                      <div className="border-l-2 border-[#b48a3e] bg-[#ebe2d1]/70 px-3 py-2 text-[11px] leading-relaxed text-[#3a2e24]">
+                        <span className="font-bold text-[#7c5318]">Note du Conservateur — </span>
+                        <span className="line-clamp-2">{activeKnowledge.aiSynthesis}</span>
+                      </div>
+                    )
                   )}
                 </div>
               </div>
 
-              {/* Clean Single-Row Bottom Action Bar */}
-              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 text-xs">
+              {/* Clean Architectural Action Footer */}
+              <div className="relative mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#b48a3e]/30 pt-3.5 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
@@ -321,28 +282,28 @@ export function HologramProjector3D() {
                         });
                       }
                     }}
-                    className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-semibold transition ${
+                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 font-semibold transition ${
                       speaking
-                        ? 'bg-amber-400 text-slate-950 shadow-[0_0_20px_rgba(251,191,36,0.4)]'
-                        : 'border border-amber-300/50 bg-amber-400/20 text-amber-200 hover:bg-amber-400 hover:text-slate-950'
+                        ? 'bg-[#7f1d1d] text-white hover:bg-[#991b1b]'
+                        : 'bg-[#1c1613] text-[#fef3c7] hover:bg-[#2d241f]'
                     }`}
                   >
                     {speaking ? (
                       <Square className="h-3.5 w-3.5" />
                     ) : (
-                      <Volume2 className="h-3.5 w-3.5" />
+                      <Volume2 className="h-3.5 w-3.5 text-[#fbbf24]" />
                     )}
-                    {speaking ? 'Voix en cours (Stop)' : 'Écouter le Narrateur IA'}
+                    {speaking ? 'Arrêter Prof. Chronos' : 'Écouter Prof. Chronos'}
                   </button>
 
                   {activeHologram.exhibitId ? (
                     <button
                       type="button"
                       onClick={() => openExhibitDetailsModal(activeHologram.exhibitId!)}
-                      className="flex items-center gap-1.5 rounded-full border border-[#d4af37]/50 bg-[#fcfaf6] px-3.5 py-1.5 font-semibold text-stone-900 transition hover:bg-amber-100"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#b48a3e]/60 bg-white/80 px-3.5 py-2 font-semibold text-[#191410] transition hover:bg-[#efe6d2]"
                     >
-                      <AlertTriangle className="h-3.5 w-3.5 text-rose-700" />
-                      Carte Musée &amp; Anomalie
+                      <AlertTriangle className="h-3.5 w-3.5 text-[#7f1d1d]" />
+                      Dossier Complet &amp; Anomalie
                     </button>
                   ) : (
                     <button
@@ -363,10 +324,10 @@ export function HologramProjector3D() {
                           year: activeHologram.year,
                         })
                       }
-                      className="flex items-center gap-1.5 rounded-full border border-[#d4af37]/50 bg-[#fcfaf6] px-3.5 py-1.5 font-semibold text-stone-900 transition hover:bg-amber-100"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#b48a3e]/60 bg-white/80 px-3.5 py-2 font-semibold text-[#191410] transition hover:bg-[#efe6d2]"
                     >
-                      <BookOpen className="h-3.5 w-3.5 text-amber-800" />
-                      Ouvrir Carte Musée
+                      <BookOpen className="h-3.5 w-3.5 text-[#8a621c]" />
+                      Dossier Complet
                     </button>
                   )}
                 </div>
@@ -377,7 +338,7 @@ export function HologramProjector3D() {
                       href={activeHologram.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-cyan-200 transition hover:bg-white/20"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#b48a3e]/40 px-3 py-2 font-mono-tech text-[11px] font-bold text-[#7f1d1d] transition hover:bg-[#efe6d2]"
                     >
                       Source <ExternalLink className="h-3 w-3" />
                     </a>
@@ -385,7 +346,7 @@ export function HologramProjector3D() {
                   <button
                     type="button"
                     onClick={() => projectHologram(null)}
-                    className="flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-slate-200 transition hover:bg-white/25"
+                    className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white/60 px-3 py-2 font-medium text-stone-700 transition hover:bg-white"
                   >
                     <X className="h-3.5 w-3.5" />
                     Fermer
