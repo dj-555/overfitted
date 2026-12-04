@@ -465,17 +465,12 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
     soundEngine.playChip();
     if (!data) {
       narratorEngine.stop();
-      set({ activeHologram: null });
+      set({ activeHologram: null, activeHistorySlot: null });
       return;
     }
     set({ activeHologram: data, teleportSpot: [0, 0, -0.2] });
-    // Always speak description aloud when projecting an exhibit in the 3D Museum!
-    void narratorEngine.narrateYearOrExhibit({
-      year: data.year,
-      title: data.title,
-      summary: data.description,
-      aiSynthesis: get().activeKnowledge?.aiSynthesis,
-    });
+    // Read and explain ONLY this clicked event clearly, then stop!
+    narratorEngine.speak(`${data.title}. ${data.description}`);
   },
 
   toggleAutoNarrate: () => {

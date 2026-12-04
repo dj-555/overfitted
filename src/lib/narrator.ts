@@ -95,8 +95,8 @@ class NarratorVoiceEngine {
 
     const utter = new SpeechSynthesisUtterance(clean);
     utter.lang = 'fr-FR';
-    utter.rate = 1.01;
-    utter.pitch = 0.98;
+    utter.rate = 0.96;
+    utter.pitch = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
     const frVoice =
